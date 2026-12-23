@@ -94,7 +94,6 @@
     attribute vec3 normal;
     uniform vec3 pose;
     uniform float lift;
-    uniform float jaw;
     varying highp vec3 v;
     varying mediump float shade;
     varying mediump vec3 reflection;
@@ -102,12 +101,6 @@
       v=projection;
       vec3 p=position;
       float w=1.0-smoothstep(568.,810.,p.y);
-      vec2 m=vec2((p.x-630.)/72., (p.y-548.+(p.x-630.)*.065));
-      float lips=exp(-m.x*m.x*m.x*m.x)*smoothstep(530.,544.,m.y+548.);
-      float lower=exp(-pow(abs((m.y-20.)/96.),2.));
-      float mouth=lips*lower*smoothstep(50.,215.,p.z);
-      p.y+=jaw*mouth*(6.+10.*smoothstep(-2.,12.,m.y));
-      p.z-=jaw*mouth*6.;
       p.y+=lift*(1.-smoothstep(720.,1270.,p.y));
       p-=vec3(626.,555.,56.);
       float angle=pose.x*(.10+.90*w);
@@ -145,9 +138,8 @@
     }`;
   const canvas=document.getElementById('bust'), photo=document.getElementById('portrait');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
-  let talking=false, beat=0, bow=-1e5, x=0, y=0, mode=0;
+  let bow=-1e5, x=0, y=0, mode=0;
   window.Portrait={
-    sprechen(on){talking=on}, silbe(){beat=performance.now()},
     nicken(){bow=performance.now()}, licht(index){mode=index}
   };
   const host=canvas.parentElement;
@@ -183,14 +175,14 @@
     buffer(gl.ARRAY_BUFFER,normals);
     const normal=gl.getAttribLocation(program,'normal');
     gl.vertexAttribPointer(normal,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(normal);
-    const [pose,lift,jaw,light]=['pose','lift','jaw','light'].map(k=>gl.getUniformLocation(program,k));
+    const [pose,lift,light]=['pose','lift','light'].map(k=>gl.getUniformLocation(program,k));
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,photo);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.frontFace(gl.CW);
-    let xx=0, yy=0, last=-1000, mouth=0, resized=true, shown=true, lastMode=-1;
+    let xx=0, yy=0, last=-1000, resized=true, shown=true, lastMode=-1;
     const resize=new ResizeObserver(()=>resized=true);
     resize.observe(canvas);
     if('IntersectionObserver' in window)new IntersectionObserver(items=>{shown=items[0].isIntersecting}).observe(canvas);
@@ -209,14 +201,10 @@
       const mix=1-Math.exp(-dt/145);
       const t=ms/1000, d=(ms-bow)/1000, nod=d<1.6?Math.sin(d*1.9635)**2:0;
       xx+=(x-xx)*mix; yy+=(y-yy)*mix;
-      const cue=(ms-beat)<240 ? 1 : .68;
-      const opening=cue*(.5+.30*Math.sin(t*21)+.16*Math.sin(t*34)+.14*Math.sin(t*7.7));
-      mouth+=((talking?opening:0)-mouth)*Math.min(1,dt/50);
       if(!media.matches){
         gl.uniform3f(pose,.098*xx+.022*Math.sin(t*1.17),.041*yy+.057*nod+.012*Math.sin(t*1.89),.007*Math.sin(t*.92)-.028*nod);
         gl.uniform1f(lift,-3.3*Math.sin(t*1.91)+nod*5);
-        gl.uniform1f(jaw,mouth);
-      }else{gl.uniform3f(pose,0,0,0);gl.uniform1f(lift,0);gl.uniform1f(jaw,0)}
+      }else{gl.uniform3f(pose,0,0,0);gl.uniform1f(lift,0)}
       gl.uniform3fv(light,[[1,1,1],[1.055,1,.917],[.942,1.016,1.045]][mode]);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_SHORT,0);

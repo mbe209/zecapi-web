@@ -8,13 +8,12 @@
   <meta name="description" content="Gestalte deine Weihnachtskarte mit Zecapi. Wähle eine winterliche Kulisse, schreib deinen Gruß und lass Zecapi das Finale übernehmen.">
   <title>Zecapis Weihnachtspost</title>
   <link rel="icon" href="assets/bilder/hut.svg">
-  <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="stil.css?v=2">
   <link rel="preload" href="assets/bilder/zecapi.webp" as="image">
   <script defer src="assets/lib/qr.js"></script>
   <script defer src="assets/lib/kartenlink.js"></script>
-  <script defer src="assets/lib/stimme.js"></script>
-  <script defer src="modell.js"></script>
-  <script defer src="post.js"></script>
+  <script defer src="modell.js?v=2"></script>
+  <script defer src="post.js?v=2"></script>
 </head>
 <body>
   <script>if(location.hash)document.body.classList.add("loading")</script>
@@ -73,7 +72,7 @@
             <input id="von" maxlength="40" type="text" aria-label="Von wem? (optional)" placeholder="Von (optional)" autocomplete="off">
           </div>
           <div class="letter">
-            <textarea required id="text" maxlength="280" rows="3" aria-label="Dein Weihnachtsgruß" placeholder="Schreib hier deinen Weihnachtsgruß …"></textarea>
+            <textarea required id="text" maxlength="280" rows="3" aria-label="Dein Weihnachtsgruß" placeholder="Deine Worte erscheinen als Weihnachtsbrief …"></textarea>
             <small id="count">0 / 280</small>
           </div>
         </div>
@@ -92,12 +91,18 @@
       <section id="greeting" class="sheet" hidden aria-labelledby="salutation">
         <h2 id="salutation" tabindex="-1"></h2>
         <div class="flourish" aria-hidden="true"><i></i></div>
-        <div class="readable"><p id="words" dir="auto"></p><p id="signature" dir="auto"></p></div>
+        <div id="envelope" aria-hidden="true" hidden><div class="wax"><img src="assets/bilder/hut.svg" alt="" width="34" height="30"></div></div>
+        <div class="readable" tabindex="0" role="region" aria-label="Weihnachtsbrief" hidden><p id="words" dir="auto"></p><p id="signature" dir="auto"></p></div>
         <p id="playerNote" role="status"></p>
-        <button id="begin" class="primary"><svg><use href="#play"/></svg>Gruß abspielen</button>
-        <button id="forward" class="secondary" hidden>Zum Finale <svg><use href="#play"/></svg></button>
+        <button id="begin" class="primary"><svg><use href="#play"/></svg>Weihnachtspost öffnen</button>
+        <button id="readNow" class="quiet" hidden>Direkt lesen</button>
+        <div id="readTools" hidden>
+          <span id="readTime"></span>
+          <button id="pauseRead" class="quiet">Lesepause</button>
+          <button id="forward" class="secondary" hidden>Zum Finale <svg><use href="#play"/></svg></button>
+        </div>
         <div id="endOptions" hidden>
-          <button id="again" class="secondary"><svg><use href="#reload"/></svg>Noch einmal</button>
+          <button id="again" class="secondary"><svg><use href="#reload"/></svg>Ganze Karte</button>
           <button id="replay" class="secondary"><svg><use href="#play"/></svg>Nur das Finale</button>
         </div>
         <button id="backEdit" class="quiet">Zurück zum Gestalten</button>
@@ -110,24 +115,27 @@
       </section>
     </div>
   </main>
-  <section id="cinema" role="dialog" aria-modal="true" aria-label="Zecapis Finale" hidden>
+  <section id="cinema" role="dialog" aria-modal="true" aria-label="Zecapis Weihnachtsgruß" hidden>
     <div class="screen">
       <video id="film" playsinline webkit-playsinline preload="none" aria-label="Weihnachtsfilm"></video>
       <button id="hit" hidden><span><svg><use href="#hand"/></svg>Schlag ein!</span></button>
       <div id="spark" aria-live="polite"></div>
-      <button id="playFilm" class="primary" hidden><svg><use href="#play"/></svg>Finale abspielen</button>
-      <p class="subtitle" hidden></p>
+      <button id="playFilm" class="primary" hidden><svg><use href="#play"/></svg><span>Film abspielen</span></button>
     </div>
-    <button id="closeFilm" class="glass"><svg><use href="#close"/></svg>Zum Gruß</button>
+    <div id="filmText" hidden><p class="subtitle" hidden></p></div>
+    <div class="filmControls">
+      <button id="pauseFilm" class="glass">Pause</button>
+      <button id="closeFilm" class="glass"><svg><use href="#close"/></svg><span>Zum Brief</span></button>
+    </div>
   </section>
   <dialog id="helpDialog" class="sheet">
     <button class="x" aria-label="Schließen" autofocus><svg><use href="#close"/></svg></button>
     <h2>So geht’s</h2>
     <div class="flourish" aria-hidden="true"><i></i></div>
     <p>Wähle ein Motiv und schreib deinen Weihnachtsgruß. Bei den Textideen findest du Vorschläge zum Anpassen. Die Namen kannst du weglassen.</p>
-    <p>Such dir ein Finale aus. In der Vorschau hörst du den Gruß und siehst den Film. Beim Yeti kannst du selbst einschlagen.</p>
+    <p>Zecapi begrüßt alle mit demselben kurzen Film aus Falkau. Danach erscheint dein persönlicher Brief im gewählten Motiv. Zum Schluss spielt dein Wunschfinale. Beim Yeti kannst du selbst einschlagen.</p>
     <p>Über „Karte erstellen &amp; teilen“ bekommst du den Link und den QR-Code. Alle mit dem Link oder QR-Code können den Gruß lesen.</p>
-    <p>„Gruß abspielen“ startet die deutsche Vorlesestimme des Geräts. Je nach Einstellung kann sie einen Onlinedienst verwenden. Ohne deutsche Stimme bleibt Zeit zum Lesen. „Musik“ steuert nur die Hintergrundmusik.</p>
+    <p>Mit „Direkt lesen“ öffnest du den Brief ohne Film. „Lesepause“ hält die Zeit bis zum Finale an. „Musik“ steuert die Spieluhr beim Lesen. Die Filme haben ihren eigenen Ton.</p>
     <button class="secondary done">Verstanden</button>
   </dialog>
   <dialog id="ideasDialog" class="sheet">

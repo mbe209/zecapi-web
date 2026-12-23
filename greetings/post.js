@@ -4,6 +4,15 @@
   const show = (id, yes=true) => { $(id).hidden = !yes; };
   const editor=$('editor'), theme=$('theme'), film=$('film');
   const clips=['tabagie','yeti','tanz'];
+  // Untertitel in Sekunden, je Zeile [Beginn, Ende, Text].
+  const introCaptions = [
+    [.36,2.1,'Oh, Post für dich!'],[2.26,3.54,'Weißt du was?'],
+    [3.58,6.14,'Heut dirigier ich die Sterne.'],[6.52,8.94,'Frohe Weihnachten!']
+  ];
+  const tabagieCaptions = [
+    [.23,1.06,'Zecapi!'],[1.59,5.16,'Drei, zwei, eins …'],
+    [5.93,9.14,'Ta! Ba! Gie!'],[9.25,11.9,'Ha ha ha!']
+  ];
   const descriptions=['3, 2, 1 … Tabagie!','High Five mit dem Yeti','Tanz mit Griesgram'];
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const mobile=matchMedia('(max-width: 900px)');
@@ -15,7 +24,16 @@
     'Auch wenn uns dieses Jahr ein paar Kilometer trennen, sitze ich in Gedanken mit euch unterm Baum. Fühlt euch fest umarmt!'
   ];
   let card, preview=false, music=false, stage='edit', motif=0, filmToken=0;
-  let highFive=false, audio, filmWait, themeSerial=0;
+  let highFive=false, audio, filmWait, themeSerial=0, musicChoice=null;
+  let intro=false, pageAway=false, filmResult=null, waitingForTap=false;
+  let timeLeft=0, clockStart=null, clockTimer, paused=false;
+  const away=()=>pageAway||document.hidden;
+  const readable=document.querySelector('#greeting .readable');
+  const subtitle=document.querySelector('#cinema .subtitle');
+  function label(id,text){
+    const button=$(id);
+    (button.querySelector('span')||button).textContent=text;
+  }
   const display=msg=>{$('playerNote').textContent=msg};
   const goTop=()=>window.scrollTo(0,0);
   function scenery(index){
@@ -73,21 +91,30 @@
     $('suggestions').append(button);
   }
 
-  // Die Hintergrundmusik wird nur auf Wunsch gestartet.
+  // Die Spieluhr begleitet nur den Brief, außer sie wurde bewusst eingeschaltet.
   function musicLabel(){
     $('sound').setAttribute('aria-pressed',String(music));
-    $('sound').querySelector('span').textContent=music?'Musik an':'Musik aus';
+    label('sound',music?'Musik an':'Musik aus');
   }
   function soundtrack(){
     const serial=++themeSerial;
     musicLabel();
-    if(!music||stage==='film'||stage==='reading'){theme.pause();return}
-    theme.volume=.63;
-    theme.play().catch(()=>{if(serial===themeSerial){music=false;musicLabel()}});
+    if(!music||stage==='film'||away()){theme.pause();return}
+    const unavailable=()=>{
+      if(serial===themeSerial){music=false;musicLabel()}
+    };
+    try{theme.volume=.22}catch{ /* Einige Mobilgeräte regeln nur die Systemlautstärke. */ }
+    try{theme.play()?.catch(unavailable)}catch{unavailable()}
   }
-  $('sound').onclick=()=>{music=!music;soundtrack()};
+  $('sound').onclick=()=>{
+    musicChoice=music=!music;
+    if(music)primeSound();
+    soundtrack();
+  };
   function primeSound(){
-    if(card.finale!==1)return;
+    // Nur im Klickhandler. Beim Wechsel zum Brief darf der Browser Ton ablehnen.
+    if(music&&theme.readyState===0)theme.preload='auto';
+    if(card?.finale!==1)return;
     try{
       const Context=window.AudioContext||window.webkitAudioContext;
       if(!audio&&Context)audio=new Context();
@@ -108,31 +135,89 @@
   function stageTo(next){
     stage=next;
     const viewing=next!=='edit'&&next!=='invalid';
+    const movie=next==='film', ready=next==='ready', reading=next==='reading';
+    const finished=next==='finished';
     document.body.classList.toggle('view',viewing||next==='invalid');
-    document.body.classList.toggle('movie',next==='film');
-    document.body.classList.toggle('reading',next==='reading');
+    document.body.classList.toggle('movie',movie);
+    document.body.classList.toggle('intro',movie&&intro);
+    document.body.classList.toggle('ready',ready);
+    document.body.classList.toggle('reading',reading);
+    document.body.classList.toggle('read-paused',reading&&paused);
+    document.body.classList.toggle('finished',finished);
     show('editor',next==='edit');show('greeting',viewing);show('invalid',next==='invalid');
-    show('begin',next==='ready');show('forward',next==='reading');
-    show('endOptions',next==='finished');
-    show('backEdit',preview);show('make',!preview&&next==='finished');
-    show('cinema',next==='film');
-    show('helpBtn',next!=='reading');
-    show('sound',next!=='reading');
-    for(const el of document.querySelectorAll('header,main'))el.inert=next==='film';
+    show('envelope',ready);show('begin',ready);show('readNow',ready);
+    readable.hidden=!(reading||finished||(movie&&!intro));
+    show('readTools',reading);show('forward',reading);show('endOptions',finished);
+    show('backEdit',preview);show('make',!preview&&finished);
+    show('cinema',movie);show('helpBtn',!reading);
+    for(const el of document.querySelectorAll('header,main'))el.inert=movie;
+    if(!reading&&!movie)music=musicChoice??false;
     soundtrack();
   }
+
   function present(values,isPreview){
     card=values;preview=isPreview;
     scenery(card.motiv);stageTo('ready');
     $('salutation').textContent=card.an?'Für '+card.an:'Ein Weihnachtsgruß für dich';
-    $('words').textContent=card.text;
-    $('signature').textContent=card.von?'Von '+card.von:'';
-    $('words').parentElement.scrollTop=0;
+    $('words').textContent='';$('signature').textContent='';
     display('');goTop();
     if(!isPreview)document.title='Ein Weihnachtsgruß für dich · '+title;
   }
+  function stopClock(){
+    clearTimeout(clockTimer);
+    if(clockStart===null)return;
+    timeLeft=Math.max(0,timeLeft-(performance.now()-clockStart));
+    clockStart=null;
+  }
+  function countdown(){
+    if(stage!=='reading')return;
+    stopClock();
+    if(!paused&&!away()&&timeLeft<=0){playScene(false);return}
+    const time=$('readTime');
+    if(time)time.textContent=paused?'Lesepause':'Finale in '+Math.ceil(timeLeft/1000)+' s';
+    if(paused||away())return;
+    clockStart=performance.now();
+    clockTimer=setTimeout(countdown,Math.ceil(timeLeft%1000)||1000);
+  }
+  function toggleClock(){
+    if(stage!=='reading')return;
+    paused=!paused;
+    document.body.classList.toggle('read-paused',paused);
+    label('pauseRead',paused?'Fortsetzen':'Lesepause');
+    countdown();
+  }
+  function reveal(){
+    $('words').textContent=card.text;
+    $('signature').textContent=card.von?'Von '+card.von:'';
+    readable.scrollTop=0;
+    goTop();
+    $('salutation').focus({preventScroll:true});
+    // Große Schrift und lange Namen dürfen die Lesepause nicht aus dem Bild schieben.
+    if(mobile.matches)requestAnimationFrame(()=>{
+      if(stage!=='reading'&&stage!=='finished')return;
+      const paper=$('greeting').getBoundingClientRect();
+      if(paper.bottom>innerHeight)window.scrollBy(0,Math.max(0,Math.min(paper.top-8,paper.bottom-innerHeight+8)));
+    });
+  }
+  function read(error){
+    paused=false;
+    const message=[card.an,card.text,card.von].join(' ').trim();
+    const seconds=Math.max(message.length/12,message.split(/\s+/u).length/2.6);
+    timeLeft=1000*Math.min(32,Math.max(8,Math.ceil(4+seconds)));
+    stageTo('reading');reveal();
+    display(error?'Die Begrüßung konnte nicht geladen werden. Hier ist dein Brief.':'');
+    label('pauseRead','Lesepause');
+    Portrait.nicken();
+    // Dasselbe Videoelement behält die Wiedergabefreigabe vom Öffnen.
+    loadClip(clips[card.finale]);
+    countdown();
+  }
+  function finish(error=false){
+    stageTo('finished');reveal();
+    display(error?'Das Finale konnte nicht geladen werden. Versuch es über „Nur das Finale“ erneut.':'');
+  }
   function halt(){
-    Stimme.stop();Portrait.sprechen(false);++filmToken;clearTimeout(filmWait);
+    stopClock();++filmToken;clearTimeout(filmWait);filmResult=null;
     film.pause();film.removeAttribute('src');film.load();
     for(const el of document.querySelectorAll('dialog[open]'))el.close();
   }
@@ -147,77 +232,115 @@
     if(incoming)present(incoming,false);
     else {stageTo('invalid');goTop()}
   }
-  function read(){
-    display('');stageTo('reading');primeSound();goTop();
-    $('words').parentElement.scrollTop=0;
-    film.setAttribute('aria-label',descriptions[card.finale]);
-    film.src='assets/filme/'+clips[card.finale]+'.mp4';
-    film.preload='auto';film.load();
-    Portrait.nicken();
-    $('forward').focus({preventScroll:true});
-    Stimme.play(card,{
-      onStart(){Portrait.sprechen(true)},
-      onBeat(){Portrait.silbe()},
-      onFallback(){
-        Portrait.sprechen(false);display('Die Vorlesestimme ist gerade nicht verfügbar. Das Finale startet gleich.');
-      },
-      onEnd(){if(stage==='reading')movie()}
-    });
+
+  // Die Begrüßung und das Finale teilen sich einen Player. Nur die Begrüßung
+  // öffnet den laufenden Brief. Nach dem Finale bleibt er unbegrenzt stehen.
+  function loadClip(name){
+    const src='assets/filme/'+name+'.mp4';
+    if(name==='gruss')film.poster='assets/bilder/weihnachtspost.webp';
+    else film.removeAttribute('poster');
+    if(film.getAttribute('src')!==src||film.error){
+      film.preload='auto';film.src=src;film.load();
+    }else if(film.currentTime!==0){
+      film.currentTime=0;
+    }
+  }
+  function endScene(error=false){
+    if(stage!=='film')return;
+    ++filmToken;clearTimeout(filmWait);
+    film.pause();
+    if(away()){filmResult=error;return}
+    filmResult=null;
+    if(intro)read(error);else finish(error);
   }
   function bufferTimer(){
     clearTimeout(filmWait);
-    if(stage==='film')filmWait=setTimeout(()=>{
-      if(stage==='film'&&film.readyState<3)finish(true);
-    },15000);
+    if(stage==='film'&&!away()&&!waitingForTap){
+      const token=filmToken;
+      filmWait=setTimeout(()=>{if(token===filmToken)endScene(true)},15000);
+    }
+  }
+  function resumable(){
+    if(stage!=='film')return;
+    waitingForTap=true;clearTimeout(filmWait);
+    show('hit',false);
+    label('pauseFilm','Weiter');
+    label('playFilm',film.currentTime>0?'Fortsetzen':intro?'Begrüßung abspielen':'Finale abspielen');
+    show('playFilm',!film.controls);
+  }
+  function startFilm(manual=false){
+    if(stage!=='film')return;
+    if(away()){resumable();return}
+    const token=++filmToken;
+    waitingForTap=false;
+    show('playFilm',false);label('pauseFilm','Pause');
+    bufferTimer();
+    function rejected(err){
+      if(token!==filmToken||stage!=='film')return;
+      if(film.error||err.name==='NotSupportedError'){endScene(true);return}
+      if(manual)film.controls=true;
+      resumable();
+      if(!away())$(manual?'pauseFilm':'playFilm').focus({preventScroll:true});
+    }
+    try{film.play()?.catch(rejected)}catch(error){rejected(error)}
+  }
+  function playScene(first){
+    if(stage==='film')return;
+    stopClock();
+    intro=first;filmResult=null;highFive=false;
+    const name=intro?'Zecapis Weihnachtsgruß':descriptions[card.finale];
+    $('cinema').setAttribute('aria-label',name);
+    film.setAttribute('aria-label',name);
+    $('spark').replaceChildren();show('hit',false);show('playFilm',false);
+    show('filmText',intro||card.finale===0);
+    subtitle.hidden=true;subtitle.textContent='';
+    label('closeFilm',intro?'Zum Brief':'Zurück zum Brief');
+    display('');stageTo('film');
+    film.controls=false;film.muted=false;
+    $('pauseFilm').focus({preventScroll:true});
+    loadClip(intro?'gruss':clips[card.finale]);
+    startFilm();
+  }
+  function openCard(){
+    music=musicChoice??true;
+    primeSound();playScene(true);
+  }
+  function toggleFilm(){
+    if(stage!=='film')return;
+    if(film.paused){primeSound();startFilm(true)}
+    else{++filmToken;film.pause();resumable()}
   }
   film.addEventListener('waiting',bufferTimer);
-  film.addEventListener('playing',()=>{clearTimeout(filmWait);show('playFilm',false)});
+  film.addEventListener('playing',()=>{
+    if(stage!=='film'||film.paused)return;
+    if(away()){film.pause();return}
+    waitingForTap=false;show('playFilm',false);label('pauseFilm','Pause');
+    bufferTimer();
+  });
   film.addEventListener('pause',()=>{
-    if(stage==='film'&&film.paused&&!film.ended&&!film.error)show('playFilm');
+    if(stage==='film'&&film.paused&&!film.ended&&!film.error)resumable();
   });
-  function movie(){
-    if(stage==='film')return;
-    Stimme.stop();Portrait.sprechen(false);stageTo('film');highFive=false;
-    const token=++filmToken;
-    $('spark').replaceChildren();show('hit',false);show('playFilm',false);
-    document.querySelector('.subtitle').hidden=true;
-    $('closeFilm').focus({preventScroll:true});
-    film.controls=false;
-    if(film.error||!film.getAttribute('src')){
-      film.src='assets/filme/'+clips[card.finale]+'.mp4';film.load();
-    }
-    film.currentTime=0;bufferTimer();
-    film.play().catch(err=>{
-      if(token!==filmToken)return;
-      if(film.error||err.name==='NotSupportedError')finish(true);
-      else {clearTimeout(filmWait);show('playFilm')}
-    });
-  }
-  function finish(error=false){
-    if(stage!=='film')return;
-    ++filmToken;clearTimeout(filmWait);film.pause();
-    stageTo('finished');
-    display(error?'Der Film konnte nicht geladen werden. Versuch es über „Nur das Finale“ erneut.':'');
-    $('again').focus({preventScroll:true});
-  }
-  film.addEventListener('ended',()=>finish());
-  film.addEventListener('error',()=>{if(stage==='film'&&film.getAttribute('src'))finish(true)});
+  film.addEventListener('ended',()=>{if(film.ended)endScene()});
+  film.addEventListener('error',()=>{if(film.error)endScene(true)});
   film.addEventListener('timeupdate',()=>{
-    if(stage!=='film')return;
+    if(stage!=='film'||film.paused||away())return;
+    bufferTimer();
     const t=film.currentTime;
-    show('hit',card.finale===1&&!highFive&&t>3.7&&t<7.75);
-    const sub=document.querySelector('.subtitle');
-    const line=card.finale===0&&[[.23,1.06,'Zecapi!'],[1.59,5.16,'Drei, zwei, eins …'],[5.93,9.14,'Ta! Ba! Gie!'],[9.25,11.9,'Ha ha ha!']].find(([a,b])=>t>=a&&t<b);
-    sub.hidden=!line;
-    if(line)sub.textContent=line[2];
+    show('hit',!intro&&card.finale===1&&!highFive&&t>3.7&&t<7.75);
+    const captions=intro?introCaptions:card.finale===0?tabagieCaptions:[];
+    const line=captions.find(([a,b])=>t>=a&&t<b);
+    subtitle.hidden=!line;
+    if(line&&subtitle.textContent!==line[2])subtitle.textContent=line[2];
   });
-  $('playFilm').onclick=()=>{
-    show('playFilm',false);primeSound();bufferTimer();
-    film.play().catch(()=>{if(film.error)finish(true);else film.controls=true});
-  };
-  $('closeFilm').onclick=()=>finish();
+  $('playFilm').onclick=()=>{primeSound();$('pauseFilm').focus({preventScroll:true});startFilm(true)};
+  $('pauseFilm').onclick=toggleFilm;
+  $('closeFilm').onclick=()=>endScene();
   document.addEventListener('keydown',ev=>{
-    if(stage==='film'&&ev.key==='Escape'){ev.preventDefault();finish()}
+    if(ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+    if(stage==='film'&&ev.key==='Escape'){ev.preventDefault();endScene();return}
+    if(ev.key!==' '||ev.repeat||ev.target.closest?.('button,a,input,textarea,video,.readable'))return;
+    if(stage==='film'){ev.preventDefault();toggleFilm()}
+    else if(stage==='reading'){ev.preventDefault();toggleClock()}
   });
   $('hit').onclick=ev=>{
     highFive=true;chime();show('hit',false);
@@ -231,22 +354,38 @@
     }
     $('closeFilm').focus({preventScroll:true});
   };
-  $('begin').onclick=read;$('again').onclick=read;$('forward').onclick=movie;
-  $('replay').onclick=()=>{primeSound();movie()};
+  $('begin').onclick=$('again').onclick=openCard;
+  $('readNow').onclick=()=>finish();
+  $('pauseRead').onclick=toggleClock;
+  $('forward').onclick=$('replay').onclick=()=>{primeSound();playScene(false)};
   $('mobilePreview').onclick=$('preview').onclick=()=>{
     const draft=formValues();
     if(!draft.text)draft.text=examples[0];
-    present(draft,true);read();
+    present(draft,true);openCard();
   };
   $('backEdit').onclick=()=>{edit();if(mobile.matches)editor.scrollIntoView();else $('preview').focus({preventScroll:true})};
   const clean=new URL(location.href);clean.search='';clean.hash='';
   for(const a of document.querySelectorAll('#make,#invalid a'))a.href=clean.href;
   window.addEventListener('hashchange',route);
-  window.addEventListener('pagehide',()=>{
-    if(stage==='film'||stage==='reading'){halt();stageTo('ready');display('')}
-    theme.pause();
-  });
-  window.addEventListener('pageshow',ev=>{if(ev.persisted)soundtrack()});
+
+  // Im Hintergrund weder Lesezeit verbrauchen noch Filme unbemerkt abspielen.
+  function visibility(){
+    if(away()){
+      stopClock();clearTimeout(filmWait);++themeSerial;theme.pause();
+      if(stage==='film'){++filmToken;film.pause();resumable()}
+      return;
+    }
+    if(stage==='film'){
+      if(filmResult!==null)endScene(filmResult);
+      else if(film.paused)resumable();
+      return;
+    }
+    soundtrack();
+    if(stage==='reading')countdown();
+  }
+  document.addEventListener('visibilitychange',visibility);
+  window.addEventListener('pagehide',()=>{pageAway=true;visibility()});
+  window.addEventListener('pageshow',ev=>{if(ev.persisted){pageAway=false;visibility()}});
 
   // Nur der Absender bekommt den Teilen-Dialog. Jeder Inhalt bleibt Text.
   editor.onsubmit=event=>{
