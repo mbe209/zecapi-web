@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07192c">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Gestalte deine Weihnachtskarte mit Zecapi. Wähle eine winterliche Kulisse, schreib deinen Gruß und lass Zecapi das Finale übernehmen.">
+  <title>Zecapis Weihnachtspost</title>
+  <link rel="icon" href="assets/bilder/hut.svg">
+  <link rel="stylesheet" href="stil.css">
+  <link rel="preload" href="assets/bilder/zecapi.webp" as="image">
+  <script defer src="assets/lib/qr.js"></script>
+  <script defer src="assets/lib/kartenlink.js"></script>
+  <script defer src="assets/lib/stimme.js"></script>
+  <script defer src="modell.js"></script>
+  <script defer src="post.js"></script>
+</head>
+<body>
+  <script>if(location.hash)document.body.classList.add("loading")</script>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7Q6 3.2 7.4 4L20 11.2Q21 12 20 12.8L7.4 20Q6 20.8 6 19.3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M8 18V5l13-3v13M8 9l13-3"/><ellipse cx="5" cy="18.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.6C12.2 12.5 12 13 12 14M12 17h.01"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke-width="2.8"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m21.4 2.6-7.5 18.6-3.4-7.7-7.8-3.4zM10.5 13.5 21 3"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="ideas" viewBox="0 0 24 24"><path d="M9 4.5Q10 12 16 13Q10 14 9 21.5Q8 14 2 13Q8 12 9 4.5ZM18 1.5Q18.4 5.6 22 6Q18.4 6.4 18 10.5Q17.5 6.4 14 6Q17.5 5.6 18 1.5Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 4 15H5"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 2v13m-5-5 5 5 5-5"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 7.2M3.5 4v6H10"/></symbol>
+    <symbol id="hand" viewBox="0 0 24 24"><path d="M8 12V4a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-13 4l-4.5-7a1.7 1.7 0 0 1 2.8-2z"/></symbol>
+  </svg>
+  <div class="scenery" aria-hidden="true"><div class="background active"></div><div class="background"></div><div class="background"></div></div>
+  <header>
+    <h1 class="brand"><img src="assets/bilder/hut.svg" alt="" width="58" height="52"><span>Zecapis <small>Weihnachtspost</small></span></h1>
+    <nav aria-label="Ton und Hilfe">
+      <button id="sound" class="glass" aria-pressed="false"><svg><use href="#music"/></svg><span>Musik aus</span></button>
+      <button id="helpBtn" class="glass" aria-label="So funktioniert’s" title="So funktioniert’s"><svg><use href="#help"/></svg><span>So geht’s</span></button>
+    </nav>
+  </header>
+  <main>
+    <div class="scene">
+      <div class="model">
+        <canvas id="bust" width="1" height="1" aria-hidden="true"></canvas>
+        <img id="portrait" src="assets/bilder/zecapi.webp" alt="Francesco Zecapi lächelt unter seinem verschneiten schwarzen Zylinder." fetchpriority="high">
+      </div>
+      <div class="caption">
+        <img class="lettering" src="assets/bilder/gruss.svg" alt="Frohe Weihnachten!">
+        <button id="preview" type="button" class="glass"><svg><use href="#play"/></svg>Vorschau abspielen</button>
+      </div>
+    </div>
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <div class="right">
+      <form class="sheet" id="editor">
+        <h2>Deine Weihnachtskarte</h2>
+        <div class="flourish" aria-hidden="true"><i></i></div>
+        <fieldset>
+          <legend><b>1</b>Motiv wählen</legend>
+          <div class="choices places">
+            <label><input type="radio" name="motiv" value="0" checked><span><img src="assets/bilder/falkau-klein.webp" alt="">Winterdorf</span></label>
+            <label><input type="radio" name="motiv" value="1"><span><img src="assets/bilder/kamin-klein.webp" alt="">Kaminfeuer</span></label>
+            <label><input type="radio" name="motiv" value="2"><span><img src="assets/bilder/nordlicht-klein.webp" alt="">Nordlicht</span></label>
+          </div>
+        </fieldset>
+        <div class="message" role="group" aria-labelledby="writeLabel">
+          <div class="messageHead"><div id="writeLabel"><b>2</b>Gruß schreiben</div>
+          <button type="button" id="inspire" class="quiet"><svg><use href="#ideas"/></svg>Textideen</button></div>
+          <div class="names">
+            <input id="an" maxlength="40" type="text" aria-label="An wen? (optional)" placeholder="An (optional)" autocomplete="off">
+            <input id="von" maxlength="40" type="text" aria-label="Von wem? (optional)" placeholder="Von (optional)" autocomplete="off">
+          </div>
+          <div class="letter">
+            <textarea required id="text" maxlength="280" rows="3" aria-label="Dein Weihnachtsgruß" placeholder="Schreib hier deinen Weihnachtsgruß …"></textarea>
+            <small id="count">0 / 280</small>
+          </div>
+        </div>
+        <fieldset>
+          <legend><b>3</b>Finale wählen</legend>
+          <div class="choices endings">
+            <label><input type="radio" name="finale" value="0" checked><span><img src="assets/bilder/tabagie.webp" alt="">3, 2, 1 …<br>Tabagie!</span></label>
+            <label><input type="radio" name="finale" value="1"><span><img src="assets/bilder/yeti.webp" alt="">High Five<br>mit dem Yeti</span></label>
+            <label><input type="radio" name="finale" value="2"><span><img src="assets/bilder/tanz.webp" alt="">Tanz mit<br>Griesgram</span></label>
+          </div>
+        </fieldset>
+        <button class="quiet" id="mobilePreview" type="button"><svg><use href="#play"/></svg>Vorschau abspielen</button>
+        <button class="primary" type="submit"><svg><use href="#send"/></svg>Karte erstellen &amp; teilen</button>
+        <div id="validation" role="alert" hidden></div>
+      </form>
+      <section id="greeting" class="sheet" hidden aria-labelledby="salutation">
+        <h2 id="salutation" tabindex="-1"></h2>
+        <div class="flourish" aria-hidden="true"><i></i></div>
+        <div class="readable"><p id="words" dir="auto"></p><p id="signature" dir="auto"></p></div>
+        <p id="playerNote" role="status"></p>
+        <button id="begin" class="primary"><svg><use href="#play"/></svg>Gruß abspielen</button>
+        <button id="forward" class="secondary" hidden>Zum Finale <svg><use href="#play"/></svg></button>
+        <div id="endOptions" hidden>
+          <button id="again" class="secondary"><svg><use href="#reload"/></svg>Noch einmal</button>
+          <button id="replay" class="secondary"><svg><use href="#play"/></svg>Nur das Finale</button>
+        </div>
+        <button id="backEdit" class="quiet">Zurück zum Gestalten</button>
+        <a id="make" class="primary" href="./">Eigene Karte gestalten</a>
+      </section>
+      <section class="sheet" id="invalid" hidden>
+        <h2>Dieser Link ist unvollständig</h2>
+        <p>Öffne den ganzen Link aus der Nachricht oder scanne den QR-Code erneut.</p>
+        <a href="./" class="primary">Eigene Karte gestalten</a>
+      </section>
+    </div>
+  </main>
+  <section id="cinema" role="dialog" aria-modal="true" aria-label="Zecapis Finale" hidden>
+    <div class="screen">
+      <video id="film" playsinline webkit-playsinline preload="none" aria-label="Weihnachtsfilm"></video>
+      <button id="hit" hidden><span><svg><use href="#hand"/></svg>Schlag ein!</span></button>
+      <div id="spark" aria-live="polite"></div>
+      <button id="playFilm" class="primary" hidden><svg><use href="#play"/></svg>Finale abspielen</button>
+      <p class="subtitle" hidden></p>
+    </div>
+    <button id="closeFilm" class="glass"><svg><use href="#close"/></svg>Zum Gruß</button>
+  </section>
+  <dialog id="helpDialog" class="sheet">
+    <button class="x" aria-label="Schließen" autofocus><svg><use href="#close"/></svg></button>
+    <h2>So geht’s</h2>
+    <div class="flourish" aria-hidden="true"><i></i></div>
+    <p>Wähle ein Motiv und schreib deinen Weihnachtsgruß. Bei den Textideen findest du Vorschläge zum Anpassen. Die Namen kannst du weglassen.</p>
+    <p>Such dir ein Finale aus. In der Vorschau hörst du den Gruß und siehst den Film. Beim Yeti kannst du selbst einschlagen.</p>
+    <p>Über „Karte erstellen &amp; teilen“ bekommst du den Link und den QR-Code. Alle mit dem Link oder QR-Code können den Gruß lesen.</p>
+    <p>„Gruß abspielen“ startet die deutsche Vorlesestimme des Geräts. Je nach Einstellung kann sie einen Onlinedienst verwenden. Ohne deutsche Stimme bleibt Zeit zum Lesen. „Musik“ steuert nur die Hintergrundmusik.</p>
+    <button class="secondary done">Verstanden</button>
+  </dialog>
+  <dialog id="ideasDialog" class="sheet">
+    <button class="x" aria-label="Schließen" autofocus><svg><use href="#close"/></svg></button>
+    <h2>Textideen</h2>
+    <p>Wähle einen Vorschlag, um ihn in das Textfeld zu übernehmen.</p>
+    <div id="suggestions"></div>
+  </dialog>
+  <dialog id="shareDialog" class="sheet">
+    <button class="x" aria-label="Schließen" autofocus><svg><use href="#close"/></svg></button>
+    <h2>Deine Karte ist fertig!</h2>
+    <div class="flourish" aria-hidden="true"><i></i></div>
+    <p id="local" hidden>Dies ist die lokale Vorschau. Erstelle den Link zum Verschicken auf der veröffentlichten GitHub-Pages-Seite.</p>
+    <div class="linkBox"><input id="url" aria-label="Kartenlink" readonly><button id="copyBtn" class="secondary"><svg><use href="#copy"/></svg>Kopieren</button></div>
+    <div id="report" role="status"></div>
+    <canvas id="code" aria-label="QR-Code zum Öffnen der Karte" role="img"></canvas>
+    <a id="downloadBtn" class="quiet" download="Zecapis-Weihnachtspost.png"><svg><use href="#download"/></svg>QR-Code speichern</a>
+    <div id="shareOptions"><button class="primary" id="native"><svg><use href="#share"/></svg>Teilen</button><a class="secondary" id="mailBtn"><svg><use href="#mail"/></svg>Per E-Mail</a></div>
+    <a class="quiet" id="openLink" target="_blank" rel="noopener noreferrer">Karte in neuem Tab öffnen</a>
+    <p class="fineprint">Der Gruß steckt im Link. Wer ihn erhält, kann die Karte lesen und weiterleiten.</p>
+  </dialog>
+  <audio id="theme" src="assets/spieluhr.mp3" preload="none" loop></audio>
+  <noscript>Bitte aktiviere JavaScript, um Zecapis Weihnachtspost zu gestalten und abzuspielen.</noscript>
+</body>
+</html>
