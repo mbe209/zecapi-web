@@ -1,0 +1,224 @@
+'use strict';
+const $ = selector => document.querySelector(selector);
+const $$ = selector => Array.from(document.querySelectorAll(selector));
+const notice = $('#message');
+let timer;
+function notify(text) {
+  notice.textContent = text;
+  clearTimeout(timer);
+  timer = setTimeout(() => { notice.textContent = ''; }, 4000);
+}
+
+// Der erste Abschnitt bleibt bis zum Ende der Erzählung im Menü aktiv.
+const nav = $$('nav a');
+function markSection() {
+  const edge = window.innerHeight * .35;
+  let active = nav.findLast(a => $(a.hash).getBoundingClientRect().top <= edge) || nav[0];
+  if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = nav.at(-1);
+  if (active.hasAttribute('aria-current')) return;
+  nav.forEach(a => a.removeAttribute('aria-current'));
+  active.setAttribute('aria-current', 'location');
+}
+window.addEventListener('scroll', markSection, {passive:true});
+window.addEventListener('resize', markSection);
+markSection();
+
+const sparkles = $('.sparks');
+for (let i=0; i<64; i++) {
+  const dot = document.createElement('i');
+  const x = Math.random()*100;
+  const y = Math.random()*100;
+  if (x>8 && x<43 && y>15 && y<80 || x>60 && x<83 && y<75) continue;
+  const size = 1+Math.random()*2.5;
+  dot.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:-${8*Math.random()}s`;
+  sparkles.append(dot);
+}
+
+const chapter = $('#chapter');
+const chapters = [
+  { title:chapter.firstElementChild.textContent, paragraphs: $$('#chapter p').map(p=>p.textContent),
+    image:'saenger', back:'oper', caption:'Francesco Zecapi', alt:$('#scene').alt },
+  { title:'Der längste Tisch', image:'zwilling', back:'brueder', caption:'Sein Zwillingsbruder',
+    alt:'Sein Zwilling mit Sombrero, Poncho und Gitarre bei einem Besuch in Falkau.',
+    paragraphs:[
+      'In Mexiko stellte der Bruder jeden Sonntag einen Tisch vor die Tür. Erst kamen die Kinder aus der Nachbarschaft, dann die Frau vom Kiosk und schließlich ein alter Herr, der seit dem Tod seiner Frau immer allein gegessen hatte.',
+      'Bald reichte der Tisch bis um die Ecke. Der Bruder spielte Gitarre. Der alte Herr sang so falsch, dass er vor Lachen vom Stuhl fiel. Es war sein erstes Lachen seit einem Jahr.',
+      'Wenig später fand Francesco eine Postkarte im Briefkasten. „Francesco, wir brauchen hier dringend einen Tenor“, hatte sein Bruder daraufgekritzelt.'
+    ]},
+  { title:'Ein Knick im Atlantik', image:'raumzeit', back:'zeppelin', caption:'Die erste Zeitfalte',
+    alt:'Zecapi erklärt seine Entdeckung mit einem gefalteten Blatt an der Tafel.',
+    paragraphs:[
+      'Francesco breitete eine Weltkarte aus. Falkau hier, Mexiko da. Er faltete das Papier, bis die beiden Orte aufeinanderlagen, und sang versuchsweise ein hohes C in den Knick.',
+      'Es roch nach geröstetem Mais. Aus der Garderobe kam ein Gitarrenakkord. Francesco öffnete die Tür und stand mit einem Fuß in der Oper und mit dem anderen in einer Schüssel Guacamole.',
+      'Sein Bruder blies die Backen auf. Diesmal lachten beide so lange, dass die Uhren auf zwei Kontinenten stehen blieben.'
+    ]},
+  { title:'Noch einen Stuhl', image:'brueder', back:'falkau', caption:'Wieder vereint in Falkau',
+    alt:'Francesco und sein Bruder begrüßen sich lachend am roten Bus.',
+    paragraphs:[
+      'Seither faltet der Maestro Raum und Zeit, wann immer jemand fehlt. Neulich hat er einer Nachtschwester den Feierabend um eine Stunde verlängert. Gerade genug, um ihrer Tochter beim ersten Geigenkonzert zuzuhören.',
+      'In Mexiko rückt sein Bruder jeden Sonntag die Tische zusammen und hält mit seiner Gitarre die Welt bei Laune. Am Kopfende steht immer ein freier Stuhl.',
+      'Letzten Sonntag blieb ein Mädchen mit einem viel zu großen Koffer daneben stehen. „Ist der für Francesco?“ Der Bruder schüttelte den Kopf. „Der steht doch auf dem Tisch und singt. Der Stuhl ist für dich.“'
+    ]}
+];
+let current = 0;
+const [prev,next] = $$('article .circle');
+const more = $('.more');
+function readChapter(n) {
+  if (!chapters[n]) return;
+  current = n;
+  const {title,paragraphs,image,back,caption,alt} = chapters[n];
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  chapter.replaceChildren(heading,...paragraphs.map(text => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    return p;
+  }));
+  $('#scene').src = 'welt/'+image+'.webp';
+  $('#scene').alt = alt;
+  $('.back').src = 'welt/'+back+'.webp';
+  $('.back').alt = '';
+  $('figcaption').textContent = caption;
+  $('#counter').firstChild.textContent = '0'+(n+1)+' ';
+  $('#counter').setAttribute('aria-label', 'Kapitel '+(n+1)+' von '+chapters.length);
+  prev.disabled = !n;
+  next.disabled = n === chapters.length-1;
+  more.firstChild.textContent = next.disabled ? 'Zum Advent ' : 'Weiterlesen ';
+  if (matchMedia('(max-width:740px)').matches || chapter.getBoundingClientRect().top < $('header').offsetHeight)
+    $('article').scrollIntoView({block:'start'});
+}
+prev.onclick = () => readChapter(current-1);
+next.onclick = () => readChapter(current+1);
+more.onclick = () => next.disabled ? location.hash = 'weihnachten' : readChapter(current+1);
+
+const music = $('#music');
+const sound = $('#sound');
+music.volume = .35;
+function syncSound() {
+  sound.setAttribute('aria-pressed',String(!music.paused));
+  sound.lastElementChild.textContent = music.paused ? 'Musik aus' : 'Musik an';
+}
+music.onplay = music.onpause = syncSound;
+const startMusic = () => music.play().catch(()=>notify('Die Musik konnte nicht gestartet werden.'));
+sound.onclick = () => music.paused ? startMusic() : music.pause();
+
+const films = [
+  ['Falkau Ouverture','Im verschneiten Falkau setzt der Coro di Falkau zur Adventsoper an. Dann steigt Francesco ins Luftschiff. Über Paris wird aus dem Tenor ein Rapper und in der Tabagi wartet die letzte große Prüfung.','5nEu0I3tGVo'],
+  ['Der zweite Advent','Die zweite Kerze brennt. Zwischen Königskarawane und Nikolausstiefeln stellt sich Zecapi dem Griesgram. Für das Armdrücken mit Hank Hammer braucht er mehr als eine kräftige Stimme.','usYnh9khHKc'],
+  ['Der dritte Advent','In Bethlehem fehlt eine Wiege. Auf der Suche nach dem richtigen Geschenk fliegt der Zeppelin-Bus über Paris und New York. In der Wichtelwerkstatt hat jemand eine ganz eigene Idee.','le3O03iU0Sk'],
+  ['Der vierte Advent','Feuer, Rad und Rumkugel will Francesco höchstpersönlich erfunden haben. Als er die Raumzeit faltet, hebt Captain Lametta ab und der Zeppelin sammelt die Gäste für Bethlehem ein.','9kGERQgvGsA'],
+  ['Heiligabend','Am Nordpol ist alles verpackt. Sogar der Yeti. Nur die Schachtel für das Geburtstagskind ist leer. Ein kleiner Wichtel macht sich mit seinem Bett auf den Weg durch den Schnee.']
+];
+const exhibit = $('#exhibit');
+const posters = $$('.posters button');
+let selected = 0;
+function selectPoster(i) {
+  selected = (i+films.length)%films.length;
+  const [title,description,id] = films[selected];
+  $('.zoom img').src = posters[selected].firstElementChild.src;
+  $('.zoom img').alt = 'Filmplakat zu „'+title+'“';
+  $('#room').textContent = 'Exponat 0'+(selected+1)+' / 05';
+  $('#film-title').textContent = title;
+  $('#synopsis').textContent = description;
+  $('#youtube').hidden = !id;
+  $('#youtube').href = id ? 'https://www.youtube.com/watch?v='+id : '';
+  exhibit.scrollTop = 0;
+}
+posters.forEach((button,i) => button.onclick = () => {
+  selectPoster(i);
+  exhibit.showModal();
+});
+$('#tour').onclick = () => posters[0].click();
+const [before,after] = $$('#exhibit .paging button');
+before.onclick = () => selectPoster(selected-1);
+after.onclick = () => selectPoster(selected+1);
+function zoom(large) {
+  exhibit.classList.toggle('large',large);
+  $('.zoom').setAttribute('aria-label',large?'Plakat verkleinern':'Plakat vergrößern');
+}
+$('.zoom').onclick = () => zoom(!exhibit.classList.contains('large'));
+exhibit.onclose = () => zoom(false);
+exhibit.onkeydown = e => {
+  if (e.key === 'ArrowLeft') before.click();
+  if (e.key === 'ArrowRight') after.click();
+  if (e.key === 'Escape' && exhibit.classList.contains('large')) {
+    e.preventDefault();
+    zoom(false);
+  }
+};
+
+const cinema = $('#cinema');
+const video = $('video');
+const tracks = $('#tracks');
+const timeline = [
+  [0,'Auftakt'],[22.16,'Zecapi Air'],[45.04,'Ich leg die Erde auf'],[98.72,'Kanal zwei'],
+  [157.76,'Wer dreht die Welt?'],[195.60,'Lagos singt mit'],[224.48,'Einmal um den Block'],
+  [253.64,'Alle Neune'],[277.16,'Was der DJ hört'],[289.48,'Eine Sekunde vor zwölf'],[297.68,'Die ganze Welt springt']
+];
+let resumeMusic = false;
+function playFilm(file, title) {
+  resumeMusic = !music.paused;
+  music.pause();
+  $('#movie').textContent = title;
+  $('#problem').hidden = true;
+  video.src = 'welt/'+file+'.mp4';
+  $('#problem a').href = video.src;
+  if (file === 'heiligabend' && location.protocol !== 'file:') {
+    const captions = document.createElement('track');
+    Object.assign(captions,{kind:'subtitles',src:'welt/heiligabend.vtt',srclang:'de',label:'Deutsch · Dialoge'});
+    video.append(captions);
+  }
+  if (file === 'rappy-new-year') {
+    timeline.forEach(([time,label]) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.onclick = () => { video.currentTime = time; video.play().catch(()=>{}); };
+      tracks.append(b);
+    });
+  }
+  cinema.showModal();
+  video.play().catch(()=>{ if (video.error) $('#problem').hidden = false; });
+}
+video.ontimeupdate = () => {
+  if (!tracks.childElementCount) return;
+  const active = timeline.findLastIndex(([t])=>video.currentTime >= t);
+  Array.from(tracks.children).forEach((b,i)=>{
+    if (i===active) b.setAttribute('aria-current','true');
+    else b.removeAttribute('aria-current');
+  });
+};
+video.onerror = () => { if (cinema.open) $('#problem').hidden = false; };
+cinema.onclose = () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.replaceChildren();
+  video.load();
+  tracks.replaceChildren();
+  if (resumeMusic) startMusic();
+};
+$('#show').onclick = () => playFilm(selected===4?'heiligabend':'advent-'+(selected+1),films[selected][0]);
+$$('[data-film]').forEach(b=>b.onclick = () => playFilm(b.dataset.film,b.dataset.film==='trailer'?'Francesco Zecapi · Trailer':'Rappy New Year 2027 · Stadionsong'));
+$('#press').onclick = () => $('#media').showModal();
+$$('dialog').forEach(d => {
+  d.querySelector('.close').onclick = () => d.close();
+  d.addEventListener('click', e => {
+    if (e.target !== d) return;
+    const r = d.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) d.close();
+  });
+});
+$('#shareBtn').onclick = async () => {
+  const url = location.href.split('#')[0];
+  const title = 'Die Welt von Francesco Zecapi';
+  try {
+    if (navigator.share) await navigator.share({title,url});
+    else { await navigator.clipboard.writeText(url); notify('Link kopiert'); }
+  } catch(e) { if (e.name !== 'AbortError') prompt('Link zum Weitergeben',url); }
+};
+if (location.protocol === 'file:') {
+  $('#shareBtn').hidden = true;
+} else {
+  // Die öffentlichen Links verwenden die Ordneradressen.
+  $('a[href="xmas-game/index.html"]').href = 'xmas-game/';
+  $('a[href="xmas-greetings/index.html"]').href = 'xmas-greetings/';
+}
