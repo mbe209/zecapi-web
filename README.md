@@ -4,6 +4,7 @@
 
 Die [Startseite](index.html) verbindet drei Welten. Die Seite läuft statisch und benötigt keinen Build. GitHub Pages verwendet die [Projektadresse](https://mbe209.github.io/zecapi-web/).
 
+- [Silvester-Weltreise](silvester-games/index.html) · 27 Städte, zehn Minispiele, Tourkollektion und Stadionsong mit Aussprache V2. [Spieladresse](https://mbe209.github.io/zecapi-web/silvester-games/) · [Betrieb und Quellen](silvester-games/README.md).
 - [Adventsspiel](xmas-game/index.html) unter [xmas-game/](https://mbe209.github.io/zecapi-web/xmas-game/) mit den bisherigen Spielständen derselben Domain.
 - [Weihnachtspost](xmas-greetings/index.html) unter [xmas-greetings/](https://mbe209.github.io/zecapi-web/xmas-greetings/).
 - [Weiterleitung](greetings/index.html) für alte Karten und QR-Codes unter `greetings/`. Die Kartendaten bleiben im URL-Fragment. Den Ordner erhalten.
@@ -45,7 +46,7 @@ Der [Trailer](welt/trailer.mp4) dauert 30,5 Sekunden. Er kombiniert ausschließl
 
 ### Qualitätsprüfung und Betrieb
 
-Lokale Prüfung am 26.12.2026 mit HTML- und CSS-Parsern, Syntaxprüfung und isolierten Tests der Kapitel, der Galerie, des Medienwechsels und der Kartenkodierung. Desktop und Mobilgeräte noch visuell prüfen, die Wiedergabe über den Zielserver einschließlich Sprungmarken testen. Die sieben Videos belegen gemeinsam rund 499 MB. Die Ordner `welt/`, `xmas-game/`, `xmas-greetings/` und `greetings/` gemeinsam mit der Startseite ausliefern.
+Lokale Prüfung am 26.12.2026 mit HTML- und CSS-Parsern, Syntaxprüfung und isolierten Tests der Kapitel, der Galerie, des Medienwechsels und der Kartenkodierung. Desktop und Mobilgeräte noch visuell prüfen, die Wiedergabe über den Zielserver einschließlich Sprungmarken testen. Die sieben Videos belegen gemeinsam rund 499 MB. Die Ordner `welt/`, `silvester-games/`, `xmas-game/`, `xmas-greetings/` und `greetings/` gemeinsam mit der Startseite ausliefern.
 
 ## Anwendung 1: Adventsspiel
 

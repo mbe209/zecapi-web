@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rappy New Year 2027 · Zecapi Air</title>
+<meta name="theme-color" content="#09081c"><meta name="description" content="Zwei Platten und ein Hut. Mit Zecapi in der G6 durch die Silvesternacht, von Miami bis Honolulu. 27 Städte und 10 Minispiele.">
+<link rel="icon" href="assets/hat.svg"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="assets/earth.js"></script><script defer src="world.js"></script><script defer src="games.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+<a class="logo" href="../index.html#silvester" aria-label="Zur Zecapi-Website"><img src="assets/hat.svg" alt="">ZECAPI</a>
+<nav><button class="active" id="home"><i data-icon="world"></i>Weltreise</button><button id="arcade"><i data-icon="games"></i>Spiele</button><button id="book"><i data-icon="pass"></i>Reisepass</button></nav>
+<div class="tools"><button id="sound" class="round" aria-label="Ton einschalten"></button><button id="help" class="round" aria-label="Spielhilfe"><i data-icon="help"></i></button></div>
+</header>
+<main>
+<section class="hero">
+<div id="space">
+<div id="globe">
+<canvas id="earth" aria-label="Drehbare Weltkugel" tabindex="0"></canvas>
+<canvas id="route" aria-hidden="true"></canvas>
+<button id="marker"></button>
+<div id="jet"><img src="assets/12.webp" alt="Zecapi Air G6"></div>
+</div>
+<div class="zoom"><button class="round" id="plus" aria-label="Vergrößern">+</button><button class="round" id="minus" aria-label="Verkleinern">−</button><button class="round" id="locate" aria-label="Zum aktuellen Ort"><i data-icon="focus"></i></button></div>
+</div>
+<div class="intro">
+<div class="kicker"><b></b>ZECAPI AIR <span>✦</span> WORLD TOUR<b></b></div>
+<h1><img src="assets/title.svg" alt="Rappy New Year 2027"></h1>
+<p>Flieg mit Zecapi in der G6 um die Welt.<br>27 Städte, 10 Minispiele, eine Silvesternacht.</p>
+<button class="gold" id="start"></button>
+</div>
+<div id="flight" hidden><div class="kicker">ZECAPI AIR &nbsp; / &nbsp; G6</div><h2></h2><p></p><button class="minor">Landung vorziehen</button></div>
+</section>
+<section class="stops">
+<div class="line"><h2><i data-icon="path"></i>Flugroute</h2><span id="count"></span><div class="tools">
+<button id="all">Alle Stopps <i data-icon="grid"></i></button>
+<button class="round" id="back" aria-label="Vorherige Stopps"><i data-icon="left"></i></button><button class="round" id="next" aria-label="Nächste Stopps"><i data-icon="right"></i></button></div></div>
+<div id="strip"></div>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="heading"><div id="panel"></div><button class="round" aria-label="Schließen" id="close"><i data-icon="close"></i></button></dialog>
+<audio id="song" src="assets/stadionsong.mp3" preload="none" loop></audio>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="plane" clipPathUnits="objectBoundingBox"><path transform="scale(.0009765625 .00173611111)" d="M56 232L61 230 106 287 362 271Q359 258 370 246L345 190 334 190 337 182 201 185 220 176 339 165Q366 141 384 150L399 169 458 185 438 193 413 189 421 205Q480 161 503 201L743 83Q834 40 898 78Q969 89 973 109Q954 150 759 220L706 263Q760 283 861 296L853 258 860 258 882 297 769 310 683 311 619 310Q526 334 391 311L90 297ZM397 168L421 204 411 187Z"/></clipPath></defs></svg>
+</body></html>

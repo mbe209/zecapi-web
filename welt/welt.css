@@ -136,7 +136,8 @@ article .eyebrow{color:#85581e}
 #silvester h2 em{color:var(--gold)}
 #silvester h2 span{display:block;font:normal .29em/1.1 var(--serif);letter-spacing:.3em;margin-top:.7em;color:var(--gold)}
 #silvester p:not(.eyebrow,.roles){max-width:24em;text-shadow:0 1px 4px #170e1a}
-#silvester .cta{margin:30px auto 14px}
+#silvester .tour-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px 24px;margin-top:30px;max-width:48%}
+@media(max-width:740px){#silvester .tour-actions{max-width:none;justify-content:center;flex-direction:column}}
 small{display:block;font-size:13px}
 footer{padding:44px 0 25px;border-top:1px solid #d4ae68;text-align:center}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}

@@ -219,6 +219,7 @@ if (location.protocol === 'file:') {
   $('#shareBtn').hidden = true;
 } else {
   // Die öffentlichen Links verwenden die Ordneradressen.
+  $('a[href="silvester-games/index.html"]').href = 'silvester-games/';
   $('a[href="xmas-game/index.html"]').href = 'xmas-game/';
   $('a[href="xmas-greetings/index.html"]').href = 'xmas-greetings/';
 }
