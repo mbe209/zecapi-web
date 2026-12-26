@@ -8,13 +8,14 @@
   <meta name="description" content="Lerne Francesco Zecapi und seinen Zwilling in Mexiko kennen. Entdecke die fünf Weihnachtsfilme, verschicke einen Gruß und feiere Rappy New Year 2027.">
   <meta property="og:title" content="Die Welt von Francesco Zecapi">
   <meta property="og:description" content="Ein Opernsänger faltet Raum und Zeit. Seine Geschichte, die Weihnachtsausstellung und Rappy New Year 2027.">
-  <meta property="og:image" content="https://mbe209.github.io/zecapi-web/welt/Francesco-Zecapi.jpg">
+  <meta property="og:image" content="https://mbe209.github.io/zecapi-web/welt/Francesco-Zecapi.jpg?v=2">
   <meta property="og:image:alt" content="Der Maestro vor einem goldenen Zifferblatt im Sternenhimmel.">
   <meta property="og:type" content="website">
   <link rel="icon" href="xmas-greetings/assets/bilder/hut.svg">
   <link rel="preload" as="image" href="welt/himmel.webp">
-  <link rel="stylesheet" href="welt/welt.css">
-  <script defer src="welt/welt.js"></script>
+  <link rel="stylesheet" href="welt/welt.css?v=2">
+  <script defer src="welt/welt.js?v=2"></script>
+  <script defer src="welt/maestro.js"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -44,7 +45,10 @@
         <div class="stage">
           <div class="portrait">
             <img class="clock" src="welt/uhr.svg" alt="">
-            <img class="person" src="xmas-greetings/assets/bilder/zecapi.webp" fetchpriority="high" alt="Francesco Zecapi mit schwarzem Zylinder, geschwungenem Schnurrbart und weißer Seidenkrawatte.">
+            <button type="button" class="person" aria-label="Francesco Zecapi grüßen" disabled>
+              <img src="welt/maestro.webp" width="1254" height="1254" fetchpriority="high" alt="Francesco Zecapi im mitternachtsblauen Dreiteiler mit schwarzem Zylinder, Seidenkrawatte und Türkisnadel.">
+              <canvas aria-hidden="true" width="1" height="1"></canvas>
+            </button>
           </div>
           <div class="intro">
             <h1><span>Francesco</span> Zecapi</h1>
@@ -52,7 +56,6 @@
             <p class="pitch">Mit einem Lied auf den Lippen faltet er Raum und Zeit, um die Welt ein bisschen fröhlicher zu machen.</p>
             <div class="actions">
               <a class="cta" href="#geschichte"><svg><use href="#book"/></svg>Seine Geschichte</a>
-              <button class="watch" data-film="trailer"><span class="circle"><svg><use href="#play"/></svg></span>Trailer ansehen</button>
             </div>
           </div>
         </div>
@@ -63,8 +66,8 @@
       <div class="paper" id="geschichte">
         <div class="spread wrap">
           <div class="prints">
-            <img class="back" src="welt/oper.webp" alt="">
-            <figure><img id="scene" src="welt/saenger.webp" alt="Francesco singt auf der Opernbühne."><figcaption>Francesco Zecapi</figcaption></figure>
+            <img class="back" src="welt/loge.webp" alt="">
+            <figure><img id="scene" src="welt/arie.webp" alt="Francesco singt auf der Opernbühne."><figcaption>Francesco Zecapi</figcaption></figure>
             <svg class="seal" viewBox="0 0 112 112" aria-hidden="true">
               <defs><path id="ring" d="M56 56m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs>
               <circle cx="56" cy="56" r="52"/><circle cx="56" cy="56" r="49"/><circle cx="56" cy="56" r="34"/>
@@ -103,7 +106,10 @@
             <button><img loading="lazy" src="xmas-game/assets/poster4.webp" alt=""><span>4. Advent</span></button>
             <button><img loading="lazy" src="welt/poster5.webp" alt=""><span>Heiligabend</span></button>
           </div>
-          <button class="cta" id="tour">Rundgang starten <svg><use href="#arrow"/></svg></button>
+          <div class="actions">
+            <button class="cta" id="tour">Rundgang starten <svg><use href="#arrow"/></svg></button>
+            <button class="watch" data-film="trailer"><span class="circle"><svg><use href="#play"/></svg></span>Adventstrailer</button>
+          </div>
         </div>
       </div>
       <div class="activities">

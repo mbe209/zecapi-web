@@ -41,12 +41,19 @@ nav a[aria-current]:before{content:"";position:absolute;bottom:calc(17% - 2px);l
 .eq i:nth-child(5){animation-delay:-.8s}
 [aria-pressed=true] i{animation:pulse .69s ease-in-out infinite alternate}
 @keyframes pulse{from{transform:scaleY(.35)}to{transform:scaleY(1.3)}}
-.hero{background:linear-gradient(90deg,#002b3077,transparent 65%),url(himmel.webp) center/cover,#04484e;position:relative;isolation:isolate;overflow-x:clip;border-bottom:2px solid #dfb86c}
-.stage{height:clamp(590px,46vw,775px);display:flex;align-items:center;position:relative}
+.hero{z-index:1;background:linear-gradient(90deg,#002b3077,transparent 65%),url(himmel.webp) center/cover,#04484e;position:relative;isolation:isolate;overflow-x:clip;border-bottom:2px solid #dfb86c}
+.stage{isolation:isolate;height:clamp(590px,46vw,775px);display:flex;align-items:center;position:relative}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#021f25c9,transparent 24%),radial-gradient(ellipse at 29% 42%,#032a2d75,transparent 49%);z-index:-1}
 .portrait{position:absolute;inset:0 -8% 0 42%;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 97%,transparent 100%)}
 .person,.clock{position:absolute;left:49%;max-width:none;transform:translateX(-50%)}
-.person{height:94%;bottom:-1%;filter:drop-shadow(0 10px 26px #011b23a1)}
+.person{appearance:none;display:block;aspect-ratio:1;height:94%;bottom:-1%;filter:drop-shadow(0 10px 26px #011b23a1)}
+.person:disabled{opacity:1}
+.person:not(:disabled){pointer-events:auto}
+.person:focus-visible{outline-offset:-10px;border-radius:40%}
+.person img,.person canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.person canvas,.person.live img{visibility:hidden}
+.person.live canvas{visibility:visible}
+.gallery .actions{flex-wrap:wrap}
 .clock{width:auto;height:119%;top:-3%;opacity:.84;transform:translateX(-50%) rotate(12deg);mask-image:linear-gradient(to bottom,#0008,#000 22%,#000 65%,transparent 87%)}
 .intro{text-align:center;width:52%;margin-left:-1.8%;margin-bottom:2.5%;text-shadow:0 2px 12px #00242899}
 h1{font-size:clamp(114px,12.65vw,200px);letter-spacing:-.063em;line-height:1.04;margin-left:-.04em;padding-bottom:.06em;color:#ffdf94;background:linear-gradient(#ffebae 16%,#fff5ce 40%,#f2c26c 82%,#ffeaad);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 5px 8px #002a2f88)}

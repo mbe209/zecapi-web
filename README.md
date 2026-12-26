@@ -1,6 +1,6 @@
 # Die Welt von Francesco Zecapi
 
-**Stand 26. Dezember 2026 · Lokale Arbeitsfassung im Repository `zecapi-web`**
+**Stand 26. Dezember 2026 · Website im Repository `zecapi-web`**
 
 Die [Startseite](index.html) verbindet drei Welten. Die Seite läuft statisch und benötigt keinen Build. GitHub Pages verwendet die [Projektadresse](https://mbe209.github.io/zecapi-web/).
 
@@ -12,13 +12,19 @@ Die [Startseite](index.html) verbindet drei Welten. Die Seite läuft statisch un
 
 | Einstieg | Inhalt und Pflege |
 |---|---|
-| [Der Maestro](index.html#maestro) | Türkis, Gold und Beige. Originales freigestelltes Porträt und Signet aus der Weihnachtspost. Hintergrund, Zifferblatt und Notenlinien in `welt/`. Die Musik aus `assets/falkau.mp3` startet nur auf Wunsch. |
+| [Der Maestro](index.html#maestro) | Türkis, Gold und Beige. Interaktive [3D-Büste](welt/maestro.js) mit [neutralem Porträt im Dreiteiler](welt/maestro.webp). Hintergrund, Zifferblatt und Notenlinien in `welt/`. Die Musik aus `xmas-game/assets/falkau.mp3` startet nur auf Wunsch. |
 | [Der leere Platz](index.html#geschichte) | Neue fiktive Ursprungsgeschichte in vier Kapiteln. Francesco entdeckt die Zeitfalte nach der Auswanderung seines Zwillings nach Mexiko. Das erste Kapitel steht im HTML, die Fortsetzung im Array `chapters` in [welt.js](welt/welt.js). Bei Textänderungen auch die Pressefassung im ZIP nachführen. |
 | [Weihnachtsausstellung](index.html#weihnachten) | Rot, Tannengrün und Gold. Die fünf Filmplakate öffnen einen Rundgang mit Vergrößerung und lokalem Film. Links zu Grußkarten und Adventsspiel direkt unter der Ausstellung. Weitere YouTube-Links nur für Folgen 1–4 laut Reisealbum. |
 | [Rappy New Year 2027](index.html#silvester) | Lila und Gold. Standbildvorschau zum Stadionsong V6 mit Bildstand V2 und elf anwählbaren Kapiteln. Vier Sekunden Schwarzbild zu Beginn gehören zur Vorlage. |
 | [Pressepaket](welt/Zecapi-Presse.zip) | Kurzporträt, Erzählung, Signet, [Titelmotiv](welt/Francesco-Zecapi.jpg), Brüder, Filmplakat und Silvestermotiv. Keine Freigabe zur Lizenzvergabe. |
 
 Die [Gestaltung](welt/welt.css) nutzt die lokalen Inter-Schriften der Weihnachtspost und Systemschriften. Die Videos werden nur nach Anwahl geladen. Die Teilen-Schaltfläche steht über HTTP(S) zur Verfügung. Beim Wechsel der Zieldomain das Open-Graph-Bild im HTML aktualisieren.
+
+### Auftritt des Maestro
+
+Die Startseite, die Fotos der vier Kapitel, die Vorschau beim Teilen und das Titelbild des Pressepakets zeigen den Maestro ganzjährig im mitternachtsblauen Dreiteiler mit schwarzem Seidenrevers, heller Seidenkrawatte und Türkisnadel. Der schwarze Wintermantel und der Adventstrailer gehören ausschließlich in die Weihnachtswelt. Für Silvester bleibt der lila Anzug mit goldenem Zylinder erhalten.
+
+Die WebGL-Büste hat vier geschlossene Körper mit 60.896 Punkten und 121.776 Dreiecken. Hut, Krempe, Kopf und Anzug werden in JavaScript aufgebaut. Das Modell ist für eine frontale Ansicht mit kleinen Drehungen ausgelegt. Es folgt dem Mauszeiger und nickt beim Anklicken oder Antippen. Außerhalb des sichtbaren Bereichs oder während der Filmwiedergabe pausiert die Animation. Reduzierte Bewegung wird berücksichtigt. Ohne WebGL oder bei gesperrtem lokalen Texturzugriff wird das neutrale Porträt angezeigt. Die Weihnachtsfigur unter `xmas-greetings/` bleibt unabhängig.
 
 ### Medien und Schnitt
 

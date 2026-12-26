@@ -37,23 +37,23 @@ for (let i=0; i<64; i++) {
 const chapter = $('#chapter');
 const chapters = [
   { title:chapter.firstElementChild.textContent, paragraphs: $$('#chapter p').map(p=>p.textContent),
-    image:'saenger', back:'oper', caption:'Francesco Zecapi', alt:$('#scene').alt },
-  { title:'Der längste Tisch', image:'zwilling', back:'brueder', caption:'Sein Zwillingsbruder',
-    alt:'Sein Zwilling mit Sombrero, Poncho und Gitarre bei einem Besuch in Falkau.',
+    image:'arie', back:'loge', caption:'Francesco Zecapi', alt:$('#scene').alt },
+  { title:'Der längste Tisch', image:'gitarre', back:'weltkarte', caption:'Sein Zwillingsbruder',
+    alt:'Sein Zwilling spielt am langen Tisch in Mexiko Gitarre.',
     paragraphs:[
       'In Mexiko stellte der Bruder jeden Sonntag einen Tisch vor die Tür. Erst kamen die Kinder aus der Nachbarschaft, dann die Frau vom Kiosk und schließlich ein alter Herr, der seit dem Tod seiner Frau immer allein gegessen hatte.',
       'Bald reichte der Tisch bis um die Ecke. Der Bruder spielte Gitarre. Der alte Herr sang so falsch, dass er vor Lachen vom Stuhl fiel. Es war sein erstes Lachen seit einem Jahr.',
       'Wenig später fand Francesco eine Postkarte im Briefkasten. „Francesco, wir brauchen hier dringend einen Tenor“, hatte sein Bruder daraufgekritzelt.'
     ]},
-  { title:'Ein Knick im Atlantik', image:'raumzeit', back:'zeppelin', caption:'Die erste Zeitfalte',
-    alt:'Zecapi erklärt seine Entdeckung mit einem gefalteten Blatt an der Tafel.',
+  { title:'Ein Knick im Atlantik', image:'weltkarte', back:'zeppelin', caption:'Die erste Zeitfalte',
+    alt:'Francesco faltet die Weltkarte in seinem Musikzimmer.',
     paragraphs:[
       'Francesco breitete eine Weltkarte aus. Falkau hier, Mexiko da. Er faltete das Papier, bis die beiden Orte aufeinanderlagen, und sang versuchsweise ein hohes C in den Knick.',
       'Es roch nach geröstetem Mais. Aus der Garderobe kam ein Gitarrenakkord. Francesco öffnete die Tür und stand mit einem Fuß in der Oper und mit dem anderen in einer Schüssel Guacamole.',
       'Sein Bruder blies die Backen auf. Diesmal lachten beide so lange, dass die Uhren auf zwei Kontinenten stehen blieben.'
     ]},
-  { title:'Noch einen Stuhl', image:'brueder', back:'falkau', caption:'Wieder vereint in Falkau',
-    alt:'Francesco und sein Bruder begrüßen sich lachend am roten Bus.',
+  { title:'Noch einen Stuhl', image:'wiedersehen', back:'gitarre', caption:'Wieder vereint in Mexiko',
+    alt:'Francesco im Abendanzug und sein Bruder im Sombrero umarmen sich in Mexiko.',
     paragraphs:[
       'Seither faltet der Maestro Raum und Zeit, wann immer jemand fehlt. Neulich hat er einer Nachtschwester den Feierabend um eine Stunde verlängert. Gerade genug, um ihrer Tochter beim ersten Geigenkonzert zuzuhören.',
       'In Mexiko rückt sein Bruder jeden Sonntag die Tische zusammen und hält mit seiner Gitarre die Welt bei Laune. Am Kopfende steht immer ein freier Stuhl.',
@@ -197,7 +197,7 @@ cinema.onclose = () => {
   if (resumeMusic) startMusic();
 };
 $('#show').onclick = () => playFilm(selected===4?'heiligabend':'advent-'+(selected+1),films[selected][0]);
-$$('[data-film]').forEach(b=>b.onclick = () => playFilm(b.dataset.film,b.dataset.film==='trailer'?'Francesco Zecapi · Trailer':'Rappy New Year 2027 · Stadionsong'));
+$$('[data-film]').forEach(b=>b.onclick = () => playFilm(b.dataset.film,b.dataset.film==='trailer'?'Advent mit Zecapi · Trailer':'Rappy New Year 2027 · Stadionsong'));
 $('#press').onclick = () => $('#media').showModal();
 $$('dialog').forEach(d => {
   d.querySelector('.close').onclick = () => d.close();
