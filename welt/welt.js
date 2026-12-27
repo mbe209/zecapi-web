@@ -150,6 +150,11 @@ exhibit.onkeydown = e => {
 };
 
 const cinema = $('#cinema');
+const premiereLink = $('#premiere-link');
+const teaserLink = $('#teaser-link');
+teaserLink.href = premiereLink.href;
+const caption = premiereLink.querySelector('span');
+teaserLink.addEventListener('click', () => video.pause());
 const video = $('video');
 const tracks = $('#tracks');
 const timeline = [
@@ -163,6 +168,7 @@ function playFilm(file, title) {
   music.pause();
   $('#movie').textContent = title;
   $('#problem').hidden = true;
+  teaserLink.hidden = file !== 'rappy-teaser';
   if (file === 'rappy-teaser') video.poster = 'welt/rappy-cover.webp';
   else video.removeAttribute('poster');
   video.src = 'welt/'+file+'.mp4' + (file === 'rappy-teaser' ? '?v=3' : '');
@@ -228,11 +234,19 @@ if (location.protocol === 'file:') {
   $('a[href="xmas-greetings/index.html"]').href = 'xmas-greetings/';
 }
 
+// The YouTube screening starts 59 seconds before the globe and games unlock.
+const screening = Date.parse($('#waiting time').dateTime);
 const digits = $$('.digits b');
 let tick;
 function countDown() {
   clearTimeout(tick);
-  const remaining = premiere - Date.now();
+  const now = Date.now();
+  const remaining = screening - now;
+  const label = remaining > 0 ? 'Zur YouTube-Premiere' : 'Film auf YouTube ansehen';
+  if (caption.textContent !== label || !teaserLink.textContent) {
+    caption.textContent = label;
+    teaserLink.textContent = label + ' ↗';
+  }
   if (remaining > 0) {
     $('#waiting').hidden = false;
     $('#released').hidden = true;
@@ -244,6 +258,11 @@ function countDown() {
   }
   $('#waiting').hidden = true;
   const panel = $('#released');
+  if (now < premiere) {
+    panel.hidden = true;
+    tick = setTimeout(countDown, premiere - now);
+    return;
+  }
   if (!panel.hidden) return;
   const page = location.protocol === 'file:' ? 'index.html' : '';
   panel.innerHTML = '<p>Wann feiert die Welt? Entdecke mit mir 27 Städte und ihre Neujahrsbräuche.</p>' +

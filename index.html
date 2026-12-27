@@ -13,9 +13,9 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="xmas-greetings/assets/bilder/hut.svg">
   <link rel="preload" as="image" href="welt/himmel.webp">
-  <link rel="stylesheet" href="welt/welt.css?v=4">
+  <link rel="stylesheet" href="welt/welt.css?v=6">
   <script src="welt/premiere.js"></script>
-  <script defer src="welt/welt.js?v=7"></script>
+  <script defer src="welt/welt.js?v=9"></script>
   <script defer src="welt/maestro.js"></script>
 </head>
 <body>
@@ -128,12 +128,15 @@
           <p class="eyebrow">Silvester · Berlin</p>
           <h2 id="rap-title">Rappy <em>New Year</em></h2>
           <div id="waiting">
-            <time datetime="2026-12-31T23:59:59+01:00">31. Dezember 2026 · 23:59:59 Uhr MEZ</time>
-            <div class="digits" role="timer" aria-label="Bis zur Premiere">
+            <time datetime="2026-12-31T23:59:00+01:00">31. Dezember 2026 · 23:59 Uhr MEZ</time>
+            <div class="digits" role="timer" aria-label="Bis zur YouTube-Premiere">
               <span><b>–</b>Tage</span><span><b>–</b>Stunden</span><span><b>–</b>Minuten</span><span><b>–</b>Sekunden</span>
             </div>
             <noscript>Für den Countdown bitte JavaScript einschalten. <a href="welt/rappy-teaser.mp4?v=3">Teaser öffnen</a></noscript>
           </div>
+          <a class="cta" id="premiere-link" href="https://youtu.be/KI7CkQOLE2M" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#play"/></svg><span>Zur YouTube-Premiere</span> ↗
+          </a>
           <div id="released" hidden></div>
         </div>
         <button class="cover" data-film="rappy-teaser" aria-label="Teaser zu Rappy New Year 2027 abspielen, 47 Sekunden">
@@ -207,6 +210,7 @@
     <button class="close circle" aria-label="Film schließen"><svg><use href="#close"/></svg></button>
     <h3 id="movie"></h3>
     <video playsinline controls preload="none"></video>
+    <a id="teaser-link" target="_blank" rel="noopener noreferrer" hidden></a>
     <div id="tracks" aria-label="Kapitelwahl"></div>
     <p id="problem" hidden>Der Film konnte nicht gestartet werden. <a>MP4 direkt öffnen</a></p>
   </dialog>
