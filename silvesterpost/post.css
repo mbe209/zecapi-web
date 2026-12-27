@@ -37,7 +37,7 @@ button:active{transform:scale(.97)}
 .buttons,.links,.tools,#adjust{gap:12px;flex-wrap:wrap}
 .text,.idea,.links button{border:0;background:transparent;padding:0;min-height:40px}
 .text:hover,.links button:hover,.idea:hover{background:none;text-decoration:underline;text-underline-offset:5px}
-:focus-visible,input[type=radio]:focus-visible+span{outline:3px solid var(--gold);outline-offset:4px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,input[type=radio]:focus-visible+span{outline:3px solid var(--gold);outline-offset:4px}
 .poster{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;border-radius:16px;box-shadow:0 35px 80px #08011099,0 0 0 1px #e9be78a6;background:linear-gradient(#1b052025,#18091c 92%),url(media/welt.webp) center bottom/cover;transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .35s ease-out}
 #poster{aspect-ratio: .83;max-height:720px;width:100%}
 .poster:before,.poster:after{content:"";position:absolute;inset:12px;border:1px solid #ffe4ab8c;border-radius:7px;z-index:2;pointer-events:none}

@@ -18,6 +18,7 @@ for (const [,file] of markup.matchAll(/(?:src|href)="([^"#?]+)/g)){
   if (!file.includes('://')) assert.ok(fs.existsSync(path.resolve(__dirname,file)),file);
 }
 const premiere=Date.parse('2026-12-31T23:59:59+01:00');
+assert.ok(markup.includes('<button id="camera">Mit Kamera auftreten</button>'));
 assert.doesNotMatch(markup,/premiere\.js|data-guard|<html[^>]*hidden/);
 assert.match(read('../index.html'), /<section id="silvesterpost" aria-labelledby/);
 assert.doesNotMatch(read('../welt/welt.js'), /silvesterpost.*hidden/);
