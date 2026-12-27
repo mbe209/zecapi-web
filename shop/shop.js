@@ -17,15 +17,17 @@
   const price = cents => euro.format(cents / 100);
   const form = $('#preorder');
   const recipient = new URL(form.action).pathname.slice(1);
-  const categories = ['Alle','Kleidung','Kinder','Accessoires','Zuhause','Unterwegs','Sticker','Geschenksets'];
+  const college = 'Zeta Kappa Pi';
+  const categories = ['Alle',college,'Kleidung','Kinder','Accessoires','Zuhause','Unterwegs','Sticker','Geschenksets'];
   const preview = location.protocol === 'file:' && location.hash === '#vorschau';
   const key = 'zecapi.shop.v1' + (preview ? '.vorschau' : '');
   const detail = $('#detail'), cart = $('#cart');
   const winter = window.zecapiWinter;
-  let items = winter.items, motifs = winter.motifs, active = 'Alle', released = false;
+  const baseItems = [...winter.items,...window.zecapiCollege];
+  let items = baseItems, motifs = winter.motifs, active = location.hash==='#zeta'?college:'Alle', released = false;
   const itemById = id => items.find(i=>i.id===id);
   const sticker = id => motifs.find(s=>s.id===id);
-  const isNew = item => !winter.items.includes(item);
+  const isNew = item => !baseItems.includes(item);
   const normalize = s => s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const art = (src,alt='',lazy=false) => {
     const img = new Image();
@@ -72,8 +74,12 @@
   function render() {
     const q=normalize($('#query').value);
     const list=items.filter(i=>{
-      if(active==='Silvester' ? (!isNew(i) && !singleMotif(i)) : active!=='Alle' && i.category!==active) return false;
-      const terms=[i.id,i.category,i.type,i.name,i.info,isNew(i)?'Silvester Rappy New Year':'Weihnachten'];
+      if(active===college && !i.mark) return false;
+      if(active==='Silvester' && !isNew(i) && !singleMotif(i)) return false;
+      if(!['Alle',college,'Silvester'].includes(active) && i.category!==active) return false;
+      const tags=i.mark ? [college,'Zecapi ΖΚΠ ZKP CKP Campus College π',i.mark,i.description] :
+        [isNew(i)?'Silvester Rappy New Year':'Weihnachten'];
+      const terms=[i.id,i.category,i.type,i.name,i.info,...tags];
       if(singleMotif(i)) terms.push(...motifs.map(m=>m.id+' '+m.name+' '+m.quote));
       if(i.components) terms.push(...i.components.map(k=>heading(itemById(k))));
       const haystack=normalize(terms.join(' '));
@@ -108,6 +114,7 @@
     if(singleMotif(item)) return [['Motiv',motifs.map(m=>m.id)]];
     if(!item.pic) return item.components.flatMap(id=>options(itemById(id)));
     const sizes=['XS','S','M','L','XL','2XL','3XL'];
+    if(item.mark) return [['Größe',sizes]];
     if(item.type==='T-Shirt') return [['Schnitt',['Gerade','Tailliert']],['Shirtgröße',sizes]];
     if(['Weihnachtspullover','Hoodie','Zipperjacke'].includes(item.type)) return [['Größe',sizes]];
     if(item.type==='Kindershirt') return [['Kindergröße',['104','116','128','140','152','164']]];
@@ -170,6 +177,7 @@
       const pics = item.motifs ? [item.pic,...item.motifs.map(k=>sticker(k).pic)] :
         item.art ? [item.pic,item.art] : photos(item);
       const labels = item.motifs ? [item.name,...item.motifs.map(k=>sticker(k).quote)] :
+        item.mark ? [heading(item),item.mark+' · Motivansicht'] :
         item.art ? ['Beide Schnitte','Druckmotiv'] : item.components.map(id=>heading(itemById(id)));
       pics.forEach((pic,index)=>{
         const b=button('',()=>focusPhoto(index,pic,labels[index]));
@@ -326,11 +334,16 @@
   for (const pin of document.querySelectorAll('.showcase [data-product]')) {
     pin.onclick = () => showProduct(itemById(pin.dataset.product));
   }
-  $('#gift').onclick=()=>{
-    filterBy('Geschenksets',true);
+  function showCategory(category){
+    filterBy(category,true);
     $('#sortiment').scrollIntoView();
     $('#filters [aria-pressed=true]').focus({preventScroll:true});
-  };
+  }
+  $('#gift').onclick=()=>showCategory('Geschenksets');
+  $('#showCollege').onclick=()=>showCategory(college);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#zeta')filterBy(college,true);
+  });
 
   // Eine gemeinsame Uhr mit der Startseite. Vor der Freigabe kein Abruf des zweiten Katalogs.
   let timer,loading=false;
@@ -350,7 +363,7 @@
       loading=false;
       if(!preview&&Date.now()<shopRelease){refresh();return}
       const late=window.zecapiFinale;
-      items=[...late.items,...winter.items];motifs=[...winter.motifs,...late.motifs];
+      items=[...late.items,...baseItems];motifs=[...winter.motifs,...late.motifs];
       released=true;
       $('#issue').hidden=true;
       $('#preview').hidden=!preview;

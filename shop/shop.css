@@ -212,3 +212,21 @@ body {--paper:#fcf9f2;--deep:#03191d;background:var(--paper)}
   #filters button {font-size:12px;min-height:36px}
   .order,.find {padding-inline:10px}
 }
+
+/* Zeta Kappa Pi */
+#zeta{background:radial-gradient(ellipse at 80% 130%,#253237,transparent 65%),#020c0e;color:#fff4db;border-block:1px solid #bf934e}
+#zeta .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(28px,6vw,114px);padding-block:36px;width:var(--page)}
+#zeta img{width:clamp(210px,21vw,310px);height:auto;mix-blend-mode:lighten}
+#zeta h2{font-size:clamp(42px,5.2vw,86px);margin:10px 0 14px}
+#zeta blockquote{margin:0;max-width:36ch;font:clamp(20px,1.7vw,28px)/1.32 var(--serif);text-wrap:balance}
+#zeta .president{margin-top:12px;color:var(--gold);font-size:14px;text-wrap:balance}
+#showCollege{color:var(--deep);background:var(--gold);margin-top:20px}
+#showCollege:hover{background:#ffedc8}
+@media(max-width:740px){
+  #zeta .wrap{flex-direction:column;gap:18px;text-align:center;padding:26px 0}
+  #zeta img{width:150px}
+  #zeta .kicker{justify-content:center;font-size:10px}
+  #zeta blockquote{margin:auto}
+  #zeta .president{font-size:13px}
+  #showCollege{margin:18px auto 0}
+}
