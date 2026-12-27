@@ -2,6 +2,15 @@
 
 **Stand 27. Dezember 2026 · Website im Repository `zecapi-web`**
 
+## Freigegebene Neugestaltung · 27. Dezember 2026
+
+Die Neugestaltung von [Startseite](index.html) und [Shop](shop/index.html) wurde zur Veröffentlichung freigegeben. Die Hilfsseite `Abnahme.html` bleibt lokal und ist von Git ausgeschlossen.
+
+- [Bühne und Navigation](welt/buehne.css) verbinden Startseite und Shop. Eigene Bildflächen führen durch Maestro, die vier Kapitel der Brüder, Silvester, Advent und Winterkollektion. Die Erzähltexte sind unverändert. Die Kapitel führen jetzt in Seitenreihenfolge weiter zu Silvester.
+- Das Intro verwendet das neutrale Anzugporträt. Die Uhr liegt hinter dem Modell, die Notenlinien folgen der Bewegung im Vordergrund. Die Schaltfläche am rechten Rand hält das Intro an. Die Bewegungseinstellung des Betriebssystems hat Vorrang.
+- Die Bühnenbilder stammen aus dem bestehenden Webbestand. Neben den Kapitelbildern sind das [Silvester](welt/rappy.webp), [Advent](xmas-greetings/assets/bilder/weihnachtspost.webp) und [Winterkollektion](shop/winter.webp). Die drei Pluszeichen im Shop öffnen Z02, P01 und M02. Es gelten weiterhin die Bedingungen für Vorbestellungen.
+- Geprüft wurden lokale Verweise, HTML-Struktur, CSS-Syntax, JS-Syntax, Modellgeometrie und Textur. Navigation, Kapitelwechsel, Rundgang, Freischaltgrenzen, Produktmarkierungen, Suche und Warenkorb wurden mit simulierten DOM-Elementen geprüft. Die Programme für Globus und Spiele haben ihre vorhandenen Tests bestanden. Die lokalen Tests umfassen keine geräteübergreifende Prüfung von WebGL, Video und Ton. Keine Testbestellung.
+
 ## Shop · unverbindliche Vorbestellungen
 
 Der [Shop](shop/index.html) ist über die Navigation und das Schaufenster am Ende der Startseite erreichbar. Vor der Premiere enthält er 26 Verkaufspositionen und zehn auswählbare Sticker. Zum selben Zeitpunkt wie die Startseite lädt er 25 weitere Positionen mit sechs zusätzlichen Stickern zum Ende des YouTube-Countdowns um 23:59 Uhr MEZ. Die gemischten Sets folgen dem spätesten enthaltenen Produkt. Bei der Reisekollektion erscheinen nur Schirm und Flasche vorab. Der Einzelsticker bleibt eine Position mit später 16 Varianten. Die ältere Shirt-Entwurfssammlung bleibt im Entwurfsarchiv.
@@ -55,7 +64,7 @@ Die [Gestaltung](welt/welt.css) nutzt die lokalen Inter-Schriften der Weihnachts
 
 Die Startseite, die Fotos der vier Kapitel, die Vorschau beim Teilen und das Titelbild des Pressepakets zeigen den Maestro ganzjährig im mitternachtsblauen Dreiteiler mit schwarzem Seidenrevers, heller Seidenkrawatte und Türkisnadel. Der schwarze Wintermantel und der Adventstrailer gehören ausschließlich in die Weihnachtswelt. Für Silvester bleibt der lila Anzug mit goldenem Zylinder erhalten.
 
-Die WebGL-Büste hat vier geschlossene Körper mit 60.896 Punkten und 121.776 Dreiecken. Hut, Krempe, Kopf und Anzug werden in JavaScript aufgebaut. Das Modell ist für eine frontale Ansicht mit kleinen Drehungen ausgelegt. Es folgt dem Mauszeiger und nickt beim Anklicken oder Antippen. Außerhalb des sichtbaren Bereichs oder während der Filmwiedergabe pausiert die Animation. Reduzierte Bewegung wird berücksichtigt. Ohne WebGL oder bei gesperrtem lokalen Texturzugriff wird das neutrale Porträt angezeigt. Die Weihnachtsfigur unter `xmas-greetings/` bleibt unabhängig.
+Die WebGL-Büste hat vier geschlossene Körper mit 60.896 Punkten und 121.776 Dreiecken. Mit den drei modellierten Achtelnoten umfasst die Szene 63.992 Punkte und 127.536 Dreiecke. Hut, Krempe, Kopf und Anzug werden in JavaScript aufgebaut. Das Modell ist für eine frontale Ansicht mit kleinen Drehungen ausgelegt. Es folgt dem Mauszeiger und nickt beim Anklicken oder Antippen. Außerhalb des sichtbaren Bereichs oder während der Filmwiedergabe pausiert die Animation. Reduzierte Bewegung wird berücksichtigt. Bei direktem Dateiaufruf lädt [maestro-lokal.js](welt/maestro-lokal.js) die identischen WebP-Bytes als Daten-URL. Nach einem Texturwechsel dort den Base64-Inhalt von maestro.webp erneuern. Ohne WebGL oder bei einem Ladefehler bleibt das neutrale Porträt sichtbar. Die Weihnachtsfigur unter `xmas-greetings/` bleibt unabhängig.
 
 ### Medien und Schnitt
 

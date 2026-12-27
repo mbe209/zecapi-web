@@ -79,6 +79,42 @@
       [339,359,871,-207,258],[353,370,855,-173,216]
     ],144,4,null,-.053,10);
 
+    // Drei plastische Achtelnoten. Die zweite Attributgruppe kodiert hier
+    // den Mittelpunkt und eine negative Kennung statt der Porträtprojektion.
+    function note(cx,cy,scale,id) {
+      function sweep(steps,section) {
+        const sides=24;
+        for(let j=0;j<=steps;j++) {
+          const base=points.length/6;
+          for(let i=0;i<sides;i++) {
+            const angle=i*2*Math.PI/sides;
+            const [x,y,z]=section(j/steps,Math.sin(angle),Math.cos(angle));
+            points.push(cx+x*scale,cy+y*scale,z*scale,cx,cy,-id);
+            if(j) {
+              const a=base+i,b=base+(i+1)%sides;
+              triangles.push(a-sides,b-sides,a,b-sides,b,a);
+            }
+          }
+        }
+      }
+      sweep(16,(v,s,c)=>{
+        const r=Math.sin(v*Math.PI), x=26*r*s;
+        return [x,38-16*Math.cos(v*Math.PI)-x*.33,13*r*c];
+      });
+      sweep(4,(v,s,c)=>{
+        const r=(v===0 || v===1) ? .01 : 4;
+        return [22+r*s,[-59,-58,-9,30,31][v*4],r*c];
+      });
+      sweep(20,(v,s,c)=>{
+        const width=10*Math.sin(Math.PI*v)**.73;
+        const x=22+29*Math.sin(Math.PI*v*.86)**1.85;
+        return [x+width*s,-59+66*v,.53*width*c-10*Math.sin(v*Math.PI)];
+      });
+    }
+    note(196,405,1.05,1);
+    note(1044,488,.83,2);
+    note(289,679,.56,3);
+
     const normals=new Float32Array(points.length/2);
     for(let i=0;i<triangles.length;i+=3) {
       const a=triangles[i]*6,b=triangles[i+1]*6,c=triangles[i+2]*6;
@@ -98,16 +134,35 @@
   const vertex=`
     attribute vec3 position, projection, normal;
     uniform vec3 pose;
-    uniform float lift;
+    uniform float lift, time;
     varying highp vec3 uv;
     varying mediump vec3 lighting;
     mat2 turn(float a) { return mat2(cos(a),-sin(a),sin(a),cos(a)); }
     void main() {
       uv=projection;
+      if(projection.x > 2.) {
+        float key=-projection.z;
+        float phase=time*.79+key*2.3;
+        float signX=key==2.?-1.:1.;
+        mat2 spin=turn(.6*sin(phase)+pose.x*2.);
+        mat2 lean=turn(signX*.39+sin(phase*.71)*.14);
+        vec3 q=vec3(position.xy-projection.xy,position.z);
+        vec3 m=normalize(normal+vec3(0.,0.,.00001));
+        q.xz=spin*q.xz; m.xz=spin*m.xz;
+        q.xy=lean*q.xy; m.xy=lean*m.xy;
+        q.xy+=projection.xy+vec2(cos(phase)*17.+pose.x*97.,sin(phase)*29.+pose.y*105.);
+        float shine=pow(max(0.,dot(m,normalize(vec3(-.4,-.7,.65)))),9.);
+        float band=smoothstep(.35,.8,cos(10.*m.y-2.1*m.x));
+        lighting=mix(vec3(.39,.17,.036),vec3(.99,.74,.28),.53-.39*m.y+.21*band)
+                +vec3(.76,.71,.52)*shine+vec3(.33,.31,.16)*pow(1.-abs(m.z),3.);
+        gl_Position=vec4((q.x-627.)/627.,(627.-q.y)/627.,-(q.z+430.)/1024.,1.);
+        return;
+      }
       vec3 p=position-vec3(626.,581.,55.);
+      float restDepth=p.z;
       float head=1.-smoothstep(588.,816.,position.y);
       float body=1.-smoothstep(950.,1254.,position.y);
-      mat2 yaw=turn(pose.x*(.12*body+.88*head));
+      mat2 yaw=turn(pose.x*(.22*body+.78*head));
       mat2 pitch=turn(pose.y*head);
       mat2 roll=turn(pose.z*head);
       p.xz=yaw*p.xz; p.yz=pitch*p.yz; p.xy=roll*p.xy;
@@ -118,7 +173,14 @@
       float teal=pow(max(0.,dot(n,normalize(vec3(.86,-.18,.59)))),18.);
       float cloth=1.-smoothstep(305.,370.,position.y)+smoothstep(685.,815.,position.y);
       lighting=(vec3(1.,.73,.41)*gold+vec3(.29,.83,.88)*teal)*(.008+.059*cloth);
-      lighting+=vec3(.018,.014,.006)*(1.-n.z);
+      // Streiflicht an den Silhouetten und wandernder Glanz auf der Seide.
+      float rim=pow(1.-clamp(n.z,0.,1.),2.);
+      vec3 side=mix(vec3(1.,.57,.14),vec3(.04,.77,.94),smoothstep(-.4,.4,n.x));
+      lighting+=side*rim*(.065+.13*cloth);
+      float silk=pow(max(0.,dot(n,normalize(vec3(.43+pose.x,-.32,1.)))),40.);
+      lighting+=vec3(.095,.092,.084)*silk*cloth;
+      // Relativ zur frontalen Aufnahme bleibt die Ruhelage pixelgenau.
+      p.xy*=(3100.-restDepth)/(3100.-p.z);
       p+=vec3(626.,581.,55.);
       gl_Position=vec4((p.x-627.)/627.,(627.-p.y)/627.,-p.z/1024.,1.);
     }`;
@@ -128,6 +190,7 @@
     varying highp vec3 uv;
     varying mediump vec3 lighting;
     void main() {
+      if(uv.x>2.) { gl_FragColor=vec4(lighting,1.); return; }
       vec4 c=texture2D(portrait,uv.xy);
       if(uv.z<-.16 || c.a<.05 || uv.y<0.) discard;
       vec3 color=mix(vec3(.054,.047,.046),c.rgb,smoothstep(-.22,.04,uv.z));
@@ -172,7 +235,9 @@
     gl.enable(gl.CULL_FACE);
     gl.frontFace(gl.CW);
     const pose=gl.getUniformLocation(program,'pose'), lift=gl.getUniformLocation(program,'lift');
-    return (yaw,pitch,roll,dy)=>{
+    const time=gl.getUniformLocation(program,'time');
+    return (yaw,pitch,roll,dy,seconds=0)=>{
+      gl.uniform1f(time,seconds);
       gl.uniform3f(pose,yaw,pitch,roll);
       gl.uniform1f(lift,dy);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -185,36 +250,59 @@
   const hero=host.closest('.hero');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
-  if(!gl) return;
+  const dial=hero.querySelector('.dial'), stave=hero.querySelector('.stave');
+  const toggle=document.querySelector('#motion');
+  let paused=false,elapsed=0;
+  const still=()=>paused || motion.matches;
+  function setMotion() {
+    toggle.hidden=motion.matches;
+    toggle.title=paused?'Bewegung fortsetzen':'Bewegung pausieren';
+    toggle.setAttribute('aria-label',toggle.title);
+    toggle.querySelector('use').setAttribute('href',paused?'#play':'#pause');
+    hero.classList.toggle('still',still());
+    host.disabled=still() || !render;
+    last=-1000;
+    schedule();
+  }
+  toggle.onclick=()=>{paused=!paused;setMotion()};
+  motion.addEventListener('change',setMotion);
   let render,frame=0,last=-1000,visible=false,resize=true;
   let x=0,y=0,xx=0,yy=0,bow=-Infinity;
   function schedule() {
-    if(render && !frame && visible && !document.hidden && !document.querySelector('dialog[open]'))
+    if(!frame && visible && !document.hidden && !document.querySelector('dialog[open]'))
       frame=requestAnimationFrame(draw);
   }
   function draw(ms) {
     frame=0;
-    if(!visible || !render || gl.isContextLost() || document.querySelector('dialog[open]')) return;
-    if(!motion.matches && ms-last<32 && !resize) return schedule();
-    if(resize) {
+    if(!visible || document.hidden || document.querySelector('dialog[open]')) return;
+    if(!still() && ms-last<32 && !(resize && render)) return schedule();
+    if(resize && render) {
       const dim=Math.min(size,Math.ceil(host.clientWidth*Math.min(devicePixelRatio,2)));
       if(!dim)return;
       canvas.width=canvas.height=dim;
       gl.viewport(0,0,dim,dim);
       resize=false;
     }
-    const blend=1-Math.exp(-Math.min(ms-last,90)/145);
+    const delta=Math.min(ms-last,70);
+    const blend=1-Math.exp(-delta/145);
     last=ms;
+    if(!still()) elapsed+=delta;
     xx+=(x-xx)*blend;
     yy+=(y-yy)*blend;
-    const t=ms/1000,d=(ms-bow)/1000;
+    const t=elapsed/1000,d=(elapsed-bow)/1000;
     const nod=d>=0 && d<1.38 ? Math.sin(d*Math.PI/1.38)**2 : 0;
-    if(motion.matches)render(0,0,0,0);
-    else render(.135*xx+.031*Math.sin(t*.92),.041*yy+.078*nod+.01*Math.sin(t*1.48),
-                .012*Math.sin(t*.81)-.039*nod, -3.1*Math.sin(t*1.84)+nod*8);
-    host.classList.add('live');
-    host.disabled=motion.matches;
-    if(!motion.matches)schedule();
+    const dx=still()?0:xx, dy=still()?0:yy;
+    const angle=still()?0:Math.sin(t*.23)*4;
+    dial.style.transform='translate3d('+(-dx*13)+'px,'+(-dy*9)+'px,-16px) rotateY('+(-13-dx*8)+'deg) rotateX('+(7+dy*6)+'deg) rotateZ('+(9+angle)+'deg)';
+    stave.style.transform='translate3d('+(dx*12)+'px,'+(dy*6+angle)+'px,0)';
+    if(render) {
+      if(still()) render(0,0,0,0);
+      else render(.175*xx+.038*Math.sin(t*.76),.05*yy+.09*nod+.012*Math.sin(t*1.35),
+                  .012*Math.sin(t*.81)-.042*nod, -3.1*Math.sin(t*1.84)+nod*10,t);
+      host.classList.add('live');
+      host.disabled=still();
+    }
+    if(!still())schedule();
   }
   function init() {
     try {
@@ -224,14 +312,15 @@
     } catch (error) { console.warn('Statisches Porträt',error); }
   }
   hero.addEventListener('pointermove',ev=>{
-    if(ev.pointerType==='touch'|| motion.matches)return;
+    if(still() || (ev.pointerType==='touch' && !host.contains(ev.target)))return;
     const r=host.getBoundingClientRect();
     const clamp=n=>Math.min(1,Math.max(-1,n));
     x=clamp(2*(ev.clientX-r.left)/r.width-1);
     y=clamp(2*(ev.clientY-r.top)/r.height-.7);
   });
   hero.addEventListener('pointerleave',()=>{x=y=0});
-  host.addEventListener('click',()=>{bow=performance.now();schedule()});
+  host.addEventListener('pointerup',ev=>{if(ev.pointerType==='touch')x=y=0});
+  host.addEventListener('click',()=>{bow=elapsed;schedule()});
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
     render=null;
@@ -243,6 +332,14 @@
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(host);
   document.addEventListener('visibilitychange',schedule);
   document.addEventListener('close',schedule,true);
-  motion.addEventListener('change',schedule);
-  photo.decode().then(init).catch(()=>{});
+  setMotion();
+  if(!gl)return;
+  const load=()=>photo.decode().then(init).catch(()=>{});
+  if(location.protocol==='file:') {
+    // Die identische WebP-Textur als Daten-URL bleibt lokal für WebGL lesbar.
+    const texture=document.createElement('script');
+    texture.src='welt/maestro-lokal.js';
+    texture.onload=load;
+    document.head.append(texture);
+  } else load();
 })();

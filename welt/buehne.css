@@ -1,0 +1,69 @@
+/* Gemeinsamer Kopf und Bühnentypografie für Startseite und Shop */
+:root {
+  --night:#04191d;
+  --gold:#f3cd85;
+  --cream:#fff8e9;
+  --metal:linear-gradient(112deg,#f9dfaa,#edbf70 82%,#f7d897);
+  --serif:"Baskerville","Iowan Old Style","Times New Roman",serif;
+  --header:78px;
+  --bar:var(--header);
+  --page:min(87%,1380px);
+}
+.mast {background:#03191df7;color:var(--cream);border-bottom:1px solid #efd6a429;z-index:9}
+.mast .bar {width:min(90%,1500px);margin:auto;height:calc(var(--header) - 1px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.mast .logo,.home footer .logo {font:normal 35px/1 var(--serif);letter-spacing:-.04em;gap:11px;width:max-content;color:var(--cream)}
+.mast .logo svg,.home footer .logo svg {width:39px;height:auto;fill:var(--gold);stroke:none}
+.mast nav {display:flex;align-items:stretch;gap:clamp(22px,3vw,54px);height:100%;font-size:14px;font-weight:600}
+.mast nav a {display:flex;align-items:center;position:relative;transition:color .25s}
+.mast nav a span {margin-right:.27em}
+.mast nav a:after {content:"";position:absolute;inset:auto 0 17% 0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.mast nav a:is([aria-current],:hover) {color:var(--gold)}
+.mast nav a:is([aria-current],:hover):after {transform:scaleX(1)}
+.mast .shop-link svg {width:17px;height:17px;margin-right:7px}
+.mast #openCart,.mast #sound {justify-self:end;display:flex;gap:10px;align-items:center;font:600 13px Inter,sans-serif;min-height:42px;border:1px solid #f8d59461;border-radius:30px;padding:8px 16px}
+.mast #sound:hover,.mast #openCart:hover {background:#ffffff12;border-color:var(--gold)}
+.home h1 em,.home h2 em,.banner h1 em {
+  color:var(--gold);font-weight:400;
+  background:linear-gradient(165deg,#fff1bc 10%,#face79 52%,#e0a359 77%,#ffda82);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  padding-right:.12em;
+}
+.home .cta,.banner .gold {border-radius:50px;background:var(--metal);border:1px solid #ffeab0ba;color:#101f20;font:600 15px Inter,sans-serif;min-height:54px;padding:0 25px;gap:16px;box-shadow:0 6px 24px #0002,inset 0 1px 2px #fff3cc70}
+.home .cta:hover,.banner .gold:hover {background:#ffe5a7;box-shadow:0 4px 24px #edba5440}
+.home .eyebrow,.banner .kicker {letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:14px;font:600 12px/1.5 Inter,sans-serif}
+.home .eyebrow:before,.banner .kicker:before {content:"";display:block;width:52px;height:9px;clip-path:polygon(0 44%,85% 44%,92% 0,100% 50%,92% 100%,85% 56%,0 56%);background:currentColor}
+.home .eyebrow:after,.banner .kicker:after {display:none}
+@media(max-width:1050px) {
+  .mast .bar {width:93%}
+  .mast .logo {font-size:30px;gap:7px}
+  .mast .logo svg {width:34px}
+  .mast nav {gap:19px;font-size:13px}
+  .mast #openCart,.mast #sound {padding:8px 11px;font-size:12px}
+  .home .cta,.banner .gold {font-size:14px;min-height:49px;gap:10px;padding:0 19px}
+}
+@media(max-width:900px) {
+  .mast nav {gap:15px}
+  .mast #openCart span,.mast nav a span {display:none}
+  .mast .bar {display:flex;justify-content:space-between}
+  .mast .shop-link svg {display:none}
+  .home .cta,.banner .gold {font-size:13px;gap:8px;padding:0 16px}
+}
+@media(max-width:740px) {
+  :root {--header:99px;--page:89%}
+  .mast .bar {width:100%;align-content:center;flex-wrap:wrap;padding:6px 5% 0}
+  .mast .logo {font-size:28px}
+  .mast .logo svg {width:32px}
+  .mast nav {height:44px;order:3;flex:0 0 100%;justify-content:space-between;gap:0;font-size:clamp(11px,3.02vw,14px)}
+  .mast nav a {padding:0}
+  .mast nav a:after {bottom:3px}
+  .mast #openCart span {display:block}
+  .mast #sound,.mast #openCart {min-height:36px;padding:6px 12px;gap:8px}
+  .home .eyebrow,.banner .kicker {font-size:10px;gap:10px;letter-spacing:.17em}
+  .home .eyebrow:before,.banner .kicker:before {width:35px}
+  .home .intro .eyebrow:after,.home .advent .eyebrow:after,.home .premiere .eyebrow:after,.home .shop-window .eyebrow:after,.banner .kicker:after {display:block;content:"";width:35px;background:currentColor;height:9px;clip-path:polygon(0 44%,85% 44%,92% 0,100% 50%,92% 100%,85% 56%,0 56%);transform:rotate(180deg)}
+}
+@media(max-width:370px) {
+  .mast .bar {padding-inline:3.5%}
+  .mast nav {font-size:10.5px}
+  .home .cta,.banner .gold {font-size:12px;padding:0 13px;gap:6px}
+}

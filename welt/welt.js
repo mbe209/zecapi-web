@@ -10,13 +10,13 @@ function notify(text) {
 }
 
 // Ausstellung und Weihnachtsgeschichte teilen sich den Menüpunkt Weihnachten.
-const nav = $$('nav a[href^="#"]');
-const christmasLink = $('nav a[href="#weihnachten"]');
-const activities = $('.activities');
+const nav = $$('nav a');
+const sections = nav.map(a => $(a.hash || '#shop'));
 function markSection() {
-  const edge = window.innerHeight * .35;
-  let active = nav.findLast(a => $(a.hash).getBoundingClientRect().top <= edge) || nav[0];
-  if (activities.getBoundingClientRect().top <= edge || window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = christmasLink;
+  const edge = Math.max($('header').offsetHeight + 10, innerHeight * .35);
+  let index = sections.findLastIndex(section => section.getBoundingClientRect().top <= edge);
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) index = nav.length-1;
+  const active = nav[Math.max(0,index)];
   if (active.hasAttribute('aria-current')) return;
   nav.forEach(a => a.removeAttribute('aria-current'));
   active.setAttribute('aria-current', 'location');
@@ -39,22 +39,22 @@ for (let i=0; i<64; i++) {
 const chapter = $('#chapter');
 const chapters = [
   { title:chapter.firstElementChild.textContent, paragraphs: $$('#chapter p').map(p=>p.textContent),
-    image:'arie', back:'loge', caption:'Francesco Zecapi', alt:$('#scene').alt },
-  { title:'Der längste Tisch', image:'gitarre', back:'weltkarte', caption:'Sein Zwillingsbruder',
+    image:'arie', caption:'Francesco Zecapi', alt:$('#scene').alt },
+  { title:'Der längste Tisch', image:'gitarre', caption:'Sein Zwillingsbruder',
     alt:'Sein Zwilling spielt am langen Tisch in Mexiko Gitarre.',
     paragraphs:[
       'In Mexiko stellte der Bruder jeden Sonntag einen Tisch vor die Tür. Erst kamen die Kinder aus der Nachbarschaft, dann die Frau vom Kiosk und schließlich ein alter Herr, der seit dem Tod seiner Frau immer allein gegessen hatte.',
       'Bald reichte der Tisch bis um die Ecke. Der Bruder spielte Gitarre. Der alte Herr sang so falsch, dass er vor Lachen vom Stuhl fiel. Es war sein erstes Lachen seit einem Jahr.',
       'Wenig später fand Francesco eine Postkarte im Briefkasten. „Francesco, wir brauchen hier dringend einen Tenor“, hatte sein Bruder daraufgekritzelt.'
     ]},
-  { title:'Ein Knick im Atlantik', image:'weltkarte', back:'zeppelin', caption:'Die erste Zeitfalte',
+  { title:'Ein Knick im Atlantik', image:'weltkarte', caption:'Die erste Zeitfalte',
     alt:'Francesco faltet die Weltkarte in seinem Musikzimmer.',
     paragraphs:[
       'Francesco breitete eine Weltkarte aus. Falkau hier, Mexiko da. Er faltete das Papier, bis die beiden Orte aufeinanderlagen, und sang versuchsweise ein hohes C in den Knick.',
       'Es roch nach geröstetem Mais. Aus der Garderobe kam ein Gitarrenakkord. Francesco öffnete die Tür und stand mit einem Fuß in der Oper und mit dem anderen in einer Schüssel Guacamole.',
       'Sein Bruder blies die Backen auf. Diesmal lachten beide so lange, dass die Uhren auf zwei Kontinenten stehen blieben.'
     ]},
-  { title:'Noch einen Stuhl', image:'wiedersehen', back:'gitarre', caption:'Wieder vereint in Mexiko',
+  { title:'Noch einen Stuhl', image:'wiedersehen', caption:'Wieder vereint in Mexiko',
     alt:'Francesco im Abendanzug und sein Bruder im Sombrero umarmen sich in Mexiko.',
     paragraphs:[
       'Seither faltet der Maestro Raum und Zeit, wann immer jemand fehlt. Neulich hat er einer Nachtschwester den Feierabend um eine Stunde verlängert. Gerade genug, um ihrer Tochter beim ersten Geigenkonzert zuzuhören.',
@@ -68,7 +68,7 @@ const more = $('.more');
 function readChapter(n) {
   if (!chapters[n]) return;
   current = n;
-  const {title,paragraphs,image,back,caption,alt} = chapters[n];
+  const {title,paragraphs,image,caption,alt} = chapters[n];
   const heading = document.createElement('h2');
   heading.textContent = title;
   chapter.replaceChildren(heading,...paragraphs.map(text => {
@@ -78,20 +78,22 @@ function readChapter(n) {
   }));
   $('#scene').src = 'welt/'+image+'.webp';
   $('#scene').alt = alt;
-  $('.back').src = 'welt/'+back+'.webp';
-  $('.back').alt = '';
+  $('#counter').style.setProperty('--progress', (n+1)*100/chapters.length+'%');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#scene').animate([{opacity:.4, transform:'scale(1.025)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
+  }
   $('figcaption').textContent = caption;
   $('#counter').firstChild.textContent = '0'+(n+1)+' ';
   $('#counter').setAttribute('aria-label', 'Kapitel '+(n+1)+' von '+chapters.length);
   prev.disabled = !n;
   next.disabled = n === chapters.length-1;
-  more.firstChild.textContent = next.disabled ? 'Zum Advent ' : 'Weiterlesen ';
+  more.firstChild.textContent = next.disabled ? 'Zu Silvester ' : 'Weiterlesen ';
   if (matchMedia('(max-width:740px)').matches || chapter.getBoundingClientRect().top < $('header').offsetHeight)
-    $('article').scrollIntoView({block:'start'});
+    $('#geschichte').scrollIntoView({block:'start'});
 }
 prev.onclick = () => readChapter(current-1);
 next.onclick = () => readChapter(current+1);
-more.onclick = () => next.disabled ? location.hash = 'weihnachten' : readChapter(current+1);
+more.onclick = () => next.disabled ? location.hash = 'silvester' : readChapter(current+1);
 
 const music = $('#music');
 const sound = $('#sound');

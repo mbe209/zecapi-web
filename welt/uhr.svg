@@ -15,13 +15,22 @@
  <path id="ray" d="M0 -211 Q-4-158 -28-127L0 0 28-127Q4-158 0-211Z"/>
  <g id="r"><use href="#ray"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/></g>
 </defs>
+<!-- Polierte Ränder und die zurückgesetzte Minutenskala. -->
 <g stroke="url(#brass)">
+ <circle r="344" stroke="#382611" stroke-width="9"/>
+ <circle r="346" stroke-width="5"/>
+ <circle r="348.5" stroke="#ffedaa" opacity=".8"/>
+ <circle r="332" stroke="#041b1f" opacity=".57" stroke-width="18"/>
+ <circle r="316" stroke="#472b10" stroke-width="8"/>
+ <circle r="318" stroke-width="5"/>
+ <circle r="316" stroke="#ffefa6" opacity=".82"/>
+ <circle r="263" stroke="#04282b" stroke-width="49" opacity=".46"/>
  <circle r="388" stroke-dasharray="2 13" opacity=".6"/><circle r="370" stroke-width=".7"/><circle r="347"/><circle r="342" stroke-dasharray="1 4" stroke-width="4"/><circle r="317" stroke-width="2"/><circle r="312"/><circle r="301" stroke-width="10" stroke-dasharray=".8 6.2" opacity=".55"/>
- <circle r="288" stroke-width=".9"/><circle r="235" stroke-width="2.4"/><circle r="228"/><circle r="220" stroke-dasharray="1 5" stroke-width="6"/><circle r="214"/>
+ <circle r="288" stroke-width=".9"/><circle r="235" stroke-width="4"/><circle r="228"/><circle r="220" stroke-dasharray="1 5" stroke-width="6"/><circle r="214"/>
  <circle r="171" opacity=".6"/><circle r="156" stroke-width="2" opacity=".6"/>
  <ellipse rx="389" ry="176" transform="rotate(-39)" opacity=".72"/>
  <ellipse rx="392" ry="160" transform="rotate(41)" opacity=".6"/>
- <g opacity=".55"><use href="#r"/><use href="#r" transform="rotate(90)"/><use href="#r" transform="rotate(180)"/><use href="#r" transform="rotate(270)"/></g>
+ <g opacity=".28"><use href="#r"/><use href="#r" transform="rotate(90)"/><use href="#r" transform="rotate(180)"/><use href="#r" transform="rotate(270)"/></g>
 </g>
 <use href="#q"/><use href="#q" transform="rotate(90)"/><use href="#q" transform="rotate(180)"/><use href="#q" transform="rotate(270)"/>
 <g font-family="Baskerville,Times New Roman,serif" text-anchor="middle" fill="url(#brass)" font-size="46">

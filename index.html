@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062f32">
+  <meta name="theme-color" content="#04191d">
   <title>Francesco Zecapi – Der Maestro zwischen Raum und Zeit</title>
   <meta name="description" content="Lerne Francesco Zecapi und seinen Zwilling in Mexiko kennen. Entdecke die fünf Weihnachtsfilme, verschicke einen Gruß und feiere Rappy New Year 2027.">
   <meta property="og:title" content="Die Welt von Francesco Zecapi">
@@ -13,22 +13,24 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="xmas-greetings/assets/bilder/hut.svg">
   <link rel="preload" as="image" href="welt/himmel.webp">
-  <link rel="stylesheet" href="welt/welt.css?v=10">
+  <link rel="stylesheet" href="welt/welt.css?v=11">
+  <link rel="stylesheet" href="welt/buehne.css">
   <script src="welt/premiere.js?v=2"></script>
-  <script defer src="welt/welt.js?v=10"></script>
-  <script defer src="welt/maestro.js"></script>
+  <script defer src="welt/welt.js?v=11"></script>
+  <script defer src="welt/maestro.js?v=2"></script>
 </head>
-<body>
+<body class="home">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.7Q7 3 8.6 4L20 11Q21.7 12 20 13L8.6 20Q7 21 7 19.3Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3.8 5 3.6 1.5 4.5v14C5 17.6 9 17.8 12 20c3-2.2 7-2.4 10.5-1.5v-14C19 3.6 15 3.8 12 6V20"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.6 7.5h14.8l1.5 13.7H3.1zM8.5 10V6a3.5 3.5 0 1 1 7 0v4"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M4 10v11h16V10"/></symbol>
   </svg>
   <a class="skip" href="#geschichte">Zur Geschichte</a>
-  <header>
+  <header class="mast">
     <div class="bar">
       <a class="logo" href="#maestro"><svg aria-hidden="true" viewBox="0 0 74 66" xmlns="http://www.w3.org/2000/svg" fill="#ffe4a0">
 <g transform="rotate(-9 35 25)">
@@ -39,10 +41,11 @@
 <path d="M62 2Q63 10 69 11Q63 12 62 20Q61 12 55 11Q61 10 62 2M8 7Q9 12 13 13Q9 14 8 19Q7 14 3 13Q7 12 8 7"/>
 </svg>Zecapi</a>
       <nav aria-label="Hauptnavigation">
-        <a href="#maestro" aria-current="location">Der Maestro</a>
-        <a href="#silvester">Rappy New Year</a>
+        <a href="#maestro" aria-current="location"><span>Der </span>Maestro</a>
+        <a href="#geschichte">Geschichte</a>
+        <a href="#silvester">Silvester</a>
         <a href="#weihnachten">Weihnachten</a>
-        <a href="shop/index.html" class="shop-link">Shop</a>
+        <a href="shop/index.html" class="shop-link"><svg aria-hidden="true"><use href="#bag"/></svg>Shop</a>
       </nav>
       <button id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Musik aus</span></button>
       <audio id="music" src="xmas-game/assets/falkau.mp3" preload="none" loop></audio>
@@ -53,37 +56,35 @@
       <div class="hero">
         <div class="stage">
           <div class="portrait">
-            <img class="clock" src="welt/uhr.svg" alt="">
+            <div class="dial" aria-hidden="true"><img class="clock" src="welt/uhr.svg?v=2" alt=""><i></i></div>
             <button type="button" class="person" aria-label="Francesco Zecapi grüßen" disabled>
               <img src="welt/maestro.webp" width="1254" height="1254" fetchpriority="high" alt="Francesco Zecapi im mitternachtsblauen Dreiteiler mit schwarzem Zylinder, Seidenkrawatte und Türkisnadel.">
               <canvas aria-hidden="true" width="1" height="1"></canvas>
             </button>
           </div>
           <div class="intro">
-            <h1><span>Francesco</span> Zecapi</h1>
-            <p class="roles">Opernsänger. Tausendsassa. Zeitreisender.</p>
+            <p class="eyebrow">Die Welt von</p>
+            <h1>Francesco <em>Zecapi</em></h1>
+            <p class="roles">Opernsänger <i></i> Tausendsassa <i></i> Zeitreisender</p>
             <p class="pitch">Mit einem Lied auf den Lippen faltet er Raum und Zeit, um die Welt ein bisschen fröhlicher zu machen.</p>
             <div class="actions">
-              <a class="cta" href="#geschichte"><svg><use href="#book"/></svg>Seine Geschichte</a>
+              <a class="cta" href="#geschichte">Seine Geschichte <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button class="watch" data-film="rappy-teaser"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Silvester-Teaser</button>
             </div>
           </div>
         </div>
-        <img class="stave" src="welt/noten.svg" alt="">
+        <img class="stave" src="welt/noten.svg?v=2" alt="">
         <div class="sparks" aria-hidden="true"></div>
-        <a class="drop circle" href="#geschichte" aria-label="Weiter zur Geschichte"><svg><use href="#down"/></svg></a>
+        <a class="drop" href="#geschichte" aria-label="Weiter zur Geschichte"><svg aria-hidden="true"><use href="#down"/></svg></a>
+        <button id="motion" class="circle" aria-label="Bewegung pausieren" title="Bewegung pausieren" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
       </div>
-      <div class="paper" id="geschichte">
-        <div class="spread wrap">
-          <div class="prints">
-            <img class="back" src="welt/loge.webp" alt="">
-            <figure><img id="scene" src="welt/arie.webp" alt="Francesco singt auf der Opernbühne."><figcaption>Francesco Zecapi</figcaption></figure>
-            <svg class="seal" viewBox="0 0 112 112" aria-hidden="true">
-              <defs><path id="ring" d="M56 56m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs>
-              <circle cx="56" cy="56" r="52"/><circle cx="56" cy="56" r="49"/><circle cx="56" cy="56" r="34"/>
-              <text><textPath href="#ring" textLength="244">FRANCESCO ZECAPI ✦ FALKAU ✦ </textPath></text>
-              <text x="56" y="72" text-anchor="middle" font-size="48" font-style="italic">Z</text>
-            </svg>
-          </div>
+    </section>
+    <section aria-label="Seine Geschichte" class="paper" id="geschichte">
+        <div class="spread">
+          <figure class="prints">
+            <img id="scene" src="welt/arie.webp" loading="lazy" alt="Francesco singt auf der Opernbühne.">
+            <figcaption>Francesco Zecapi</figcaption>
+          </figure>
           <article>
             <p class="eyebrow">Seine Geschichte</p>
             <div id="chapter" aria-live="polite">
@@ -100,13 +101,13 @@
             </div>
           </article>
         </div>
-      </div>
     </section>
     <section id="silvester" aria-labelledby="rap-title">
+      <img class="panorama" src="welt/rappy.webp" loading="lazy" alt="Francesco im lila Anzug mit goldenem Zylinder und Mikrofon im Rampenlicht.">
       <div class="wrap premiere">
         <div>
-          <p class="eyebrow">Silvester · Berlin</p>
-          <h2 id="rap-title">Rappy <em>New Year</em></h2>
+          <p class="eyebrow">Silvester 2026 · Berlin</p>
+          <h2 id="rap-title">Rappy <em>New Year 2027</em></h2>
           <div id="waiting">
             <time datetime="2026-12-31T23:59:00+01:00">31. Dezember 2026 · 23:59 Uhr MEZ</time>
             <div class="digits" role="timer" aria-label="Bis zur YouTube-Premiere">
@@ -114,33 +115,39 @@
             </div>
             <noscript>Für den Countdown bitte JavaScript einschalten. <a href="welt/rappy-teaser.mp4?v=3">Teaser öffnen</a></noscript>
           </div>
+          <div class="actions">
           <a class="cta" id="premiere-link" href="https://youtu.be/KI7CkQOLE2M" target="_blank" rel="noopener noreferrer">
             <svg aria-hidden="true"><use href="#play"/></svg><span>Zur YouTube-Premiere</span> ↗
           </a>
+          <button class="watch" data-film="rappy-teaser"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Teaser · 0:47</button>
+          </div>
           <div id="released" hidden></div>
         </div>
-        <button class="cover" data-film="rappy-teaser" aria-label="Teaser zu Rappy New Year 2027 abspielen, 47 Sekunden">
-          <img src="welt/rappy-cover.webp" width="1440" height="810" loading="lazy" alt="Rappy New Year 2027 – Francesco Zecapi vor Miami">
-          <span><svg aria-hidden="true"><use href="#play"/></svg>Teaser ansehen · 0:47</span>
-        </button>
       </div>
     </section>
     <section id="weihnachten" aria-labelledby="xmas-title">
-      <div class="gallery">
+      <div class="advent">
+        <img class="panorama" src="xmas-greetings/assets/bilder/weihnachtspost.webp" alt="Francesco im verschneiten Falkau" loading="lazy">
         <div class="wrap">
           <p class="eyebrow">Die Weihnachtsausstellung</p>
-          <h2 id="xmas-title">Advent mit Zecapi</h2>
-          <p>Vom ersten Ton in Falkau bis zur stillen Nacht in Bethlehem.<br>Wähle ein Plakat und entdecke den Film dahinter.</p>
+          <h2 id="xmas-title">Advent <em>mit Zecapi</em></h2>
+          <p>Vom ersten Ton in Falkau bis zur stillen Nacht in Bethlehem.</p>
+          <div class="actions">
+            <button class="cta" id="tour">Rundgang starten <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="watch" data-film="trailer"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Adventstrailer</button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <div class="wrap">
+          <h3>Die fünf Weihnachtsfilme</h3>
+          <p>Wähle ein Plakat und entdecke den Film dahinter.</p>
           <div class="posters">
             <button><img loading="lazy" src="xmas-game/assets/poster1.webp" alt=""><span>Falkau Ouverture</span></button>
             <button><img loading="lazy" src="xmas-game/assets/poster2.webp" alt=""><span>2. Advent</span></button>
             <button><img loading="lazy" src="xmas-game/assets/poster3.webp" alt=""><span>3. Advent</span></button>
             <button><img loading="lazy" src="xmas-game/assets/poster4.webp" alt=""><span>4. Advent</span></button>
             <button><img loading="lazy" src="welt/poster5.webp" alt=""><span>Heiligabend</span></button>
-          </div>
-          <div class="actions">
-            <button class="cta" id="tour">Rundgang starten <svg><use href="#arrow"/></svg></button>
-            <button class="watch" data-film="trailer"><span class="circle"><svg><use href="#play"/></svg></span>Adventstrailer</button>
           </div>
         </div>
       </div>
@@ -167,9 +174,11 @@
         </div>
       </section>
     </section>
-    <a class="shop-window" href="shop/index.html">
-      <div class="wrap"><p class="eyebrow">Winterkollektion · Vorbestellungen</p>
+    <a id="shop" class="shop-window" href="shop/index.html">
+      <img class="panorama" loading="lazy" src="shop/winter.webp" alt="Schneekugel, Weihnachtspullover und Bommelmütze">
+      <div class="wrap"><p class="eyebrow">Winterkollektion</p>
         <h2>Zecapi <em>Shop</em></h2>
+        <p>Alle Artikel kannst du unverbindlich vorbestellen. Verfügbarkeit auf Anfrage.</p>
         <span class="cta">Zum Shop <svg aria-hidden="true"><use href="#arrow"/></svg></span>
       </div>
     </a>

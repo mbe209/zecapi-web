@@ -323,6 +323,9 @@
   }
   $('#query').oninput=render; $('#sortBy').onchange=render;
   $('#reset').onclick=()=>filterBy('Alle',true);
+  for (const pin of document.querySelectorAll('.showcase [data-product]')) {
+    pin.onclick = () => showProduct(itemById(pin.dataset.product));
+  }
   $('#gift').onclick=()=>{
     filterBy('Geschenksets',true);
     $('#sortiment').scrollIntoView();
