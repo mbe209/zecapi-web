@@ -9,12 +9,14 @@ function notify(text) {
   timer = setTimeout(() => { notice.textContent = ''; }, 4000);
 }
 
-// Der erste Abschnitt bleibt bis zum Ende der Erzählung im Menü aktiv.
+// Ausstellung und Weihnachtsgeschichte teilen sich den Menüpunkt Weihnachten.
 const nav = $$('nav a');
+const christmasLink = $('nav a[href="#weihnachten"]');
+const activities = $('.activities');
 function markSection() {
   const edge = window.innerHeight * .35;
   let active = nav.findLast(a => $(a.hash).getBoundingClientRect().top <= edge) || nav[0];
-  if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = nav.at(-1);
+  if (activities.getBoundingClientRect().top <= edge || window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = christmasLink;
   if (active.hasAttribute('aria-current')) return;
   nav.forEach(a => a.removeAttribute('aria-current'));
   active.setAttribute('aria-current', 'location');
