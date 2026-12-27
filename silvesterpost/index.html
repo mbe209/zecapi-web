@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11091e">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Silvesterpost · Rappy New Year 2027 · Zecapi</title>
+<meta property="og:title" content="Deine Silvesterpost von Zecapi">
+<meta property="og:description" content="In 2027 dreht sich die Welt mal nur um dich.">
+<meta property="og:image" content="https://mbe209.github.io/zecapi-web/silvesterpost/media/welt.webp">
+<link rel="icon" href="../silvester-games/assets/hat.svg">
+<noscript><meta http-equiv="refresh" content="0;url=../index.html#silvester"></noscript>
+<link rel="stylesheet" href="post.css">
+<script defer src="../xmas-greetings/assets/lib/qr.js"></script>
+<script defer src="../xmas-greetings/assets/lib/kartenlink.js"></script>
+<script defer src="buehne.js"></script>
+<script defer src="post.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M9 5Q10 13 17 14Q10 15 9 23Q8 15 1 14Q8 13 9 5ZM19 1Q19 6 23 6Q19 7 19 11Q18 7 14 6Q18 6 19 1Z"/></symbol>
+</svg>
+<header>
+      <a class="logo" href="../index.html"><svg aria-hidden="true" viewBox="0 0 74 66" xmlns="http://www.w3.org/2000/svg" fill="#ffe4a0">
+<g transform="rotate(-9 35 25)">
+<path d="M15 7C15 2 58 2 58 7L55 29Q37 33 19 29ZM19 31Q37 35 55 31L55 36Q39 42 19 36Z"/>
+<path d="M17 33C0 29-3 37 10 41C25 47 54 46 66 40C79 33 65 30 57 33C71 32 68 37 56 39Q38 44 17 38C6 35 7 32 17 33"/>
+</g>
+<path d="M37 53C35 47 29 47 24 51C17 56 12 59 7 52Q5 48 10 50C6 44 1 50 6 57C13 66 31 63 37 56C45 64 63 65 69 55C73 49 67 45 64 50C69 48 68 52 65 54C56 60 51 48 44 48Q40 48 37 53Z"/>
+<path d="M62 2Q63 10 69 11Q63 12 62 20Q61 12 55 11Q61 10 62 2M8 7Q9 12 13 13Q9 14 8 19Q7 14 3 13Q7 12 8 7"/>
+</svg>Zecapi</a>
+  <span class="over">Silvesterpost</span>
+  <a class="back" href="../index.html#silvester"><svg><use href="#arrow"/></svg>Zurück zu Silvester</a>
+</header>
+<main>
+<section id="editor" class="grid" hidden>
+  <div class="poster" id="poster" aria-hidden="true">
+    <img id="art" src="media/dj.webp" alt="">
+    <div class="print">
+      <div class="ornament">✦</div>
+      <span class="headline">Rappy <i>New Year</i></span>
+      <span class="year">2027</span>
+      <span id="dedication">Für dich</span>
+    </div>
+  </div>
+  <form id="form" autocomplete="off">
+    <div class="over kicker">Silvesterpost &nbsp; / &nbsp; 2027</div>
+    <h1>Verschenke <i>die Bühne.</i></h1>
+    <p>Schick einen Neujahrsgruß und lade jemanden ein, für einen Abend selbst Zecapi zu sein.</p>
+    <fieldset><legend>Wähle die Bühne</legend>
+      <div class="choices">
+        <label><input type="radio" name="motiv" value="0" checked><span><img src="media/dj.webp" alt="">DJ-Pult</span></label>
+        <label><input type="radio" name="motiv" value="1"><span><img src="media/stadion.webp" alt="">Honolulu</span></label>
+        <label><input type="radio" name="motiv" value="2"><span><img src="media/air.webp" alt="">Zecapi Air</span></label>
+      </div>
+    </fieldset>
+    <div class="pair">
+      <label>Für<input id="to" maxlength="40" placeholder="Wen feierst du?" dir="auto"></label>
+      <label>Von<input id="from" maxlength="40" placeholder="Dein Name" dir="auto"></label>
+    </div>
+    <label class="msg" for="wish">Dein Neujahrsgruß <span id="count"></span></label>
+    <textarea id="wish" rows="3" maxlength="280" dir="auto" required></textarea>
+    <button class="idea" type="button" id="suggest"><svg><use href="#star"/></svg>Andere Textidee</button>
+    <div class="buttons">
+      <button class="primary" type="submit">Gruß vorbereiten <svg><use href="#arrow"/></svg></button>
+      <button type="button" id="preview"><svg><use href="#play"/></svg>Vorschau</button>
+    </div>
+    <small id="editorNote">Wer deinen Gruß öffnet, kann auf Wunsch die Kamera einschalten.</small>
+  </form>
+</section>
+<section class="center" id="sharing" hidden>
+  <div class="over">Silvesterpost &nbsp; / &nbsp; 2027</div>
+  <h1>Dein Gruß ist <i>bereit.</i></h1>
+  <p id="summary"></p>
+  <div class="buttons"><button id="native" class="primary"><svg><use href="#send"/></svg>Teilen</button><button id="copy">Link kopieren</button></div>
+  <input id="url" aria-label="Kartenlink" readonly>
+  <p id="shareStatus" role="status"></p>
+  <small id="local" hidden>Lokale Vorschau · Dieser Link funktioniert nur auf diesem Gerät. Bitte noch nicht verschicken.</small>
+  <small>Alle mit dem Link können den Gruß lesen und weitergeben.</small>
+  <div class="links"><button id="qrButton" aria-expanded="false">QR-Code</button><button id="review">Vorschau</button><button id="edit">Gruß ändern</button></div>
+  <canvas id="qr" hidden aria-label="QR-Code zum Öffnen der Karte"></canvas>
+</section>
+<section class="center cover" id="cover" hidden>
+  <div class="over">Rappy New Year &nbsp; / &nbsp; 2027</div>
+  <h1 id="coverName"></h1>
+  <p id="sender"></p>
+  <button id="open" class="primary"><svg><use href="#play"/></svg>Meine Karte öffnen</button>
+  <small>8 Sekunden Film mit Musik</small>
+</section>
+<section class="center" id="movie" hidden>
+  <video id="intro" controls playsinline preload="none" aria-label="Happy New Year! In 2027 dreht sich die Welt mal nur um dich. Happy New Year!"></video>
+  <p id="problem" role="status"></p>
+  <div class="links"><button id="retry" hidden>Erneut versuchen</button><button id="skip">Direkt zum Gruß →</button></div>
+</section>
+<section id="letter" class="grid" hidden>
+  <article>
+    <div class="over kicker">Rappy New Year &nbsp; / &nbsp; 2027</div>
+    <h1 id="address"></h1>
+    <p id="message" dir="auto"></p>
+    <p id="signature" dir="auto"></p>
+    <button id="replay" class="text"><svg><use href="#play"/></svg>Intro wiederholen</button>
+  </article>
+  <div class="invite">
+    <img src="media/hut.webp" alt="Francesco zieht den goldenen Zylinder.">
+    <div>
+      <p class="quote">„Ich hab’s dreimal nachgerechnet. Die Welt dreht sich tatsächlich <i>um dich.</i>“</p>
+      <h2>Einmal selbst Zecapi sein</h2>
+      <small>Nur du siehst dich live. Die Seite nimmt nichts auf und sendet kein Bild. Du kannst die Kamera jederzeit ausschalten.</small>
+      <div class="buttons"><button id="live" class="primary"><svg><use href="#cam"/></svg>Mit Kamera auftreten</button><button id="offline">Ohne Kamera feiern</button></div>
+    </div>
+  </div>
+</section>
+<section id="show" hidden>
+  <div class="over" id="venue"></div>
+  <h1 id="starName" dir="auto"></h1>
+  <div id="stage">
+    <div id="scene">
+      <img id="backdrop" alt="">
+      <div id="mask" hidden><video id="mirror" muted autoplay playsinline aria-label="Dein gespiegeltes Livebild"></video></div>
+      <div id="hat"><img alt="" src="../silvester-games/assets/hat.svg"></div>
+      <div id="globe"></div>
+      <div id="badge" dir="auto"></div>
+      <div class="wave"></div>
+      <svg class="flight" viewBox="0 0 1280 720" aria-hidden="true"><path d="M685 580C1150 499 1235 520 1180 364S636 59 449 124"/></svg>
+      <button id="spot" aria-label="Effekt starten"></button>
+    </div>
+    <div class="sparkles" aria-hidden="true"></div>
+    <div class="encore" id="applause" dir="auto"></div>
+  </div>
+  <div class="tools">
+    <button id="effect" class="primary"></button>
+    <button id="closeup" aria-pressed="false">Nahansicht</button>
+    <button id="camera"></button>
+    <button id="return">Zum Gruß</button>
+  </div>
+  <div id="adjust" hidden>
+    <label>Größe<input id="zoom" type="range" min="1" max="5" step=".05" value="2.25"></label>
+    <label>Horizontal<input id="x" type="range" min="-100" max="100" value="0"></label>
+    <label>Vertikal<input id="y" type="range" min="-100" max="100" value="0"></label>
+    <button id="reset">Zurücksetzen</button>
+  </div>
+  <small id="hint" role="status"></small>
+</section>
+<section id="invalid" class="center" hidden><h1>Der Link ist <i>unvollständig.</i></h1><p>Bitte lass dir den ganzen Kartenlink noch einmal schicken.</p></section>
+</main>
+<footer hidden><button class="text" id="exit"></button></footer>
+</body></html>

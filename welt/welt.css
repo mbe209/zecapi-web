@@ -329,3 +329,21 @@ figcaption {position:absolute;bottom:7%;left:10%;color:var(--cream);font:italic 
   .spread .more {font-size:12px}
   .home .actions .cta {font-size:12px;padding:0 12px;gap:6px}
 }
+
+#silvesterpost{background:radial-gradient(ellipse at 70% 60%,#491955,transparent 55%),#100919;padding:clamp(52px,6.6vw,120px) 0;overflow:hidden}
+#silvesterpost .wrap{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+#silvesterpost h2{font-size:clamp(52px,6vw,110px);line-height:1;margin:14px 0 18px}
+#silvesterpost h2 em{display:block}
+#silvesterpost p:not(.eyebrow){color:#e6d9ea;max-width:28em;margin:0 0 26px}
+.post-frames{display:grid;place-items:center;perspective:1200px;isolation:isolate}
+.post-frames img{grid-area:1/1;width:55%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid #f8d994ac;box-shadow:0 22px 40px #06000984;transition:transform .55s}
+.post-frames img:first-child{transform:translateX(-43%) rotate(-12deg) scale(.9)}
+.post-frames img:nth-child(2){object-position:24%;transform:translateX(43%) rotate(12deg) scale(.9)}
+.post-frames img:last-child{object-position:39%;transform:translateZ(25px)}
+.post-frames:hover img:last-child{transform:translateZ(50px) translateY(-4%)}
+@media(max-width:750px){
+  #silvesterpost .wrap{grid-template-columns:1fr;gap:38px;text-align:center}
+  #silvesterpost p{margin-inline:auto!important;justify-content:center}
+  .post-frames{grid-row:1;width:min(78%,390px);margin:auto}
+}
+@media(prefers-reduced-motion:reduce){.post-frames img{transition:none}.post-frames:hover img:last-child{transform:none}}

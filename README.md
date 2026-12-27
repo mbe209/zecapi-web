@@ -19,6 +19,12 @@ Die [Gesamtvorschau](shop/index.html#vorschau) funktioniert ausschließlich als 
 
 Der Warenkorb speichert lokal Artikelnummern, Varianten und Mengen. Die Preise stammen aus den vier Katalogtabellen und werden in Cent gerechnet. Die Liste lässt sich als Text sichern. Nach Zustimmung sendet der Online-Shop die Auswahl, die E-Mail-Adresse und den optionalen Namen an FormSubmit. Die erste Übermittlung löst die einmalige Aktivierung per E-Mail aus. Bei fehlender Bestätigung durch den Dienst bleibt die Auswahl erhalten und eine direkte E-Mail ist möglich. Der lokale Test über file: sendet keine Daten. Alle Preise sind Richtpreise. Verfügbarkeit, endgültige Kosten und Liefertermin werden individuell geklärt. Keine Zahlung, Reservierung oder Direktlieferung.
 
+## Silvesterpost · öffentlicher Test nach Konzept V2
+
+[Editor](silvesterpost/index.html) · [Ablauf, Quellen und Prüfung](silvesterpost/README.md) · [Intro aus Film V6](silvesterpost/media/intro.mp4)
+
+Der Absender verschenkt eine Bühne und einen persönlichen Gruß. Erst der Empfänger kann sein Gesicht live einblenden. [Karteneditor und Grußlinks](https://mbe209.github.io/zecapi-web/silvesterpost/) sind vor der Premiere freigegeben. Die Kamera speist ausschließlich die lokale Ansicht.
+
 ## Freischaltung am 31. Dezember 2026
 
 Der [Countdown](index.html#silvester) zählt bis zur [YouTube-Premiere](https://youtu.be/KI7CkQOLE2M) um 23:59 Uhr MEZ. Der Link steht sofort unter dem Countdown und im Teaser. Ab 23:59 Uhr lautet die Beschriftung „Film auf YouTube ansehen“.
