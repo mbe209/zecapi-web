@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#042f31">
+  <title>Zecapi Shop · Die Winterkollektion</title>
+  <meta name="description" content="Entdecke die Winterkollektion von Francesco Zecapi. Kleidung, Filmfiguren, Sticker und Geschenksets aus Falkau.">
+  <link rel="icon" href="../xmas-greetings/assets/bilder/hut.svg">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="preload" as="image" href="winter.webp">
+  <script src="../welt/premiere.js"></script>
+  <script defer src="winter.js"></script>
+  <script defer src="shop.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.6 7.5h14.8l1.5 13.7H3.1zM8.5 10V6a3.5 3.5 0 1 1 7 0v4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+  </svg>
+  <a class="skip" href="#sortiment">Zum Sortiment</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../index.html"><svg aria-hidden="true" viewBox="0 0 74 66" xmlns="http://www.w3.org/2000/svg" fill="#ffe4a0">
+<g transform="rotate(-9 35 25)">
+<path d="M15 7C15 2 58 2 58 7L55 29Q37 33 19 29ZM19 31Q37 35 55 31L55 36Q39 42 19 36Z"/>
+<path d="M17 33C0 29-3 37 10 41C25 47 54 46 66 40C79 33 65 30 57 33C71 32 68 37 56 39Q38 44 17 38C6 35 7 32 17 33"/>
+</g>
+<path d="M37 53C35 47 29 47 24 51C17 56 12 59 7 52Q5 48 10 50C6 44 1 50 6 57C13 66 31 63 37 56C45 64 63 65 69 55C73 49 67 45 64 50C69 48 68 52 65 54C56 60 51 48 44 48Q40 48 37 53Z"/>
+<path d="M62 2Q63 10 69 11Q63 12 62 20Q61 12 55 11Q61 10 62 2M8 7Q9 12 13 13Q9 14 8 19Q7 14 3 13Q7 12 8 7"/>
+</svg>Zecapi</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="../index.html">Startseite</a>
+        <a href="../index.html#weihnachten">Weihnachten</a>
+        <a href="../index.html#silvester">Rappy New Year</a>
+        <a aria-current="page" href="index.html">Shop</a>
+      </nav>
+      <button id="openCart" aria-label="Warenkorb öffnen"><svg><use href="#bag"/></svg><span>Warenkorb</span><b id="count">0</b></button>
+    </div>
+  </header>
+  <main>
+    <section class="banner" aria-labelledby="heading">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker">Winterkollektion</p>
+          <h1 id="heading">Zecapi <em>Shop</em></h1>
+          <p>Vom fliegenden Zeppelinbus bis zur Kegelbahn. Hol dir ein Stück Falkau nach Hause.</p>
+          <button class="gold" id="gift">Geschenksets entdecken <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <div id="preview" hidden>Lokale Vorschau nach dem Countdown · <a href="index.html">Zur aktuellen Ansicht</a></div>
+    <section id="sortiment" class="wrap" aria-labelledby="label">
+      <div class="tools">
+        <h2 id="label">Sortiment <span id="results" role="status"></span></h2>
+        <label class="find"><svg aria-hidden="true"><use href="#search"/></svg><input aria-label="Artikel suchen" type="search" placeholder="Artikel suchen" id="query" autocomplete="off"></label>
+        <label class="order"><svg aria-hidden="true"><use href="#sort"/></svg><select id="sortBy" aria-label="Sortierung">
+          <option value="popular">Empfohlen</option><option value="up">Preis aufsteigend</option><option value="down">Preis absteigend</option><option value="abc">Name A–Z</option>
+        </select></label>
+      </div>
+      <div id="filters" role="group" aria-label="Kategorien"></div>
+      <p class="note">Kollektion in Vorschau · Alle Preise unverbindlich, inkl. Steuern, zzgl. Versand. Anfragen per E-Mail.</p>
+      <noscript>Bitte aktiviere JavaScript, um die Produkte anzusehen.</noscript>
+      <p id="issue" role="status" hidden>Die neue Kollektion konnte nicht geladen werden. <a href="index.html">Erneut versuchen</a></p>
+      <div id="products"></div>
+      <div id="empty" hidden><h3>Kein passender Artikel</h3><button class="dark" id="reset">Alle Artikel anzeigen</button></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="../index.html">← Zurück zu Zecapi</a><p>Die Produktbilder zeigen Entwürfe mit KI-Unterstützung. Verfügbarkeit und Lieferzeit auf Anfrage.</p></div>
+  </footer>
+  <dialog id="detail" aria-labelledby="productName">
+    <button class="exit" aria-label="Produktansicht schließen"><svg><use href="#close"/></svg></button>
+    <div id="detailBody"></div>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cartLabel">
+    <div class="cartHead"><h2 id="cartLabel">Warenkorb</h2><button class="exit" aria-label="Warenkorb schließen"><svg><use href="#close"/></svg></button></div>
+    <div id="lines"></div>
+    <div id="summary" hidden>
+      <p class="sum">Zwischensumme <strong id="total" aria-live="polite"></strong></p>
+      <p>Preisvorschläge inkl. Steuern, zzgl. Versand. Du öffnest einen unverbindlichen E-Mail-Entwurf. Erst wenn du ihn abschickst, erreicht uns deine Anfrage. Es erfolgt keine Zahlung.</p>
+      <a class="dark" id="request">Anfrage per E-Mail öffnen <svg><use href="#arrow"/></svg></a>
+      <p id="long" hidden>Für diese große Auswahl bitte die Liste speichern und deiner E-Mail anhängen.</p>
+      <a id="download" download="Zecapi-Auswahl.txt">Auswahl speichern (.txt)</a>
+      <p class="contact"></p>
+    </div>
+    <button class="continue" id="back">Weiterstöbern</button>
+  </dialog>
+</body>
+</html>

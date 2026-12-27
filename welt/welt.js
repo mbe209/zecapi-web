@@ -10,7 +10,7 @@ function notify(text) {
 }
 
 // Ausstellung und Weihnachtsgeschichte teilen sich den Menüpunkt Weihnachten.
-const nav = $$('nav a');
+const nav = $$('nav a[href^="#"]');
 const christmasLink = $('nav a[href="#weihnachten"]');
 const activities = $('.activities');
 function markSection() {
@@ -248,6 +248,7 @@ function countDown() {
   const page = location.protocol === 'file:' ? 'index.html' : '';
   panel.innerHTML = '<p>Wann feiert die Welt? Entdecke mit mir 27 Städte und ihre Neujahrsbräuche.</p>' +
     '<a class="cta" href="mitternacht/'+page+'">Zum Silvesterglobus →</a>' +
+    '<a href="shop/index.html#silvester">Zur Silvesterkollektion →</a>' +
     '<a href="silvester-games/'+page+'">Weltreise spielen →</a>' +
     '<button>▶ Stadionsong · Bildvorschau (6:02)</button>';
   panel.querySelector('button').onclick = () => playFilm('bildvorschau','Rappy New Year 2027 · Bildvorschau');

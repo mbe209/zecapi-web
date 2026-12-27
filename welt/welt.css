@@ -313,3 +313,21 @@ article{scroll-margin-top:24px}
 @media(max-width:740px){
   .nativity h3{font-size:clamp(25px,7.25vw,36px);text-wrap:balance}
 }
+
+/* Der Shop hat eine eigene Seite, die Navigation der drei Filmwelten bleibt bestehen. */
+.shop-window{display:grid;align-items:center;min-height:clamp(295px,32vw,475px);background:linear-gradient(90deg,#022528 24%,transparent 49%),url(../shop/winter.webp) center right center / auto 100% no-repeat,#022528}
+.shop-window h2{margin:14px 0 25px}
+.shop-window em,.shop-link{color:var(--gold)}
+.shop-window .cta{width:fit-content}
+@media(min-width:741px) and (max-width:970px){
+  nav{font-size:13px;gap:17px}
+  .bar{width:95%}
+  #sound{padding:9px 13px}
+}
+@media(max-width:740px){
+  .shop-window{min-height:255px;background-position:center,70% center;background-image:linear-gradient(90deg,#022528 2%,#022528ee 26%,#02252822 83%),url(../shop/winter.webp)}
+  .shop-window .eyebrow{font-size:10px}
+  .shop-window h2{font-size:42px}
+  .shop-window h2 em{display:block}
+}
+@media(max-width:380px){nav a{font-size:11.5px}}

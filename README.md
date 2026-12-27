@@ -2,6 +2,14 @@
 
 **Stand 27. Dezember 2026 · Website im Repository `zecapi-web`**
 
+## Shop · lokale Vorschau
+
+Der [Shop](shop/index.html) ist über die Navigation und das Schaufenster am Ende der Startseite erreichbar. Vor der Premiere enthält er 26 Verkaufspositionen und zehn auswählbare Sticker. Zum selben Zeitpunkt wie die Startseite lädt er 25 weitere Positionen mit sechs zusätzlichen Stickern aus [finale.js](shop/finale.js). Die gemischten Sets folgen dem spätesten enthaltenen Produkt. Bei der Reisekollektion erscheinen nur Schirm und Flasche vorab. Der Einzelsticker bleibt eine Position mit später 16 Varianten. Die ältere Shirt-Entwurfssammlung bleibt im Entwurfsarchiv.
+
+Die [Gesamtvorschau](shop/index.html#vorschau) funktioniert ausschließlich als lokale Datei und nutzt einen eigenen Warenkorb. Auf HTTP(S) gibt es keine Vorschaufreigabe. Der Countdown steuert die Darstellung über die Gerätezeit. Bei einer späteren statischen Veröffentlichung wären mit hochgeladenen Dateien auch die direkten Bild- und Datenpfade erreichbar. Für eine vertrauliche Premiere die zweite Datenlieferung und die zugehörigen Bilddateien bis zum Termin zurückhalten.
+
+Der Warenkorb speichert lokal Artikelnummern, Varianten und Mengen. Die Preise stammen aus den vier Katalogtabellen und werden in Cent gerechnet. Die Liste lässt sich als Text sichern. Die Anfrage öffnet das lokale E-Mail-Programm. Bei langen Listen die Textdatei manuell anhängen. Keine Zahlung, kein Bestellsystem, kein automatischer Versand. Die Empfängeradresse steht im Clientcode. Die Artikel sind Entwürfe mit Preisvorschlägen.
+
 ## Freischaltung am 31. Dezember 2026
 
 [Countdown und Teaser](index.html#silvester) sind bis 23:59:59 MEZ der einzige sichtbare Silvesterinhalt. [premiere.js](welt/premiere.js) setzt den Zeitpunkt auf 22:59:59 UTC. Ab dann erscheinen der [Globus](mitternacht/index.html), das [Spiel](silvester-games/index.html) und die bisherige [Standbildvorschau](welt/bildvorschau.mp4). Der Stadtwechsel ins neue Jahr erfolgt jeweils um 00:00 Ortszeit. Die Berliner Mitternacht ist eine Sekunde nach der Freischaltung.
