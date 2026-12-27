@@ -13,8 +13,9 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="xmas-greetings/assets/bilder/hut.svg">
   <link rel="preload" as="image" href="welt/himmel.webp">
-  <link rel="stylesheet" href="welt/welt.css?v=2">
-  <script defer src="welt/welt.js?v=2"></script>
+  <link rel="stylesheet" href="welt/welt.css?v=3">
+  <script src="welt/premiere.js"></script>
+  <script defer src="welt/welt.js?v=3"></script>
   <script defer src="welt/maestro.js"></script>
 </head>
 <body>
@@ -29,7 +30,14 @@
   <a class="skip" href="#geschichte">Zur Geschichte</a>
   <header>
     <div class="bar">
-      <a class="logo" href="#maestro"><img src="xmas-greetings/assets/bilder/hut.svg" alt="" width="44" height="40">Zecapi</a>
+      <a class="logo" href="#maestro"><svg aria-hidden="true" viewBox="0 0 74 66" xmlns="http://www.w3.org/2000/svg" fill="#ffe4a0">
+<g transform="rotate(-9 35 25)">
+<path d="M15 7C15 2 58 2 58 7L55 29Q37 33 19 29ZM19 31Q37 35 55 31L55 36Q39 42 19 36Z"/>
+<path d="M17 33C0 29-3 37 10 41C25 47 54 46 66 40C79 33 65 30 57 33C71 32 68 37 56 39Q38 44 17 38C6 35 7 32 17 33"/>
+</g>
+<path d="M37 53C35 47 29 47 24 51C17 56 12 59 7 52Q5 48 10 50C6 44 1 50 6 57C13 66 31 63 37 56C45 64 63 65 69 55C73 49 67 45 64 50C69 48 68 52 65 54C56 60 51 48 44 48Q40 48 37 53Z"/>
+<path d="M62 2Q63 10 69 11Q63 12 62 20Q61 12 55 11Q61 10 62 2M8 7Q9 12 13 13Q9 14 8 19Q7 14 3 13Q7 12 8 7"/>
+</svg>Zecapi</a>
       <nav aria-label="Die drei Welten">
         <a href="#maestro" aria-current="location">Der Maestro</a>
         <a href="#weihnachten">Weihnachten</a>
@@ -114,6 +122,12 @@
       </div>
       <div class="activities">
         <div class="wrap">
+          <a class="nativity" href="weihnachtsgeschichte/index.html">
+            <img src="weihnachtsgeschichte/familie.webp" alt="" loading="lazy">
+            <div><p class="eyebrow">Zecapi erzählt</p><h3>Die Weihnachts&shy;geschichte</h3>
+            <p>Warum lag Jesus in einer Krippe? Begleite die Hirten nach Bethlehem und folge den Sterndeutern aus dem Osten.</p>
+            <b>Zur Geschichte <svg><use href="#arrow"/></svg></b></div>
+          </a>
           <a href="xmas-greetings/index.html">
             <img src="welt/post.webp" alt="" loading="lazy">
             <div><p class="eyebrow">Weihnachtspost</p><h3>Ein Gruß von dir</h3>
@@ -130,23 +144,36 @@
       </div>
     </section>
     <section id="silvester" aria-labelledby="rap-title">
-      <img class="stadium" src="welt/stadion.webp" loading="lazy" alt="">
-      <img class="rapper" src="welt/rappy.webp" loading="lazy" alt="Zecapi mit goldenem Zylinder und Mikrofon im lila Bühnenanzug.">
-      <div class="wrap">
-        <p class="eyebrow">Silvester 2026 / 27</p>
-        <h2 id="rap-title">Rappy<br><em>New Year</em> <span>2027</span></h2>
-        <p class="roles">„Ich leg die Erde auf.“</p>
-        <p>Zwei Platten und ein Hut. Flieg mit Zecapi in der G6 von Miami bis Honolulu und meistere zehn Minispiele in 27 Städten.</p>
-        <div class="tour-actions">
-          <a class="cta" href="silvester-games/index.html">Silvester-Weltreise spielen<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button class="watch" data-film="rappy-new-year"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Stadionsong · 6:02</button>
+      <div class="wrap premiere">
+        <div>
+          <p class="eyebrow">Silvester · Berlin</p>
+          <h2 id="rap-title">Rappy <em>New Year</em></h2>
+          <div id="waiting">
+            <time datetime="2026-12-31T23:59:59+01:00">31. Dezember 2026 · 23:59:59 Uhr MEZ</time>
+            <div class="digits" role="timer" aria-label="Bis zur Premiere">
+              <span><b>–</b>Tage</span><span><b>–</b>Stunden</span><span><b>–</b>Minuten</span><span><b>–</b>Sekunden</span>
+            </div>
+            <noscript>Für den Countdown bitte JavaScript einschalten. <a href="welt/rappy-teaser.mp4">Teaser öffnen</a></noscript>
+          </div>
+          <div id="released" hidden></div>
         </div>
+        <button class="cover" data-film="rappy-teaser" aria-label="Teaser zu Rappy New Year 2027 abspielen, 31 Sekunden">
+          <img src="welt/rappy-cover.webp" width="1440" height="810" loading="lazy" alt="Rappy New Year 2027 – Francesco Zecapi vor Miami">
+          <span><svg aria-hidden="true"><use href="#play"/></svg>Teaser ansehen · 0:31</span>
+        </button>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a class="logo" href="#maestro"><img src="xmas-greetings/assets/bilder/hut.svg" alt="" width="44" height="40">Zecapi</a>
+      <a class="logo" href="#maestro"><svg aria-hidden="true" viewBox="0 0 74 66" xmlns="http://www.w3.org/2000/svg" fill="#ffe4a0">
+<g transform="rotate(-9 35 25)">
+<path d="M15 7C15 2 58 2 58 7L55 29Q37 33 19 29ZM19 31Q37 35 55 31L55 36Q39 42 19 36Z"/>
+<path d="M17 33C0 29-3 37 10 41C25 47 54 46 66 40C79 33 65 30 57 33C71 32 68 37 56 39Q38 44 17 38C6 35 7 32 17 33"/>
+</g>
+<path d="M37 53C35 47 29 47 24 51C17 56 12 59 7 52Q5 48 10 50C6 44 1 50 6 57C13 66 31 63 37 56C45 64 63 65 69 55C73 49 67 45 64 50C69 48 68 52 65 54C56 60 51 48 44 48Q40 48 37 53Z"/>
+<path d="M62 2Q63 10 69 11Q63 12 62 20Q61 12 55 11Q61 10 62 2M8 7Q9 12 13 13Q9 14 8 19Q7 14 3 13Q7 12 8 7"/>
+</svg>Zecapi</a>
       <q lang="en">Nobody is perfect, but Zecapi is!</q>
       <div class="links"><button id="press">Presse &amp; Marke</button><button id="shareBtn"><svg><use href="#share"/></svg>Teilen</button></div>
     </div>

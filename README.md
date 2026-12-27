@@ -1,6 +1,24 @@
 # Die Welt von Francesco Zecapi
 
-**Stand 26. Dezember 2026 · Website im Repository `zecapi-web`**
+**Stand 27. Dezember 2026 · Website im Repository `zecapi-web`**
+
+## Freischaltung am 31. Dezember 2026
+
+[Countdown und Teaser](index.html#silvester) sind bis 23:59:59 MEZ der einzige sichtbare Silvesterinhalt. [premiere.js](welt/premiere.js) setzt den Zeitpunkt auf 22:59:59 UTC. Ab dann erscheinen der [Globus](mitternacht/index.html), das [Spiel](silvester-games/index.html) und die bisherige [Standbildvorschau](welt/bildvorschau.mp4). Der Stadtwechsel ins neue Jahr erfolgt jeweils um 00:00 Ortszeit. Die Berliner Mitternacht ist eine Sekunde nach der Freischaltung.
+
+Die beiden Unterseiten leiten vor dem Termin zurück. Das Pressepaket zeigt nur das Cover zum Jahreswechsel. Die vorherigen öffentlichen Pfade der drei langen Silvestermedien sind umbenannt. Die Auslieferung über GitHub Pages ist statisch. Die Browseruhr steuert die Oberfläche, der Server schützt die Quelldateien und direkten Medienadressen damit nicht. Frühere Veröffentlichungen und Caches bleiben unabhängig davon. Für eine vertrauliche Premiere müssen die geschützten Dateien bis zum Termin außerhalb der öffentlichen Auslieferung bleiben.
+
+Die lokale [Vorschau des Globus](mitternacht/index.html#vorschau) funktioniert vor der Premiere ausschließlich als lokal geöffnete Datei. Über HTTP und HTTPS hat dieses Fragment keine Wirkung. [zeit.js](mitternacht/zeit.js) berechnet die 27 Mitternachtszeitpunkte aus IANA-Zeitzonen. [braeuche.js](mitternacht/braeuche.js) enthält die Quellen pro Ort. Bilder, Koordinaten und NASA-Textur stammen aus der Spielwelt. Die Stadtansicht ist per Maus, Touch, Tastatur, Auswahlliste und Zeitplan erreichbar. Tests im Projektstamm mit `node mitternacht/check.cjs` und `node silvester-games/check.cjs`.
+
+### Filmquellen
+
+[Teaser](welt/rappy-teaser.mp4), 31,20 Sekunden, 1280 × 720, 25 Bilder/s, H.264, AAC Stereo, Faststart. Quelle im Projektarchiv unter `Zecapi-Silvester/07_Export/Rappy-New-Year-2027-Film-V6.mp4`. Der Schwarz-Weiß-Auftakt von 0 bis 15,60 Sekunden enthält die vier Sekunden Schwarzbild. Der Augenarzt-Rap folgt von 371,00 bis 380,64 Sekunden. Ab 25,24 Sekunden im Teaser steht das Miami-Standbild V2 aus `03_Startbilder/Titelbilder/` bis zur Schlussblende. Originalton bis 386,60 Sekunden, mit kurzen Tonblenden an Schnitt und Ende. [Cover](welt/rappy-cover.webp) aus demselben Standbild. Keine neuen Produktionskosten.
+
+### Weihnachten
+
+[Zecapi erzählt die Weihnachtsgeschichte](weihnachtsgeschichte/index.html) nach Lukas 1–2 und Matthäus 2. Die Karte verbindet die Erzählorte schematisch und trennt Zecapis Gastrolle von der biblischen Handlung. Der stumme Ausschnitt und das Standbild stammen aus Folge 2, `04_Clips/V01_koenig.mp4`. Die Motive mit Hirten, Krippe und Familie stammen aus Folge 5, `03_Startbilder/Flow_Dreh/Block03/` (S08e, S09a und S09b), der Stern aus `Abnahme_V2_1/KI_Motive/Stern.jpg`. Die Karawane ist eine SVG-Animation mit Start, Pause, Wiederholung und reduzierter Bewegung. Auf beiden Wissensseiten ist optional eine lokal verfügbare deutsche Gerätestimme wählbar. Keine nachgeahmte Filmstimme. Die Weihnachtspost bleibt unverändert.
+
+## Übersicht
 
 Die [Startseite](index.html) verbindet drei Welten. Die Seite läuft statisch und benötigt keinen Build. GitHub Pages verwendet die [Projektadresse](https://mbe209.github.io/zecapi-web/).
 
@@ -16,8 +34,8 @@ Die [Startseite](index.html) verbindet drei Welten. Die Seite läuft statisch un
 | [Der Maestro](index.html#maestro) | Türkis, Gold und Beige. Interaktive [3D-Büste](welt/maestro.js) mit [neutralem Porträt im Dreiteiler](welt/maestro.webp). Hintergrund, Zifferblatt und Notenlinien in `welt/`. Die Musik aus `xmas-game/assets/falkau.mp3` startet nur auf Wunsch. |
 | [Der leere Platz](index.html#geschichte) | Neue fiktive Ursprungsgeschichte in vier Kapiteln. Francesco entdeckt die Zeitfalte nach der Auswanderung seines Zwillings nach Mexiko. Das erste Kapitel steht im HTML, die Fortsetzung im Array `chapters` in [welt.js](welt/welt.js). Bei Textänderungen auch die Pressefassung im ZIP nachführen. |
 | [Weihnachtsausstellung](index.html#weihnachten) | Rot, Tannengrün und Gold. Die fünf Filmplakate öffnen einen Rundgang mit Vergrößerung und lokalem Film. Links zu Grußkarten und Adventsspiel direkt unter der Ausstellung. Weitere YouTube-Links nur für Folgen 1–4 laut Reisealbum. |
-| [Rappy New Year 2027](index.html#silvester) | Lila und Gold. Standbildvorschau zum Stadionsong V6 mit Bildstand V2 und elf anwählbaren Kapiteln. Vier Sekunden Schwarzbild zu Beginn gehören zur Vorlage. |
-| [Pressepaket](welt/Zecapi-Presse.zip) | Kurzporträt, Erzählung, Signet, [Titelmotiv](welt/Francesco-Zecapi.jpg), Brüder, Filmplakat und Silvestermotiv. Keine Freigabe zur Lizenzvergabe. |
+| [Rappy New Year 2027](index.html#silvester) | Countdown, Teaser und Cover. Die weiteren Inhalte erscheinen zum Freischaltzeitpunkt. |
+| [Pressepaket](welt/Zecapi-Presse.zip) | Kurzporträt, Erzählung, Signet, [Titelmotiv](welt/Francesco-Zecapi.jpg), Brüder, Filmplakat und Teasercover. Keine Freigabe zur Lizenzvergabe. |
 
 Die [Gestaltung](welt/welt.css) nutzt die lokalen Inter-Schriften der Weihnachtspost und Systemschriften. Die Videos werden nur nach Anwahl geladen. Die Teilen-Schaltfläche steht über HTTP(S) zur Verfügung. Beim Wechsel der Zieldomain das Open-Graph-Bild im HTML aktualisieren.
 
@@ -46,7 +64,7 @@ Der [Trailer](welt/trailer.mp4) dauert 30,5 Sekunden. Er kombiniert ausschließl
 
 ### Qualitätsprüfung und Betrieb
 
-Lokale Prüfung am 26.12.2026 mit HTML- und CSS-Parsern, Syntaxprüfung und isolierten Tests der Kapitel, der Galerie, des Medienwechsels und der Kartenkodierung. Desktop und Mobilgeräte noch visuell prüfen, die Wiedergabe über den Zielserver einschließlich Sprungmarken testen. Die sieben Videos belegen gemeinsam rund 499 MB. Die Ordner `welt/`, `silvester-games/`, `xmas-game/`, `xmas-greetings/` und `greetings/` gemeinsam mit der Startseite ausliefern.
+Lokale Prüfung am 26.12.2026 mit HTML- und CSS-Parsern, Syntaxprüfung und isolierten Tests der Kapitel, der Galerie, des Medienwechsels und der Kartenkodierung. Desktop und Mobilgeräte noch visuell prüfen, die Wiedergabe über den Zielserver einschließlich Sprungmarken testen. Die Ordner `welt/`, `weihnachtsgeschichte/`, `mitternacht/`, `silvester-games/`, `xmas-game/`, `xmas-greetings/` und `greetings/` gemeinsam mit der Startseite ausliefern.
 
 ## Anwendung 1: Adventsspiel
 

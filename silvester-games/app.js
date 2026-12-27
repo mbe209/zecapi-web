@@ -215,7 +215,7 @@ function finale(){
  $('#collection').onclick=passport;
  $('#movie').onclick=()=>{
   sound=false;song.pause();audioButton();
-  show(heading('Honolulu','Die ganze Welt springt')+'<video src="assets/honolulu.mp4" controls playsinline autoplay poster="assets/82.webp"></video>'+action('Zurück zum Finale','fin','minor'),'large');
+  show(heading('Honolulu','Die ganze Welt springt')+'<video src="assets/finale-2027.mp4" controls playsinline autoplay poster="assets/82.webp"></video>'+action('Zurück zum Finale','fin','minor'),'large');
   $('#fin').onclick=finale
  }
 }

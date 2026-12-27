@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de" hidden>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170e28">
+  <title>Rappy New Year 2027 · Zecapi</title>
+  <noscript><meta http-equiv="refresh" content="0;url=../index.html#silvester"></noscript>
+  <script data-guard src="../welt/premiere.js"></script>
+  <link rel="icon" href="../xmas-greetings/assets/bilder/hut.svg">
+  <link rel="stylesheet" href="../welt/welt.css?v=3">
+  <link rel="stylesheet" href="../welt/lesen.css">
+  <link rel="stylesheet" href="nacht.css">
+  <script defer src="../silvester-games/data.js"></script>
+  <script defer src="../silvester-games/assets/earth.js"></script>
+  <script defer src="../welt/erde.js"></script>
+  <script defer src="braeuche.js"></script>
+  <script defer src="zeit.js"></script>
+  <script defer src="globus.js"></script>
+  <script defer src="../welt/lesen.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="logo" href="../index.html"><svg aria-hidden="true" viewBox="0 0 74 66" xmlns="http://www.w3.org/2000/svg" fill="#ffe4a0">
+<g transform="rotate(-9 35 25)">
+<path d="M15 7C15 2 58 2 58 7L55 29Q37 33 19 29ZM19 31Q37 35 55 31L55 36Q39 42 19 36Z"/>
+<path d="M17 33C0 29-3 37 10 41C25 47 54 46 66 40C79 33 65 30 57 33C71 32 68 37 56 39Q38 44 17 38C6 35 7 32 17 33"/>
+</g>
+<path d="M37 53C35 47 29 47 24 51C17 56 12 59 7 52Q5 48 10 50C6 44 1 50 6 57C13 66 31 63 37 56C45 64 63 65 69 55C73 49 67 45 64 50C69 48 68 52 65 54C56 60 51 48 44 48Q40 48 37 53Z"/>
+<path d="M62 2Q63 10 69 11Q63 12 62 20Q61 12 55 11Q61 10 62 2M8 7Q9 12 13 13Q9 14 8 19Q7 14 3 13Q7 12 8 7"/>
+</svg>Zecapi</a>
+    <a href="../index.html#silvester">← Zu Rappy New Year</a>
+  </div></header>
+  <main class="wrap">
+    <div class="lead">
+      <div><p class="eyebrow">Silvester 2026 / 27</p><h1>Wann ist <em>Mitternacht?</em></h1></div>
+      <div class="byline">
+        <img src="../welt/rappy.webp" alt="Francesco Zecapi">
+        <p>„Wenn Berlin anstößt, ist in Auckland schon Mittag und in Honolulu erst der 31. Dezember. Dreh die Erde und wähle eine Stadt!“</p>
+      </div>
+    </div>
+    <div class="atlas" id="atlas">
+      <div class="space">
+        <div id="sphere" role="group" aria-label="Globus mit anwählbaren Städten">
+          <canvas id="earth" tabindex="0" aria-label="Mit den Pfeiltasten oder durch Ziehen drehen"></canvas>
+          <canvas id="lines" aria-hidden="true"></canvas>
+        </div>
+        <div class="tools">
+          <button id="prev" aria-label="Vorige Stadt">←</button>
+          <select id="place" aria-label="Stadt wählen"></select>
+          <button id="next" aria-label="Nächste Stadt">→</button>
+        </div>
+        <a href="#plan">Alle 27 Städte nach Berliner Zeit ↓</a>
+      </div>
+      <section id="city" aria-labelledby="name">
+        <div class="still">
+          <img id="photo" alt="">
+          <div aria-live="polite"><p id="country"></p><h2 id="name" data-read></h2></div>
+        </div>
+        <div class="guide">
+          <p id="when" data-read></p>
+          <p id="live" role="timer"></p>
+          <h3 id="tradition" data-read></h3>
+          <p id="account" data-read></p>
+          <div class="meta"><div class="reading" hidden><button aria-pressed="false">Vorlesen</button><small>Gerätestimme</small></div>
+          <a id="source" target="_blank" rel="noopener noreferrer">Quelle ↗</a></div>
+        </div>
+      </section>
+    </div>
+    <section id="plan">
+      <p class="eyebrow">31. Dezember bis 1. Januar</p>
+      <h2>Mitternacht nach Berliner Zeit</h2>
+      <p>Die Uhrzeiten zeigen, wann in jeder Stadt das Jahr 2027 beginnt. Die Erde dreht sich in rund 24 Stunden einmal um ihre Achse. Weil Orte auf verschiedenen Längengraden die Sonne zu anderen Zeiten sehen, gibt es Zeitzonen. Ihre Grenzen folgen oft Landesgrenzen. Auch die Sommerzeit spielt mit. Sydney hat im Dezember Sommerzeit, Berlin Winterzeit.</p>
+      <div id="schedule"></div>
+      <small>Zeitunterschiede zum Jahreswechsel 2026/27. Die Bräuche sind Beispiele. Die Szenenbilder stammen aus dem Filmprojekt. Erdansicht nach NASA Blue Marble und Night Lights.</small>
+    </section>
+  </main>
+  <footer><a href="../silvester-games/index.html">Mit Zecapi um die Welt spielen →</a></footer>
+</body>
+</html>

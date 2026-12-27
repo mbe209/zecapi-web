@@ -161,6 +161,8 @@ function playFilm(file, title) {
   music.pause();
   $('#movie').textContent = title;
   $('#problem').hidden = true;
+  if (file === 'rappy-teaser') video.poster = 'welt/rappy-cover.webp';
+  else video.removeAttribute('poster');
   video.src = 'welt/'+file+'.mp4';
   $('#problem a').href = video.src;
   if (file === 'heiligabend' && location.protocol !== 'file:') {
@@ -168,7 +170,7 @@ function playFilm(file, title) {
     Object.assign(captions,{kind:'subtitles',src:'welt/heiligabend.vtt',srclang:'de',label:'Deutsch · Dialoge'});
     video.append(captions);
   }
-  if (file === 'rappy-new-year') {
+  if (file === 'bildvorschau') {
     timeline.forEach(([time,label]) => {
       const b = document.createElement('button');
       b.textContent = label;
@@ -197,7 +199,7 @@ cinema.onclose = () => {
   if (resumeMusic) startMusic();
 };
 $('#show').onclick = () => playFilm(selected===4?'heiligabend':'advent-'+(selected+1),films[selected][0]);
-$$('[data-film]').forEach(b=>b.onclick = () => playFilm(b.dataset.film,b.dataset.film==='trailer'?'Advent mit Zecapi · Trailer':'Rappy New Year 2027 · Stadionsong'));
+$$('[data-film]').forEach(b=>b.onclick = () => playFilm(b.dataset.film,b.dataset.film==='trailer'?'Advent mit Zecapi · Trailer':'Rappy New Year 2027 · Teaser'));
 $('#press').onclick = () => $('#media').showModal();
 $$('dialog').forEach(d => {
   d.querySelector('.close').onclick = () => d.close();
@@ -219,7 +221,36 @@ if (location.protocol === 'file:') {
   $('#shareBtn').hidden = true;
 } else {
   // Die öffentlichen Links verwenden die Ordneradressen.
-  $('a[href="silvester-games/index.html"]').href = 'silvester-games/';
+  $('a[href="weihnachtsgeschichte/index.html"]').href = 'weihnachtsgeschichte/';
   $('a[href="xmas-game/index.html"]').href = 'xmas-game/';
   $('a[href="xmas-greetings/index.html"]').href = 'xmas-greetings/';
 }
+
+const digits = $$('.digits b');
+let tick;
+function countDown() {
+  clearTimeout(tick);
+  const remaining = premiere - Date.now();
+  if (remaining > 0) {
+    $('#waiting').hidden = false;
+    $('#released').hidden = true;
+    const s = Math.ceil(remaining / 1000);
+    const values = [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+    digits.forEach((b,i) => b.textContent = String(values[i]).padStart(2,'0'));
+    tick = setTimeout(countDown, remaining % 1000 || 1000);
+    return;
+  }
+  $('#waiting').hidden = true;
+  const panel = $('#released');
+  if (!panel.hidden) return;
+  const page = location.protocol === 'file:' ? 'index.html' : '';
+  panel.innerHTML = '<p>Wann feiert die Welt? Entdecke mit mir 27 Städte und ihre Neujahrsbräuche.</p>' +
+    '<a class="cta" href="mitternacht/'+page+'">Zum Silvesterglobus →</a>' +
+    '<a href="silvester-games/'+page+'">Weltreise spielen →</a>' +
+    '<button>▶ Stadionsong · Bildvorschau (6:02)</button>';
+  panel.querySelector('button').onclick = () => playFilm('bildvorschau','Rappy New Year 2027 · Bildvorschau');
+  panel.hidden = false;
+}
+document.addEventListener('visibilitychange',countDown);
+window.addEventListener('pageshow',countDown);
+countDown();

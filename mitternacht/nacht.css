@@ -1,0 +1,59 @@
+body{background:radial-gradient(ellipse at 70% 22%,#54247480,transparent 58%),linear-gradient(#110b27b0,#100a21 69%),url(../welt/himmel.webp) center top/auto 1150px no-repeat,#100a21}
+header{background:#170e28}
+.lead,.atlas{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%}
+.lead{padding:42px 0 30px}
+.lead .eyebrow{margin-bottom:10px}
+.lead h1{font-size:clamp(43px,4.75vw,73px);letter-spacing:-.05em}
+.lead .byline{margin:0}
+.lead .byline img{object-position:55% top}
+.lead .byline p{font-size:clamp(19px,1.8vw,25px)}
+.space{text-align:center}
+#sphere{position:relative;width:min(93%,52vh,520px);margin:14px auto 26px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 2px 2px #d1e4ff,0 0 22px #8ab3ffad,0 0 70px #7832ef75}
+#sphere canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+#earth{background:radial-gradient(circle at 30% 10%,#284373,#140c26);touch-action:none;cursor:grab}
+#earth:active{cursor:grabbing}
+#lines{pointer-events:none}
+.pin{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center}
+.pin:before{content:"";width:10px;height:10px;background:#ffe9ac;border:2px solid #541a40;box-shadow:0 0 10px 2px #ff921b;border-radius:100%}
+.pin[aria-pressed=true]:before,.pin:hover:before,.pin:focus-visible:before{background:#ff4790;border:3px solid white;width:15px;height:15px;box-shadow:0 0 0 5px #fa459b77}
+.pin:is(:focus-visible,:hover){z-index:3}
+.pin:is(:focus-visible,:hover):after{position:absolute;content:attr(data-city);bottom:33px;padding:4px 12px;border-radius:5px;color:#160924;background:#ffe4a8;font-weight:600;white-space:nowrap;pointer-events:none}
+.tools,.meta{display:flex;align-items:center;gap:12px}
+.tools{justify-content:center;margin:15px auto}
+.tools>*{border:1px solid #ffdc8a77;background:#19102f;color:var(--gold);height:46px;border-radius:30px;font:600 16px Inter,sans-serif}
+.tools button{width:46px;font-size:23px}
+.tools select{padding:0 15px;max-width:60%;cursor:pointer}
+.tools button:hover,#schedule button:hover,#schedule button[aria-pressed=true]{background:var(--gold);color:#1b0c2e}
+.space a,.meta a{font-size:14px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+#city{border:1px solid #d5ab6999;border-radius:14px;background:#1a102cf2;overflow:hidden;box-shadow:0 12px 40px #0e042cbb}
+.still{height:clamp(156px,16vw,245px);position:relative;isolation:isolate;display:flex;align-items:flex-end}
+.still img,.still:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.still:after{content:"";background:linear-gradient(0deg,#1a102c,transparent 72%)}
+.still div,.guide{padding:0 clamp(20px,2.4vw,36px)}
+.still p{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(40px,4vw,58px)}
+.guide{padding-block:14px 26px}
+#when{font-size:15px}
+#live{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:600;font-size:19px}
+#live.done{font-size:14px;color:#c3b4d7}
+#tradition{font-size:30px;margin:18px 0 10px;color:var(--gold)}
+.meta{justify-content:space-between;margin-top:18px}
+.meta small{font-size:12px}
+#plan{margin:64px auto 0;padding:52px 0;border-top:1px solid #ffda8b66}
+#plan h2+p{max-width:810px;margin:20px 0 28px}
+#schedule{columns:2;column-gap:5%;margin-bottom:28px}
+#schedule>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;break-inside:avoid;padding:9px 0;border-top:1px solid #fff2}
+#schedule strong{width:158px;font-size:13px;font-variant-numeric:tabular-nums}
+#schedule button{border:1px solid #e8bc774a;padding:8px 13px;border-radius:26px;font-size:14px}
+#schedule button.upcoming:after{content:" · demnächst";font-size:12px}
+@media(max-width:850px){
+ .lead,.atlas{grid-template-columns:100%;gap:24px}
+ .lead,.atlas,#plan{max-width:540px;margin-inline:auto}
+ .lead{padding:26px 0 0;gap:12px}
+ .lead h1{font-size:clamp(35px,8.4vw,50px)}
+ .lead .byline img{width:62px}
+ #sphere{width:min(87%,42vh,380px)}
+ #schedule{columns:1}
+ .pin:after{max-width:92px;white-space:normal!important;font-size:13px}
+ .meta small{display:none}
+}

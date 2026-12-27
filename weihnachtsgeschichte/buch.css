@@ -1,0 +1,65 @@
+body,header{background:#0b352c}
+.night{background:linear-gradient(90deg,#150d11fc 0%,#1d1017ce 30%,#100c1300 78%),linear-gradient(0deg,#180b15bb,transparent 42%),url(hirten.webp) center 51%/cover;border-bottom:3px double var(--gold)}
+.night .wrap{padding:clamp(64px,8vw,130px) 0}
+.night h1{max-width:7.8em;font-size:clamp(53px,6.3vw,100px);letter-spacing:-.048em;text-wrap:balance}
+.night .byline{max-width:555px;margin-top:32px;text-shadow:0 1px 5px #000}
+article{background:linear-gradient(90deg,#f3e5cd,#fff9eb 49%,#f3e5cd);color:#32241e;padding:clamp(50px,7vw,100px) 0}
+article section,aside.wrap{width:min(87%,680px);margin:auto}
+article h2,aside h2{font-size:clamp(38px,5vw,58px)}
+article h2{color:#681924;margin-bottom:24px}
+article section p:not(.eyebrow){font:clamp(20px,2.1vw,23px)/1.62 var(--serif);margin-top:1em}
+article section:first-child h2+p:first-letter{float:left;font-size:3.35em;color:#781827;line-height:.98;margin-right:.08em}
+article figure{margin:55px auto;width:min(94%,940px);border:1px solid #ad834a;padding:6px}
+figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+article .ending{font-style:italic;padding-top:24px;color:#681924;border-top:1px solid #be9965}
+.signature{text-align:right;font-style:italic!important}
+aside.wrap{padding:70px 0}
+aside h2{margin-bottom:32px}
+details{border-block-start:1px solid #ffd58555}
+summary{cursor:pointer;color:var(--gold);font-weight:600;padding:18px 0}
+details p{padding:0 0 24px}
+aside>p:not(.eyebrow){margin:24px 0 12px}
+aside a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){
+ .night{background:linear-gradient(0deg,#1d0e16 35%,transparent 93%),url(hirten.webp) center top/100% auto no-repeat,#1d0e16}
+ .night .wrap{padding:45vw 0 40px}
+ .night h1{font-size:11.5vw;max-width:8em}
+ article figure{margin:36px auto}
+}
+#landkarte{margin:52px auto 0;width:min(94%,1140px);display:grid;grid-template-columns:42% 1fr;gap:14px 4%;align-items:center;padding:clamp(20px,3vw,42px);background:#103831;color:var(--cream);border:4px double #dbb971;box-shadow:0 12px 30px #4e291c22}
+#landkarte .eyebrow,#map-title{color:var(--gold)}
+#map-title{font-size:clamp(33px,3.35vw,47px);margin-bottom:12px}
+#map-title+p{font:italic 20px/1.35 var(--serif)}
+.footage{position:relative;aspect-ratio:16/9;overflow:hidden;margin:22px 0 16px;border:1px solid #d5b571}
+.footage img,.footage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 37%}
+.footage video{opacity:0}
+.footage video.ready{opacity:1}
+#map{display:block;width:100%;height:auto;fill:initial;stroke:none;font-family:Georgia,serif;box-shadow:0 0 0 1px #ffd483,0 6px 24px #120f0988}
+#landkarte small{grid-column:1/-1;color:#e5dabc}
+.routes{display:flex;flex-wrap:wrap;gap:8px}
+.routes button,.ride{padding:10px 15px;font-size:14px;font-weight:600;min-height:44px}
+.routes button{border:1px solid #f3cb7c77;border-radius:26px}
+.routes button[aria-pressed=true]{background:var(--metal);color:#082922}
+.ride{color:var(--gold);padding-left:0;text-decoration:underline;text-underline-offset:5px}
+.route-info{font-size:15px;margin-top:12px}
+.to-map{display:inline-block;margin-top:20px;color:#742424;text-decoration:underline;text-underline-offset:5px}
+#map.walking .step-a,#map.walking .step-b{transform-origin:0 -21px;animation:stride .56s ease-in-out infinite alternate}
+#map.walking .step-b{animation-direction:alternate-reverse}
+@keyframes stride{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@media(max-width:900px){
+ #landkarte{grid-template-columns:100%;max-width:620px}
+ .itinerary{display:contents}
+ .itinerary .eyebrow{margin-bottom:0}
+ #map-title{margin:0}
+ .footage{margin:0;width:100%;max-height:210px}
+ #map{grid-row:6}
+ .route-info{margin:0}
+ .ride{justify-self:start}
+}
+@media(max-width:480px){
+ #landkarte{padding:16px 13px}
+ .routes button{font-size:13px;padding:8px 11px}
+ #map-title+p{font-size:18px}
+}
+
+#landkarte small a{text-decoration:underline;text-underline-offset:3px}
