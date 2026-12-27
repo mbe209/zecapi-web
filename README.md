@@ -4,7 +4,9 @@
 
 ## Freischaltung am 31. Dezember 2026
 
-[Countdown und Teaser](index.html#silvester) sind bis 23:59:59 MEZ der einzige sichtbare Silvesterinhalt. [premiere.js](welt/premiere.js) setzt den Zeitpunkt auf 22:59:59 UTC. Ab dann erscheinen der [Globus](mitternacht/index.html), das [Spiel](silvester-games/index.html) und die bisherige [Standbildvorschau](welt/bildvorschau.mp4). Der Stadtwechsel ins neue Jahr erfolgt jeweils um 00:00 Ortszeit. Die Berliner Mitternacht ist eine Sekunde nach der Freischaltung.
+Der [Countdown](index.html#silvester) zählt bis zur [YouTube-Premiere](https://youtu.be/KI7CkQOLE2M) um 23:59 Uhr MEZ. Der Link steht sofort unter dem Countdown und im Teaser. Ab 23:59 Uhr lautet die Beschriftung „Film auf YouTube ansehen“.
+
+[premiere.js](welt/premiere.js) setzt den Zeitpunkt auf 22:59:59 UTC. Ab dann erscheinen der [Globus](mitternacht/index.html), das [Spiel](silvester-games/index.html) und die bisherige [Standbildvorschau](welt/bildvorschau.mp4). Der Stadtwechsel ins neue Jahr erfolgt jeweils um 00:00 Ortszeit. Die Berliner Mitternacht ist eine Sekunde nach der Freischaltung.
 
 Die beiden Unterseiten leiten vor dem Termin zurück. Das Pressepaket zeigt nur das Cover zum Jahreswechsel. Die vorherigen öffentlichen Pfade der drei langen Silvestermedien sind umbenannt. Die Auslieferung über GitHub Pages ist statisch. Die Browseruhr steuert die Oberfläche, der Server schützt die Quelldateien und direkten Medienadressen damit nicht. Frühere Veröffentlichungen und Caches bleiben unabhängig davon. Für eine vertrauliche Premiere müssen die geschützten Dateien bis zum Termin außerhalb der öffentlichen Auslieferung bleiben.
 

@@ -296,7 +296,10 @@ article{scroll-margin-top:24px}
 .cover span{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--gold);font-weight:600}
 .cover svg{border:1px solid;border-radius:100%;padding:10px;width:40px;height:40px}
 .cover:hover svg{background:var(--gold);color:#260f32}
-#released{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+#premiere-link{margin-top:22px}
+#teaser-link{display:block;width:fit-content;margin:0 auto;padding:16px;color:var(--gold);font-weight:600}
+#teaser-link:hover{text-decoration:underline}
+#released{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 #released a:not(.cta),#released button{color:var(--gold);font-weight:600}
 @media(max-width:740px){
   .activities .nativity{padding:180px 24px 32px}
