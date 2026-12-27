@@ -235,7 +235,7 @@ if (location.protocol === 'file:') {
 }
 
 // The YouTube screening starts 59 seconds before the globe and games unlock.
-const screening = Date.parse($('#waiting time').dateTime);
+const screening = shopRelease;
 const digits = $$('.digits b');
 let tick;
 function countDown() {

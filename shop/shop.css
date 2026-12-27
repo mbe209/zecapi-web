@@ -184,3 +184,12 @@ small{display:block;color:var(--muted);font-size:12px}
   #cart{padding-inline:17px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#preorder{display:grid;gap:14px}
+#preorder label{display:grid;gap:5px;font-weight:600;font-size:14px}
+#preorder input:not([type=checkbox]){background:white;border:1px solid #bec8bf;border-radius:6px;min-height:44px;width:100%;padding:9px 11px;font-size:16px;font-weight:400}
+#preorder .consent{grid-template-columns:20px 1fr;gap:10px;font-size:13px;font-weight:400}
+.consent input{accent-color:var(--ink);width:19px;height:19px;margin:2px 0}
+#preorder #request{margin-top:0;width:100%}
+#summary #response{color:#8e2222;margin:0}
+#mail{display:block;text-align:center;margin-top:12px}
+#sent{background:#e2efe2;padding:18px;border-radius:12px;margin:22px 0}

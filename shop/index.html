@@ -7,11 +7,11 @@
   <title>Zecapi Shop · Die Winterkollektion</title>
   <meta name="description" content="Entdecke die Winterkollektion von Francesco Zecapi. Kleidung, Filmfiguren, Sticker und Geschenksets aus Falkau.">
   <link rel="icon" href="../xmas-greetings/assets/bilder/hut.svg">
-  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="shop.css?v=2">
   <link rel="preload" as="image" href="winter.webp">
-  <script src="../welt/premiere.js"></script>
+  <script src="../welt/premiere.js?v=2"></script>
   <script defer src="winter.js"></script>
-  <script defer src="shop.js"></script>
+  <script defer src="shop.js?v=2"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@
         <div class="intro">
           <p class="kicker">Winterkollektion</p>
           <h1 id="heading">Zecapi <em>Shop</em></h1>
-          <p>Vom fliegenden Zeppelinbus bis zur Kegelbahn. Hol dir ein Stück Falkau nach Hause.</p>
+          <p>Alle Artikel gibt es nur auf Anfrage. Du kannst sie unverbindlich vorbestellen. Eine Direktlieferung ist nicht möglich.</p>
           <button class="gold" id="gift">Geschenksets entdecken <svg><use href="#arrow"/></svg></button>
         </div>
       </div>
@@ -62,7 +62,7 @@
         </select></label>
       </div>
       <div id="filters" role="group" aria-label="Kategorien"></div>
-      <p class="note">Kollektion in Vorschau · Alle Preise unverbindlich, inkl. Steuern, zzgl. Versand. Anfragen per E-Mail.</p>
+      <p class="note"><b>Nur Vorbestellungen.</b> Alle Preise sind Richtpreise inkl. Steuern, zzgl. Versand. Verfügbarkeit und Lieferzeit auf Anfrage.</p>
       <noscript>Bitte aktiviere JavaScript, um die Produkte anzusehen.</noscript>
       <p id="issue" role="status" hidden>Die neue Kollektion konnte nicht geladen werden. <a href="index.html">Erneut versuchen</a></p>
       <div id="products"></div>
@@ -78,11 +78,31 @@
   </dialog>
   <dialog id="cart" aria-labelledby="cartLabel">
     <div class="cartHead"><h2 id="cartLabel">Warenkorb</h2><button class="exit" aria-label="Warenkorb schließen"><svg><use href="#close"/></svg></button></div>
+    <div id="sent" hidden role="status" tabindex="-1"></div>
     <div id="lines"></div>
     <div id="summary" hidden>
       <p class="sum">Zwischensumme <strong id="total" aria-live="polite"></strong></p>
-      <p>Preisvorschläge inkl. Steuern, zzgl. Versand. Du öffnest einen unverbindlichen E-Mail-Entwurf. Erst wenn du ihn abschickst, erreicht uns deine Anfrage. Es erfolgt keine Zahlung.</p>
-      <a class="dark" id="request">Anfrage per E-Mail öffnen <svg><use href="#arrow"/></svg></a>
+      <p><b>Nur auf Anfrage, keine Direktlieferung.</b> Wir melden uns per E-Mail zu Verfügbarkeit, Endpreis mit Versand und möglichem Liefertermin. Es erfolgt keine Zahlung oder automatische Reservierung.</p>
+      <form id="preorder" method="post" action="https://formsubmit.co/lanze_brecheisen2n@icloud.com">
+        <label>Deine E-Mail-Adresse
+          <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="name@beispiel.de">
+        </label>
+        <label>Dein Name (optional)
+          <input name="Name" autocomplete="name" maxlength="80">
+        </label>
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Zecapi Shop – unverbindliche Vorbestellung">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Auswahl">
+        <input type="hidden" name="Zwischensumme">
+        <input type="hidden" name="Anfrage" value="Bitte Verfügbarkeit, Endpreis inklusive Versand und möglichen Liefertermin per E-Mail mitteilen. Keine Direktlieferung.">
+        <label class="consent"><input type="checkbox" required>
+          <span>Ich bin einverstanden, dass <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> meine Kontaktdaten und Auswahl zur Bearbeitung an das Zecapi-Team übermittelt und für 30 Tage speichert.</span>
+        </label>
+        <button type="submit" class="dark" id="request">Unverbindlich vorbestellen</button>
+        <p id="response" role="status" hidden></p>
+      </form>
+      <a id="mail" hidden>Alternativ per E-Mail anfragen</a>
       <p id="long" hidden>Für diese große Auswahl bitte die Liste speichern und deiner E-Mail anhängen.</p>
       <a id="download" download="Zecapi-Auswahl.txt">Auswahl speichern (.txt)</a>
       <p class="contact"></p>

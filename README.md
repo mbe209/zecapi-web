@@ -2,13 +2,13 @@
 
 **Stand 27. Dezember 2026 · Website im Repository `zecapi-web`**
 
-## Shop · lokale Vorschau
+## Shop · unverbindliche Vorbestellungen
 
-Der [Shop](shop/index.html) ist über die Navigation und das Schaufenster am Ende der Startseite erreichbar. Vor der Premiere enthält er 26 Verkaufspositionen und zehn auswählbare Sticker. Zum selben Zeitpunkt wie die Startseite lädt er 25 weitere Positionen mit sechs zusätzlichen Stickern aus [finale.js](shop/finale.js). Die gemischten Sets folgen dem spätesten enthaltenen Produkt. Bei der Reisekollektion erscheinen nur Schirm und Flasche vorab. Der Einzelsticker bleibt eine Position mit später 16 Varianten. Die ältere Shirt-Entwurfssammlung bleibt im Entwurfsarchiv.
+Der [Shop](shop/index.html) ist über die Navigation und das Schaufenster am Ende der Startseite erreichbar. Vor der Premiere enthält er 26 Verkaufspositionen und zehn auswählbare Sticker. Zum selben Zeitpunkt wie die Startseite lädt er 25 weitere Positionen mit sechs zusätzlichen Stickern zum Ende des YouTube-Countdowns um 23:59 Uhr MEZ. Die gemischten Sets folgen dem spätesten enthaltenen Produkt. Bei der Reisekollektion erscheinen nur Schirm und Flasche vorab. Der Einzelsticker bleibt eine Position mit später 16 Varianten. Die ältere Shirt-Entwurfssammlung bleibt im Entwurfsarchiv.
 
-Die [Gesamtvorschau](shop/index.html#vorschau) funktioniert ausschließlich als lokale Datei und nutzt einen eigenen Warenkorb. Auf HTTP(S) gibt es keine Vorschaufreigabe. Der Countdown steuert die Darstellung über die Gerätezeit. Bei einer späteren statischen Veröffentlichung wären mit hochgeladenen Dateien auch die direkten Bild- und Datenpfade erreichbar. Für eine vertrauliche Premiere die zweite Datenlieferung und die zugehörigen Bilddateien bis zum Termin zurückhalten.
+Die [Gesamtvorschau](shop/index.html#vorschau) funktioniert ausschließlich als lokale Datei und nutzt einen eigenen Warenkorb. Auf HTTP(S) gibt es keine Vorschaufreigabe. Der Countdown steuert die Darstellung über die Gerätezeit. Bei der statischen Veröffentlichung sind auch die direkten Bild- und Datenpfade erreichbar. Für eine vertrauliche Premiere die zweite Datenlieferung und die zugehörigen Bilddateien bis zum Termin zurückhalten.
 
-Der Warenkorb speichert lokal Artikelnummern, Varianten und Mengen. Die Preise stammen aus den vier Katalogtabellen und werden in Cent gerechnet. Die Liste lässt sich als Text sichern. Die Anfrage öffnet das lokale E-Mail-Programm. Bei langen Listen die Textdatei manuell anhängen. Keine Zahlung, kein Bestellsystem, kein automatischer Versand. Die Empfängeradresse steht im Clientcode. Die Artikel sind Entwürfe mit Preisvorschlägen.
+Der Warenkorb speichert lokal Artikelnummern, Varianten und Mengen. Die Preise stammen aus den vier Katalogtabellen und werden in Cent gerechnet. Die Liste lässt sich als Text sichern. Nach Zustimmung sendet der Online-Shop die Auswahl, die E-Mail-Adresse und den optionalen Namen an FormSubmit. Die erste Übermittlung löst die einmalige Aktivierung per E-Mail aus. Bei fehlender Bestätigung durch den Dienst bleibt die Auswahl erhalten und eine direkte E-Mail ist möglich. Der lokale Test über file: sendet keine Daten. Alle Preise sind Richtpreise. Verfügbarkeit, endgültige Kosten und Liefertermin werden individuell geklärt. Keine Zahlung, Reservierung oder Direktlieferung.
 
 ## Freischaltung am 31. Dezember 2026
 

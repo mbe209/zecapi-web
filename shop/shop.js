@@ -15,7 +15,8 @@
   };
   const euro = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
   const price = cents => euro.format(cents / 100);
-  const recipient = 'lanze_brecheisen2n@icloud.com';
+  const form = $('#preorder');
+  const recipient = new URL(form.action).pathname.slice(1);
   const categories = ['Alle','Kleidung','Kinder','Accessoires','Zuhause','Unterwegs','Sticker','Geschenksets'];
   const preview = location.protocol === 'file:' && location.hash === '#vorschau';
   const key = 'zecapi.shop.v1' + (preview ? '.vorschau' : '');
@@ -184,7 +185,7 @@
       else rows.push({id:item.id,values,qty});
       persist();detail.close();openCart();
     },'dark'));
-    text.append(action,el('small','', 'Unverbindliche Anfrage · inkl. Steuern, zzgl. Versand. Größen und Ausführungen nach Absprache.'));
+    text.append(action,el('small','', 'Nur auf Anfrage vorbestellbar. Keine Direktlieferung. Richtpreis inkl. Steuern, zzgl. Versand.'));
     $('#detailBody').replaceChildren(gallery,text);
     detail.showModal();detail.scrollTop=0;
   }
@@ -218,19 +219,22 @@
       const i=itemById(r.id);
       return r.qty+' × '+i.id+' '+heading(i)+(r.values.length?' ('+lineLabel(r)+')':'')+' — '+price(i.cents*r.qty);
     });
-    const body=['Hallo Zecapi-Team,','','ich interessiere mich unverbindlich für folgende Artikel.','',...list,'','Zwischensumme '+price(sum)+' zzgl. Versand.','Bitte teilt mir Verfügbarkeit, Endpreis mit Versand und Lieferzeit mit.','','Vielen Dank!'].join('\r\n');
-    const mail='mailto:'+recipient+'?subject='+encodeURIComponent('Zecapi Shop – unverbindliche Anfrage')+'&body=';
+    const body=['Hallo Zecapi-Team,','','ich möchte folgende Artikel unverbindlich vorbestellen.','',...list,'','Zwischensumme '+price(sum)+' zzgl. Versand.','Bitte teilt mir Verfügbarkeit, Endpreis mit Versand und Lieferzeit mit.','','Vielen Dank!'].join('\r\n');
+    form.elements.Auswahl.value=list.join(' | ');
+    form.elements.Zwischensumme.value=price(sum)+' zzgl. Versand (Richtpreis)';
+    const mail='mailto:'+recipient+'?subject='+encodeURIComponent('Zecapi Shop – unverbindliche Vorbestellung')+'&body=';
     const full=mail+encodeURIComponent(body);
     const long=full.length>1850;
-    $('#long').hidden=!long;
-    $('#request').href=long ? mail+encodeURIComponent('Hallo Zecapi-Team, bitte schickt mir ein unverbindliches Angebot für die Artikel in der angehängten Auswahl. Vielen Dank!') : full;
+    $('#long').hidden=!long || $('#mail').hidden;
+    $('#mail').href=long ? mail+encodeURIComponent('Hallo Zecapi-Team, bitte schickt mir ein unverbindliches Angebot für die Artikel in der angehängten Auswahl. Vielen Dank!') : full;
     $('#download').href='data:text/plain;charset=utf-8,'+encodeURIComponent(body);
   }
   function drawCart(){
     const lines=$('#lines');
     lines.replaceChildren();
     $('#summary').hidden=!rows.length;
-    if(!rows.length)lines.append(el('p','','Dein Warenkorb ist noch leer.'));
+    if(rows.length)$('#sent').hidden=true;
+    if(!rows.length && $('#sent').hidden)lines.append(el('p','','Dein Warenkorb ist noch leer.'));
     rows.forEach((row,index)=>{
       const item=itemById(row.id);
       const line=el('div','line'),data=el('div'),label=el('div','sum'),total=el('strong','',price(item.cents*row.qty));
@@ -250,6 +254,54 @@
     });
     totals();
   }
+  let sending=false;
+  const submit=$('#request'),feedback=$('#response');
+  function lock(state) {
+    sending=state;
+    for(const node of form.querySelectorAll('input, button'))node.disabled=state;
+    $('#lines').inert=state;
+    submit.textContent=state?'Wird übermittelt …':'Unverbindlich vorbestellen';
+  }
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(sending || !rows.length || !form.reportValidity() || form.elements._honey.value)return;
+    if(location.protocol==='file:'){
+      feedback.textContent='Lokale Ansicht. Der Versand ist nur im Online-Shop möglich.';
+      feedback.hidden=false;return;
+    }
+    totals();
+    const snapshot=JSON.stringify(rows);
+    const data=Object.fromEntries(new FormData(form));
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),25000);
+    feedback.hidden=true;
+    $('#mail').hidden=true;
+    $('#long').hidden=true;
+    lock(true);
+    try {
+      const result=await fetch('https://formsubmit.co/ajax/'+recipient,{
+        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(data),signal:controller.signal,credentials:'omit'
+      });
+      if(!result.ok)throw Error('HTTP '+result.status);
+      const ack=await result.json();
+      if(ack.success!==true && ack.success!=='true')throw Error('No acknowledgement');
+      form.reset();
+      if(JSON.stringify(rows)===snapshot){rows=[];persist()}
+      const sent=$('#sent');
+      sent.textContent='Vielen Dank! Deine unverbindliche Vorbestellung wurde an den Versanddienst übergeben. Wir melden uns per E-Mail. Ein Liefertermin steht noch nicht fest.';
+      sent.hidden=false;drawCart();sent.hidden=false;
+      cart.scrollTop=0;
+      if(cart.open)sent.focus();
+    } catch {
+      feedback.textContent='Die Übermittlung wurde nicht bestätigt. Deine Auswahl bleibt erhalten. Bei Bedarf kannst du uns direkt per E-Mail erreichen.';
+      feedback.hidden=false;
+      $('#mail').hidden=false;
+      totals();
+    } finally {
+      clearTimeout(timeout);lock(false);
+    }
+  };
   function openCart(){
     drawCart();cart.showModal();cart.scrollTop=0;
   }
@@ -276,7 +328,7 @@
   let timer,loading=false;
   function refresh(){
     clearTimeout(timer);
-    const left=premiere-Date.now();
+    const left=shopRelease-Date.now();
     if(left>0&&!preview){
       if(released)location.reload();
       else timer=setTimeout(refresh,Math.min(left,60000));
@@ -288,7 +340,7 @@
     script.src='finale.js';
     script.onload=()=>{
       loading=false;
-      if(!preview&&Date.now()<premiere){refresh();return}
+      if(!preview&&Date.now()<shopRelease){refresh();return}
       const late=window.zecapiFinale;
       items=[...late.items,...winter.items];motifs=[...winter.motifs,...late.motifs];
       released=true;
@@ -310,7 +362,7 @@
     document.head.append(script);
   }
   function checkClock(){
-    if(released && (Date.now()>=premiere||preview)) {
+    if(released && (Date.now()>=shopRelease||preview)) {
       clearTimeout(timer);timer=setTimeout(checkClock,60000);
     }else refresh();
   }
