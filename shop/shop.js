@@ -225,7 +225,7 @@
     const mail='mailto:'+recipient+'?subject='+encodeURIComponent('Zecapi Shop – unverbindliche Vorbestellung')+'&body=';
     const full=mail+encodeURIComponent(body);
     const long=full.length>1850;
-    $('#long').hidden=!long || $('#mail').hidden;
+    $('#long').hidden=!long;
     $('#mail').href=long ? mail+encodeURIComponent('Hallo Zecapi-Team, bitte schickt mir ein unverbindliches Angebot für die Artikel in der angehängten Auswahl. Vielen Dank!') : full;
     $('#download').href='data:text/plain;charset=utf-8,'+encodeURIComponent(body);
   }
@@ -271,35 +271,40 @@
     }
     totals();
     const snapshot=JSON.stringify(rows);
-    const data=Object.fromEntries(new FormData(form));
+    const data=new FormData(form);
     const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),25000);
+    const timeout=setTimeout(()=>controller.abort(),105000);
+    const slow=setTimeout(()=>{
+      feedback.textContent='Der Versand dauert länger. Bitte warte auf die Rückmeldung, damit die Anfrage nur einmal ankommt.';
+      feedback.hidden=false;
+    },12000);
     feedback.hidden=true;
     $('#mail').hidden=true;
     $('#long').hidden=true;
     lock(true);
     try {
       const result=await fetch('https://formsubmit.co/ajax/'+recipient,{
-        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(data),signal:controller.signal,credentials:'omit'
+        method:'POST',headers:{Accept:'application/json'},
+        body:data,signal:controller.signal,credentials:'omit'
       });
       if(!result.ok)throw Error('HTTP '+result.status);
       const ack=await result.json();
       if(ack.success!==true && ack.success!=='true')throw Error('No acknowledgement');
+      feedback.hidden=true;
       form.reset();
       if(JSON.stringify(rows)===snapshot){rows=[];persist()}
       const sent=$('#sent');
       sent.textContent='Vielen Dank! Deine unverbindliche Vorbestellung wurde an den Versanddienst übergeben. Wir melden uns per E-Mail. Ein Liefertermin steht noch nicht fest.';
-      sent.hidden=false;drawCart();sent.hidden=false;
+      drawCart();sent.hidden=false;
       cart.scrollTop=0;
       if(cart.open)sent.focus();
     } catch {
       feedback.textContent='Die Übermittlung wurde nicht bestätigt. Deine Auswahl bleibt erhalten. Bei Bedarf kannst du uns direkt per E-Mail erreichen.';
       feedback.hidden=false;
-      $('#mail').hidden=false;
-      totals();
+      // Das Formular und der Warenkorb bleiben für eine manuelle Anfrage erhalten.
     } finally {
-      clearTimeout(timeout);lock(false);
+      clearTimeout(timeout);clearTimeout(slow);lock(false);
+      $('#mail').hidden=false;totals();
     }
   };
   function openCart(){
