@@ -163,7 +163,7 @@ function playFilm(file, title) {
   $('#problem').hidden = true;
   if (file === 'rappy-teaser') video.poster = 'welt/rappy-cover.webp';
   else video.removeAttribute('poster');
-  video.src = 'welt/'+file+'.mp4' + (file === 'rappy-teaser' ? '?v=2' : '');
+  video.src = 'welt/'+file+'.mp4' + (file === 'rappy-teaser' ? '?v=3' : '');
   $('#problem a').href = video.src;
   if (file === 'heiligabend' && location.protocol !== 'file:') {
     const captions = document.createElement('track');

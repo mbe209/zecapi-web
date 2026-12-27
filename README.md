@@ -12,9 +12,9 @@ Die lokale [Vorschau des Globus](mitternacht/index.html#vorschau) funktioniert v
 
 ### Filmquellen
 
-[Teaser V2](welt/rappy-teaser.mp4), 31,20 Sekunden, 780 Bilder in 1280 × 720, H.264, 25 Bilder/s, AAC Stereo, Faststart. Der Schwarz-Weiß-Auftakt bleibt bis zur Uhr erhalten. Ab 15,08 s fährt die Kamera ins Zifferblatt. Goldene, unscharfe Stadionlichter aus dem Vorlauf des Schlussraps verbinden die Uhr mit dem farbigen Porträt. Der Augenarzt-Rap bleibt bei 15,60 s. Ab 24,88 s blendet die Stadionleinwand über 0,88 s von links nach rechts ins [Cover](welt/rappy-cover.webp) über.
+[Teaser V3](welt/rappy-teaser.mp4), 47,20 Sekunden, 1.180 Bilder in 1280 × 720, H.264, 25 Bilder/s, AAC Stereo, Faststart. Die Schwarz-Weiß-Uhr geht in das runde Stadion über. Von 00:15,60 bis 00:31,60 läuft der 16-sekündige Ausschnitt aus „Rappy-New-Year-2027-Film-V6.mp4“ (03:28,00 bis 03:44,00, 400 Bilder mit Originalton). Aus dem Feuerwerk führen goldene Stadionlichter zum Augenarzt-Rap. Ab 00:40,88 blendet die Stadionleinwand über 0,88 s von links nach rechts ins [Cover](welt/rappy-cover.webp) über.
 
-Bild aus Film V6 (0–15,60 s, Stadionlichter ab 370,00 s, Rap 371,00–380,64 s) und Miami-Standbild V2. Ton aus Stadionsong V12 (0–15,56 s und ab 370,48 s) mit 0,48 s Überlappung und 0,60 s Ausklang. Die Schnittdateien stehen im Filmprojekt unter `Zecapi-Silvester/06_Schnitt/Webteaser-V2/`.
+Auftakt und Rap aus Film V6 (0–15,60 s, Stadionlichter ab 370,00 s, Rap 371,00–380,64 s) und Miami-Standbild V2. Ton der äußeren Teile aus Stadionsong V12. Der mittlere Filmton hat 0,48 s Vorlauf für die Blende. Die Tonübergänge dauern 0,44 und 0,52 s. Die Schnittdateien stehen unter `Zecapi-Silvester/06_Schnitt/Webteaser-V3/`.
 
 ### Weihnachten
 
