@@ -231,14 +231,17 @@ if (location.protocol === 'file:') {
   $('#shareBtn').hidden = true;
 } else {
   // Die öffentlichen Links verwenden die Ordneradressen.
+  for (const link of $$('#silvesterspiele a')) link.href = 'silvester-games/' + link.hash;
   $('a[href="weihnachtsgeschichte/index.html"]').href = 'weihnachtsgeschichte/';
   $('a[href="xmas-game/index.html"]').href = 'xmas-game/';
   $('a[href="xmas-greetings/index.html"]').href = 'xmas-greetings/';
 }
 
-// The YouTube screening starts 59 seconds before the globe and games unlock.
+// The YouTube screening starts 59 seconds before the globe unlocks.
 const screening = shopRelease;
 const digits = $$('.digits b');
+const challenge = $('#stamp-challenge');
+const beforeScreening = challenge.textContent;
 let tick;
 function countDown() {
   clearTimeout(tick);
@@ -246,6 +249,7 @@ function countDown() {
   const remaining = screening - now;
   const label = remaining > 0 ? 'Zur YouTube-Premiere' : 'Film auf YouTube ansehen';
   if (caption.textContent !== label || !teaserLink.textContent) {
+    challenge.textContent = remaining > 0 ? beforeScreening : 'Hol dir alle 27 Stempel von Miami bis Honolulu!';
     caption.textContent = label;
     teaserLink.textContent = label + ' ↗';
   }
@@ -270,7 +274,6 @@ function countDown() {
   panel.innerHTML = '<p>Wann feiert die Welt? Entdecke mit mir 27 Städte und ihre Neujahrsbräuche.</p>' +
     '<a class="cta" href="mitternacht/'+page+'">Zum Silvesterglobus →</a>' +
     '<a href="shop/index.html#silvester">Zur Silvesterkollektion →</a>' +
-    '<a href="silvester-games/'+page+'">Weltreise spielen →</a>' +
     '<button>▶ Stadionsong · Bildvorschau (6:02)</button>';
   panel.querySelector('button').onclick = () => playFilm('bildvorschau','Rappy New Year 2027 · Bildvorschau');
   panel.hidden = false;

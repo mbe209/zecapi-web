@@ -13,10 +13,10 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="xmas-greetings/assets/bilder/hut.svg">
   <link rel="preload" as="image" href="welt/himmel.webp">
-  <link rel="stylesheet" href="welt/welt.css?v=12">
+  <link rel="stylesheet" href="welt/welt.css?v=13">
   <link rel="stylesheet" href="welt/buehne.css">
   <script src="welt/premiere.js?v=2"></script>
-  <script defer src="welt/welt.js?v=11"></script>
+  <script defer src="welt/welt.js?v=12"></script>
   <script defer src="welt/maestro.js?v=2"></script>
 </head>
 <body class="home">
@@ -103,27 +103,46 @@
         </div>
     </section>
     <section id="silvester" aria-labelledby="rap-title">
-      <img class="panorama" src="welt/rappy.webp" loading="lazy" alt="Francesco im lila Anzug mit goldenem Zylinder und Mikrofon im Rampenlicht.">
-      <div class="wrap premiere">
-        <div>
-          <p class="eyebrow">Silvester 2026 · Berlin</p>
-          <h2 id="rap-title">Rappy <em>New Year 2027</em></h2>
-          <div id="waiting">
-            <time datetime="2026-12-31T23:59:00+01:00">31. Dezember 2026 · 23:59 Uhr MEZ</time>
-            <div class="digits" role="timer" aria-label="Bis zur YouTube-Premiere">
-              <span><b>–</b>Tage</span><span><b>–</b>Stunden</span><span><b>–</b>Minuten</span><span><b>–</b>Sekunden</span>
+      <div class="premiere-stage">
+        <img class="panorama" src="welt/rappy.webp" loading="lazy" alt="Francesco im lila Anzug mit goldenem Zylinder und Mikrofon im Rampenlicht.">
+        <div class="wrap premiere">
+          <div>
+            <p class="eyebrow">Silvester 2026 · Berlin</p>
+            <h2 id="rap-title">Rappy <em>New Year 2027</em></h2>
+            <div id="waiting">
+              <time datetime="2026-12-31T23:59:00+01:00">31. Dezember 2026 · 23:59 Uhr MEZ</time>
+              <div class="digits" role="timer" aria-label="Bis zur YouTube-Premiere">
+                <span><b>–</b>Tage</span><span><b>–</b>Stunden</span><span><b>–</b>Minuten</span><span><b>–</b>Sekunden</span>
+              </div>
+              <noscript>Für den Countdown bitte JavaScript einschalten. <a href="welt/rappy-teaser.mp4?v=3">Teaser öffnen</a></noscript>
             </div>
-            <noscript>Für den Countdown bitte JavaScript einschalten. <a href="welt/rappy-teaser.mp4?v=3">Teaser öffnen</a></noscript>
+            <div class="actions">
+            <a class="cta" id="premiere-link" href="https://youtu.be/KI7CkQOLE2M" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>Zur YouTube-Premiere</span> ↗
+            </a>
+            <button class="watch" data-film="rappy-teaser"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Teaser · 0:47</button>
+            </div>
+            <div id="released" hidden></div>
           </div>
-          <div class="actions">
-          <a class="cta" id="premiere-link" href="https://youtu.be/KI7CkQOLE2M" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true"><use href="#play"/></svg><span>Zur YouTube-Premiere</span> ↗
-          </a>
-          <button class="watch" data-film="rappy-teaser"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Teaser · 0:47</button>
-          </div>
-          <div id="released" hidden></div>
         </div>
       </div>
+      <section id="silvesterspiele" aria-labelledby="games-title">
+        <div class="wrap boarding">
+          <img loading="lazy" src="silvester-games/assets/12.webp" alt="Die G6 von Zecapi Air über der Küste von Miami">
+          <div class="boarding-copy">
+            <p class="eyebrow">Silvesterspiele · Zecapi Air</p>
+            <h3 id="games-title">Spiel dich um die Welt!</h3>
+            <p>Leg in Miami die Platten auf und bring in Sydney das Stadion zum Singen. <span id="stamp-challenge">Wie viele der 27 Stempel holst du bis zur Premiere?</span></p>
+            <div class="actions">
+              <a class="cta" href="silvester-games/index.html">Weltreise starten <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="watch" href="silvester-games/index.html#spiele">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h6c5-2 6 4 7 11 0 4-4 3-7-1H9c-3 4-7 5-7 1C3 10 4 4 9 6M6 11h4m-2-2v4m7-1h.1m2.8-2h.1"/></svg>
+                Alle 10 Minispiele
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
     <section id="silvesterpost" aria-labelledby="post-title">
       <div class="wrap">

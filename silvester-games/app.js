@@ -32,6 +32,8 @@ addEventListener('storage',e=>{
 });
 save();
 const active=()=>cities[Math.min(state.count,26)];
+// Die Spiele laufen schon vor der Premiere. Nur die Filmmedien warten.
+const mediaReady=()=>Date.now()>=premiere;
 let sound=false,audio;
 function tone(hz=560,duration=.09){
  if(!audio||!sound)return;
@@ -49,7 +51,11 @@ $('#sound').onclick=async()=>{
  if(sound){sound=false;song.pause()}else{
   try{
    if(window.AudioContext){audio??=new AudioContext();audio.resume()}
-   await song.play();sound=true
+   if(mediaReady()){
+    if(!song.src)song.src=song.dataset.src;
+    await song.play()
+   }
+   sound=true
   }catch{sound=false}
  }
  audioButton()
@@ -133,7 +139,7 @@ function passport(){
 $('#book').onclick=passport;
 $('#help').onclick=()=>{
  if(travel)return;
- show(heading('Bordbuch','So fliegst du mit')+'<p>Starte in Miami. Erreiche das Ziel der Stadt und sammle einen Stempel. Nach 27 Stopps springt die ganze Welt in Honolulu ins neue Jahr.</p><p>Ziehe die Erde mit dem Finger oder der Maus. Mit dem Fadenkreuz findest du deine Stadt wieder. Tippe auf einen leuchtenden Ort für seine Aufgabe.</p><p>Unter „Spiele“ kannst du frei üben und täglich ein Wort knacken. Die Skizzencrew spielt auch zu zweit an einem Gerät. Alle Gegner sind computergesteuert.</p><p>Über den Lautsprecher hörst du den Stadionsong. Die Pause im Spiel hält die Runde an. Schließen beendet sie.</p><p>'+(persistent?'Fortschritt und Rekorde bleiben in diesem Browser gespeichert.':'Speichern gesperrt. Dein Fortschritt gilt nur für diese Sitzung.')+'</p><small>Erde · NASA Blue Marble und Night Lights<br>Film, Musik und Motive · Rappy New Year 2027</small>'+action('Los geht’s','okay'));
+ show(heading('Bordbuch','So fliegst du mit')+'<p>Starte in Miami. Erreiche das Ziel der Stadt und sammle einen Stempel. Nach 27 Stopps springt die ganze Welt in Honolulu ins neue Jahr.</p><p>Ziehe die Erde mit dem Finger oder der Maus. Mit dem Fadenkreuz findest du deine Stadt wieder. Tippe auf einen leuchtenden Ort für seine Aufgabe.</p><p>Unter „Spiele“ kannst du frei üben und täglich ein Wort knacken. Die Skizzencrew spielt auch zu zweit an einem Gerät. Alle Gegner sind computergesteuert.</p><p>Über den Lautsprecher schaltest du die Spieleffekte ein. '+(mediaReady()?'Auch der Stadionsong läuft mit.':'Der Stadionsong kommt zur Premiere dazu.')+' Die Pause im Spiel hält die Runde an. Schließen beendet sie.</p><p>'+(persistent?'Fortschritt und Rekorde bleiben in diesem Browser gespeichert.':'Speichern gesperrt. Dein Fortschritt gilt nur für diese Sitzung.')+'</p><small>Erde · NASA Blue Marble und Night Lights<br>Film, Musik und Motive · Rappy New Year 2027</small>'+action('Los geht’s','okay'));
  $('#okay').onclick=dismiss
 };
 const freeGoals=['Bis das Pult voll ist · höchste Platte zählt','Sammle möglichst viele Lichter','Wachse und weiche roten Kugeln aus','Baue dein eigenes Stadion aus','Knacke einen zufälligen Code','Räume so viele Reihen wie möglich','Springe so weit du kannst','Erkenne alle 16 Städte','Erkenne alle 9 Zeichnungen','Entdecke alle 7 Effekte'];
@@ -211,6 +217,12 @@ function play(c,mode,duo=false){
  }
 }
 function finale(){
+ if(!mediaReady()){
+  show('<div class="poster">'+picture(cities[26],82)+'<div>'+heading('Honolulu · Zecapi Air','Alle 27 Stempel!')+'</div></div><div class="copy"><p>Du hast es bis nach Honolulu geschafft! Das Stadionfinale wartet zum Jahreswechsel auf dich. Komm dann zurück und wähle „Zum Finale“.</p>'+action('Reisepass ansehen','collection')+action('Weiterspielen','moreGames','minor')+'</div>','ticket');
+  $('#collection').onclick=passport;
+  $('#moreGames').onclick=arcade;
+  return
+ }
  show('<div class="poster">'+picture(cities[26],82)+'<div>'+heading('Honolulu · 1. Januar 2027','Rappy New Year!')+'</div></div><div class="copy"><h3>27 Städte. Eine Stimme.</h3><p>„Ich hab euch heute Nacht alle gehört. Wollt ihr mal hören, wie ihr zusammen klingt?“</p><p>Du hast alle sechs Motive gesammelt. Dein Reisepass bleibt für weitere Rekordrunden erhalten.</p>'+action('Stadionfinale ansehen','movie')+action('Reisepass ansehen','collection','minor')+'</div>','ticket');
  $('#collection').onclick=passport;
  $('#movie').onclick=()=>{
@@ -220,3 +232,4 @@ function finale(){
  }
 }
 drawHome();
+if(location.hash==='#spiele')arcade();

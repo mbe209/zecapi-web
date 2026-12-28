@@ -1,6 +1,6 @@
 # Die Welt von Francesco Zecapi
 
-**Stand 27. Dezember 2026 · Website im Repository `zecapi-web`**
+**Stand 28. Dezember 2026 · Website im Repository `zecapi-web`**
 
 ## Freigegebene Neugestaltung · 27. Dezember 2026
 
@@ -29,13 +29,17 @@ Der Warenkorb speichert lokal Artikelnummern, Varianten und Mengen. Die Preise s
 
 Der Absender verschenkt eine Bühne und einen persönlichen Gruß. Erst der Empfänger kann sein Gesicht live einblenden. [Karteneditor und Grußlinks](https://mbe209.github.io/zecapi-web/silvesterpost/) sind vor der Premiere freigegeben. Die Kamera speist ausschließlich die lokale Ansicht.
 
+## Silvesterspiele ab 28. Dezember 2026
+
+Die [Einladung im Silvesterbereich](index.html#silvesterspiele) steht direkt nach dem Teaser und vor der Silvesterpost. Sie führt zur [Weltreise](silvester-games/index.html) oder über [Alle 10 Minispiele](silvester-games/index.html#spiele) direkt zur freien Auswahl. Die Frage nach den Stempeln bis zur Premiere wechselt zum Ende des Countdowns. Der Spielstand bleibt erhalten.
+
 ## Freischaltung am 31. Dezember 2026
 
 Der [Countdown](index.html#silvester) zählt bis zur [YouTube-Premiere](https://youtu.be/KI7CkQOLE2M) um 23:59 Uhr MEZ. Der Link steht sofort unter dem Countdown und im Teaser. Ab 23:59 Uhr lautet die Beschriftung „Film auf YouTube ansehen“.
 
-[premiere.js](welt/premiere.js) setzt den Zeitpunkt auf 22:59:59 UTC. Ab dann erscheinen der [Globus](mitternacht/index.html), das [Spiel](silvester-games/index.html) und die bisherige [Standbildvorschau](welt/bildvorschau.mp4). Der Stadtwechsel ins neue Jahr erfolgt jeweils um 00:00 Ortszeit. Die Berliner Mitternacht ist eine Sekunde nach der Freischaltung.
+[premiere.js](welt/premiere.js) setzt den Zeitpunkt auf 22:59:59 UTC. Ab dann erscheinen der [Globus](mitternacht/index.html) und die bisherige [Standbildvorschau](welt/bildvorschau.mp4). Im Spiel werden Stadionsong und Filmfinale zum selben Zeitpunkt verfügbar. Der Stadtwechsel ins neue Jahr erfolgt jeweils um 00:00 Ortszeit. Die Berliner Mitternacht ist eine Sekunde nach der Freischaltung.
 
-Die beiden Unterseiten leiten vor dem Termin zurück. Das Pressepaket zeigt nur das Cover zum Jahreswechsel. Die vorherigen öffentlichen Pfade der drei langen Silvestermedien sind umbenannt. Die Auslieferung über GitHub Pages ist statisch. Die Browseruhr steuert die Oberfläche, der Server schützt die Quelldateien und direkten Medienadressen damit nicht. Frühere Veröffentlichungen und Caches bleiben unabhängig davon. Für eine vertrauliche Premiere müssen die geschützten Dateien bis zum Termin außerhalb der öffentlichen Auslieferung bleiben.
+Nur der separate Mitternachtsglobus leitet vor dem Termin zurück. Das Pressepaket zeigt nur das Cover zum Jahreswechsel. Die vorherigen öffentlichen Pfade der drei langen Silvestermedien sind umbenannt. Die Auslieferung über GitHub Pages ist statisch. Die Browseruhr steuert die Oberfläche, der Server schützt die Quelldateien und direkten Medienadressen damit nicht. Frühere Veröffentlichungen und Caches bleiben unabhängig davon. Für eine vertrauliche Premiere müssen die geschützten Dateien bis zum Termin außerhalb der öffentlichen Auslieferung bleiben.
 
 Die lokale [Vorschau des Globus](mitternacht/index.html#vorschau) funktioniert vor der Premiere ausschließlich als lokal geöffnete Datei. Über HTTP und HTTPS hat dieses Fragment keine Wirkung. [zeit.js](mitternacht/zeit.js) berechnet die 27 Mitternachtszeitpunkte aus IANA-Zeitzonen. [braeuche.js](mitternacht/braeuche.js) enthält die Quellen pro Ort. Bilder, Koordinaten und NASA-Textur stammen aus der Spielwelt. Die Stadtansicht ist per Maus, Touch, Tastatur, Auswahlliste und Zeitplan erreichbar. Tests im Projektstamm mit `node mitternacht/check.cjs` und `node silvester-games/check.cjs`.
 
@@ -65,7 +69,7 @@ Die [Startseite](index.html) verbindet drei Welten. Die Seite läuft statisch un
 | [Der Maestro](index.html#maestro) | Türkis, Gold und Beige. Interaktive [3D-Büste](welt/maestro.js) mit [neutralem Porträt im Dreiteiler](welt/maestro.webp). Hintergrund, Zifferblatt und Notenlinien in `welt/`. Die Musik aus `xmas-game/assets/falkau.mp3` startet nur auf Wunsch. |
 | [Der leere Platz](index.html#geschichte) | Neue fiktive Ursprungsgeschichte in vier Kapiteln. Francesco entdeckt die Zeitfalte nach der Auswanderung seines Zwillings nach Mexiko. Das erste Kapitel steht im HTML, die Fortsetzung im Array `chapters` in [welt.js](welt/welt.js). Bei Textänderungen auch die Pressefassung im ZIP nachführen. |
 | [Weihnachtsausstellung](index.html#weihnachten) | Rot, Tannengrün und Gold. Die fünf Filmplakate öffnen einen Rundgang mit Vergrößerung und lokalem Film. Links zu Grußkarten und Adventsspiel direkt unter der Ausstellung. Weitere YouTube-Links nur für Folgen 1–4 laut Reisealbum. |
-| [Rappy New Year 2027](index.html#silvester) | Countdown, Teaser und Cover. Die weiteren Inhalte erscheinen zum Freischaltzeitpunkt. |
+| [Rappy New Year 2027](index.html#silvester) | Countdown, Teaser, Silvesterspiele und Silvesterpost. Globus und Standbildvorschau folgen zum Jahreswechsel. |
 | [Pressepaket](welt/Zecapi-Presse.zip) | Kurzporträt, Erzählung, Signet, [Titelmotiv](welt/Francesco-Zecapi.jpg), Brüder, Filmplakat und Teasercover. Keine Freigabe zur Lizenzvergabe. |
 
 Die [Gestaltung](welt/welt.css) nutzt die lokalen Inter-Schriften der Weihnachtspost und Systemschriften. Die Videos werden nur nach Anwahl geladen. Die Teilen-Schaltfläche steht über HTTP(S) zur Verfügung. Beim Wechsel der Zieldomain das Open-Graph-Bild im HTML aktualisieren.

@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="de" hidden>
+<html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rappy New Year 2027</title>
-<noscript><meta http-equiv="refresh" content="0;url=../index.html#silvester"></noscript>
-<script data-guard src="../welt/premiere.js"></script>
+<script src="../welt/premiere.js?v=2"></script>
 <meta name="theme-color" content="#09081c">
 <link rel="icon" href="assets/hat.svg"><link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="assets/earth.js"></script><script defer src="../welt/erde.js"></script><script defer src="world.js?v=2"></script><script defer src="games.js"></script><script defer src="app.js?v=2"></script>
+<script defer src="data.js"></script><script defer src="assets/earth.js"></script><script defer src="../welt/erde.js"></script><script defer src="world.js?v=2"></script><script defer src="games.js"></script><script defer src="app.js?v=3"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -17,6 +16,7 @@
 <div class="tools"><button id="sound" class="round" aria-label="Ton einschalten"></button><button id="help" class="round" aria-label="Spielhilfe"><i data-icon="help"></i></button></div>
 </header>
 <main>
+<noscript>Zum Spielen bitte JavaScript aktivieren.</noscript>
 <section class="hero">
 <div id="space">
 <div id="globe">
@@ -43,6 +43,6 @@
 </section>
 </main>
 <dialog id="dialog" aria-labelledby="heading"><div id="panel"></div><button class="round" aria-label="Schließen" id="close"><i data-icon="close"></i></button></dialog>
-<audio id="song" src="assets/tour-2027.mp3" preload="none" loop></audio>
+<audio id="song" data-src="assets/tour-2027.mp3" preload="none" loop></audio>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="plane" clipPathUnits="objectBoundingBox"><path transform="scale(.0009765625 .00173611111)" d="M56 232L61 230 106 287 362 271Q359 258 370 246L345 190 334 190 337 182 201 185 220 176 339 165Q366 141 384 150L399 169 458 185 438 193 413 189 421 205Q480 161 503 201L743 83Q834 40 898 78Q969 89 973 109Q954 150 759 220L706 263Q760 283 861 296L853 258 860 258 882 297 769 310 683 311 619 310Q526 334 391 311L90 297ZM397 168L421 204 411 187Z"/></clipPath></defs></svg>
 </body></html>

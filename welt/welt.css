@@ -193,12 +193,12 @@ figcaption {position:absolute;bottom:7%;left:10%;color:var(--cream);font:italic 
 #counter i {background:linear-gradient(to right,#87591d var(--progress,25%),#b39d754d var(--progress,25%));height:2px}
 
 /* Filmwelten */
-#silvester,.advent,.shop-window {position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;background:var(--base);padding:clamp(66px,6.6vw,125px) 0}
-#silvester {--base:#150b20;min-height:min(48vw,845px)}
+.premiere-stage,.advent,.shop-window {position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;background:var(--base);padding:clamp(66px,6.6vw,125px) 0}
+.premiere-stage {--base:#150b20;min-height:min(48vw,845px)}
 .advent {--base:#380e16;min-height:min(42vw,770px)}
 .panorama {position:absolute;z-index:-2;top:0;left:35%;width:76%;height:100%;max-width:none;object-fit:cover;object-position:center 25%}
-#silvester:before,.advent:before,.shop-window:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--base) 35%,transparent 65%),linear-gradient(0deg,var(--base),transparent 25%)}
-#silvester:before {background:radial-gradient(ellipse at 30% 115%,#65237a66,transparent 59%),linear-gradient(90deg,var(--base) 35%,transparent 63%),linear-gradient(0deg,#10061599,transparent 28%)}
+.premiere-stage:before,.advent:before,.shop-window:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--base) 35%,transparent 65%),linear-gradient(0deg,var(--base),transparent 25%)}
+.premiere-stage:before {background:radial-gradient(ellipse at 30% 115%,#65237a66,transparent 59%),linear-gradient(90deg,var(--base) 35%,transparent 63%),linear-gradient(0deg,#10061599,transparent 28%)}
 .home main :is(.advent,.shop-window,#silvester) h2 {font-size:clamp(70px,7.4vw,130px);line-height:1;margin:0 0 15px -.035em}
 .advent h2 em,#rap-title em {display:block;font-size:.9em;width:fit-content;padding-bottom:.1em;line-height:1.05}
 .premiere time {font-size:clamp(14px,1.25vw,18px)}
@@ -294,9 +294,9 @@ figcaption {position:absolute;bottom:7%;left:10%;color:var(--cream);font:italic 
   .spread .paging {gap:10px;margin-top:24px}
   .spread .circle {width:39px;height:39px}
   #counter {gap:6px;font-size:13px}
-  #silvester,.advent,.shop-window {display:block;text-align:center;padding:56vw 0 54px}
+  .premiere-stage,.advent,.shop-window {display:block;text-align:center;padding:56vw 0 54px}
   .panorama,.shop-window .panorama {width:100%;height:68vw;left:0;object-position:center top}
-  #silvester:before,.advent:before,.shop-window:before {background:linear-gradient(0deg,var(--base) 3%,transparent 53%);height:69vw}
+  .premiere-stage:before,.advent:before,.shop-window:before {background:linear-gradient(0deg,var(--base) 3%,transparent 53%);height:69vw}
   .home :is(.premiere,.advent,.shop-window) .eyebrow {justify-content:center}
   .home main :is(.advent,.shop-window,#silvester) h2 {font-size:clamp(56px,13vw,78px);margin:0 auto 13px}
   #rap-title em,.advent h2 em {margin:auto}
@@ -347,3 +347,30 @@ figcaption {position:absolute;bottom:7%;left:10%;color:var(--cream);font:italic 
   .post-frames{grid-row:1;width:min(78%,390px);margin:auto}
 }
 @media(prefers-reduced-motion:reduce){.post-frames img{transition:none}.post-frames:hover img:last-child{transform:none}}
+
+/* Zecapi Air direkt unter dem Countdown und vor der Silvesterpost. */
+#silvesterspiele {background:linear-gradient(#150b20,#100919);padding:0 0 12px}
+.boarding {position:relative;isolation:isolate;overflow:hidden;border:1px solid #edc58373;border-radius:16px;background:#35164d}
+.boarding img,.boarding:before {position:absolute;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;object-position:55% 40%;z-index:-2}
+.boarding:before {content:"";z-index:-1;background:linear-gradient(90deg,#35164d,transparent 38%)}
+.boarding-copy {width:55%;padding:clamp(32px,3.8vw,65px) 0 clamp(32px,3.8vw,65px) 4.5%}
+.boarding h3 {font-size:clamp(39px,4.2vw,72px);line-height:1.04;text-wrap:balance}
+.boarding h3+p {color:#f5eafa;max-width:29em;margin-top:16px;text-wrap:pretty}
+.boarding .watch svg {width:25px;height:25px;color:var(--gold)}
+.home .boarding .actions {margin-top:24px;gap:14px 24px}
+@media(min-width:741px) and (max-width:960px) {
+  .boarding-copy {width:59%}
+  .boarding h3+p {font-size:15px;max-width:94%}
+  .home .boarding .actions {column-gap:13px}
+  .boarding .watch {font-size:13px;gap:6px}
+}
+@media(max-width:740px) {
+  .boarding-copy {width:100%;padding:0 6% 30px;text-align:center}
+  .boarding .eyebrow {justify-content:center;margin-bottom:12px}
+  .boarding .eyebrow:before {display:none}
+  .boarding img {position:relative;width:100%;height:auto;aspect-ratio:16/9;mask-image:linear-gradient(black 63%,transparent)}
+  .boarding:before {display:none}
+  .boarding h3+p {font-size:15px;margin-inline:auto;text-wrap:balance}
+  .boarding .watch {min-height:44px}
+  .home .boarding .actions {gap:8px 18px}
+}

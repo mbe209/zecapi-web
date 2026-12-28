@@ -4,7 +4,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
-const files = ['data.js', 'world.js', 'games.js', 'app.js'];
+const files = ['data.js', 'world.js', 'games.js', 'app.js', '../welt/premiere.js'];
+const page=read('index.html');
+assert.doesNotMatch(page, /data-guard|<html[^>]* hidden|http-equiv="refresh"/);
+assert.match(page, /src="..\/welt\/premiere.js/);
+assert.match(read('../index.html'), /href="silvester-games\/index.html#spiele"/);
+assert.doesNotMatch(page, /<audio[^>]*\ssrc=/);
+
 const source = files.map(read);
 new vm.Script(source.join('\n')); // detect name collisions between classic scripts
 const storage = source[3].slice(source[3].indexOf('let state='),source[3].indexOf('function save()'));

@@ -1,6 +1,6 @@
 # Zecapi Air · Rappy New Year 2027
 
-**26. Dezember 2026 · Webfassung V1**
+**28. Dezember 2026 · Webfassung V2**
 
 [Spiel öffnen](index.html) · [Website](../index.html#silvester) · [Webprojekt](../README.md)
 
@@ -8,7 +8,7 @@ Die G6 startet in Miami. Für jede gelöste Aufgabe gibt es einen Stempel. Die R
 
 ## Betrieb und Bedienung
 
-Die Website braucht keinen Build, Servercode oder API-Schlüssel. Lokal lässt sich die HTML-Datei in Chrome öffnen. Für einen Test der Webauslieferung aus dem Webprojekt mit einem statischen Server starten und `/silvester-games/` aufrufen. Das Spiel nutzt die lokalen Inter-Schriften der Weihnachtspost und enthält seine eigenen Medien unter [assets/](assets/). Die Zeitprüfung und die gemeinsame Globusprojektion liegen in [premiere.js](../welt/premiere.js) und [erde.js](../welt/erde.js). Vor dem 31.12.2026 um 23:59:59 Uhr MEZ führt ein direkter Aufruf zurück zum Teaser. Das [Honolulu-Finale](assets/finale-2027.mp4) beginnt bei 297,68 Sekunden der Vorlage und dauert 64 Sekunden (720p, H.264, AAC).
+Die Website braucht keinen Build, Servercode oder API-Schlüssel. Lokal lässt sich die HTML-Datei in Chrome öffnen. Für einen Test der Webauslieferung aus dem Webprojekt mit einem statischen Server starten und `/silvester-games/` aufrufen. Das Spiel nutzt die lokalen Inter-Schriften der Weihnachtspost und enthält seine eigenen Medien unter [assets/](assets/). Die Zeitprüfung und die gemeinsame Globusprojektion liegen in [premiere.js](../welt/premiere.js) und [erde.js](../welt/erde.js). Die Weltreise und das [freie Spiel](index.html#spiele) sind schon vor der Premiere verfügbar. Bis zum 31.12.2026 um 23:59:59 Uhr MEZ aktiviert der Lautsprecher ausschließlich Spieleffekte. Für 27 Stempel gibt es bis dahin eine Glückwunschseite mit Reisepass und freiem Spiel. Danach lässt sich über „Zum Finale“ der Film öffnen und über den Lautsprecher der Stadionsong einschalten. Die Zeitsteuerung betrifft die Oberfläche der statischen Seite. Das [Honolulu-Finale](assets/finale-2027.mp4) beginnt bei 297,68 Sekunden der Vorlage und dauert 64 Sekunden (720p, H.264, AAC).
 
 Die Erde lässt sich mit der Maus, per Berührung oder mit den Pfeiltasten drehen. Plus und Minus ändern den Maßstab. Das Fadenkreuz zentriert die nächste Aufgabe. Die Liste „Alle Stopps“ öffnet auch eine Vorschau der noch gesperrten Orte. Bei reduzierter Bewegung entfallen die Flüge. Die Pause unterbricht das Spiel. Schließen verwirft die laufende Runde. Über den Lautsprecher lassen sich der Stadionsong und die Effekte ein- und ausschalten.
 
